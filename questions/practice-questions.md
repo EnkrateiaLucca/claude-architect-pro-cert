@@ -4,20 +4,20 @@ Sixty original, scenario-based questions in the style of the Claude Certified Ar
 
 **How to use this bank**
 
-- **Timed run:** 60 questions in 114 minutes (1 min 54 s each, the real exam's pace). Open an answer only after you commit.
+- **Timed run:** 60 questions in 103 minutes (1 min 43 s each, the real exam's pace). Open an answer only after you commit.
 - **Interactive:** open `quiz.html` in a browser for click-to-check practice with a score tracker and domain filter.
-- **Multiple-response items** say "Choose TWO". Score them all-or-nothing.
+- **Some items ask for two answers** and say so. Score them all-or-nothing.
 - **Review every miss.** Write down which distractor pattern caught you (Lesson 00).
 
 | Domain | Weight | Questions |
 |---|---|---|
-| D1 Solution Design & Architecture | 17% | 10 (Q1–Q10) |
-| D2 Claude Models, Prompting & Context Engineering | 13% | 8 (Q11–Q18) |
-| D3 Integration | 19% | 12 (Q19–Q30) |
-| D4 Evaluation, Testing & Optimization | 16% | 10 (Q31–Q40) |
-| D5 Governance, Safety & Risk Management | 14% | 8 (Q41–Q48) |
-| D6 Stakeholder Communication & Lifecycle Management | 14% | 8 (Q49–Q56) |
-| D7 Developer Productivity & Operational Enablement | 7% | 4 (Q57–Q60) |
+| D1 Solution Design and Architecture | 18% | 11 (Q1–Q11) |
+| D2 Claude Models, Prompting, and Context Engineering | 13% | 8 (Q12–Q19) |
+| D3 Integration | 21% | 13 (Q20–Q32) |
+| D4 Evaluation, Testing, and Optimization | 17% | 10 (Q33–Q42) |
+| D5 Governance, Safety, and Risk Management | 16% | 9 (Q43–Q51) |
+| D6 Stakeholder Communication and Lifecycle Management | 7% | 4 (Q52–Q55) |
+| D7 Developer Productivity and Operational Enablement | 8% | 5 (Q56–Q60) |
 
 **Distractor patterns** named in the explanations: *bigger model*, *watch, don't remove*, *prompt as policy*, *lossy shortcut*, *wrong trigger*, *over-engineering*.
 
@@ -25,7 +25,7 @@ Sixty original, scenario-based questions in the style of the Claude Certified Ar
 
 ---
 
-## D1: Solution Design & Architecture
+## D1: Solution Design and Architecture
 
 ### Q1
 
@@ -46,7 +46,7 @@ A logistics company must process 25,000 bills of lading every night. Each docume
 - **C fails:** Over-engineering. Fourteen subagents multiply tokens and coordination for a single extraction step.
 - **D fails:** Lossy shortcut. 25,000 documents will not fit one context, and attention degrades long before the limit.
 
-*Objective:* Select appropriate architectural patterns (workflow, agentic, augmented LLM)
+*Objective:* Architectural Pattern Selection
 
 </details>
 
@@ -69,7 +69,7 @@ A research orchestrator spawns six subagents, one per market segment. The user t
 - **B fails:** Wrong trigger. Truncation would cut reports short; it would not drop specific rules.
 - **D fails:** Watch, don't remove. A cleanup agent compensates for the missing context at extra cost instead of fixing it.
 
-*Objective:* Design multi-agent systems and orchestration strategies
+*Objective:* Orchestrator and Subagent Decomposition
 
 </details>
 
@@ -92,7 +92,7 @@ For which task is an orchestrator-workers multi-agent design LEAST appropriate?
 - **C fails:** Good fit: independent partitions with a shared checklist.
 - **D fails:** Good fit: the information exceeds one context window and splits cleanly.
 
-*Objective:* Design multi-agent systems and orchestration strategies
+*Objective:* Orchestrator and Subagent Decomposition
 
 </details>
 
@@ -115,7 +115,7 @@ A wealth-management firm wants advisors to ask: 'What is client X's current allo
 - **B fails:** Over-engineering. Fine-tuning does not keep live holdings current and is the wrong tool for facts.
 - **C fails:** Lossy shortcut. A daily snapshot is stale for live state and wastes context on every client.
 
-*Objective:* Translate business problems into Claude-based AI solutions
+*Objective:* Task Delegation Between Claude and Humans
 
 </details>
 
@@ -138,7 +138,7 @@ A contract-review assistant launched three months ago. Quality has plateaued, an
 - **C fails:** Over-engineering. It adds cost without telling anyone what fails.
 - **D fails:** Prompt guesswork without measurement. It may help or hurt, and nobody would know.
 
-*Objective:* Design end-to-end architectures (input → processing → output → feedback loops)
+*Objective:* End-to-End Architecture Evaluation
 
 </details>
 
@@ -161,7 +161,7 @@ A claims director says 'we want AI.' Discovery shows handlers spend 40% of their
 - **B fails:** Token spend is a cost input. It says nothing about the claims problem.
 - **D fails:** Prompt volume measures activity, not outcomes.
 
-*Objective:* Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)
+*Objective:* Value-Based Architectural Decisions
 
 </details>
 
@@ -184,7 +184,7 @@ A single prompt reviews a 120-file pull request. Feedback on each file is shallo
 - **C fails:** Prompt emphasis does not change how attention is spent.
 - **D fails:** Lossy shortcut. Small files can carry the breaking change.
 
-*Objective:* Apply decomposition techniques for complex problem solving
+*Objective:* Orchestrator and Subagent Decomposition
 
 </details>
 
@@ -208,7 +208,7 @@ Which TWO signals justify an agent instead of a workflow? **(Choose TWO.)**
 - **B fails:** Agent loops add latency, so a tight latency budget argues against them.
 - **E fails:** A fixed audited sequence is a predefined code path, which is a workflow.
 
-*Objective:* Select appropriate architectural patterns (workflow, agentic, augmented LLM)
+*Objective:* Architectural Pattern Selection
 
 </details>
 
@@ -231,7 +231,7 @@ Campaign copy must be translated into nine languages to a detailed brand style g
 - **C fails:** Over-engineering. The steps are known.
 - **D fails:** Bigger model. It skips the rubric check that quality depends on.
 
-*Objective:* Select appropriate architectural patterns (workflow, agentic, augmented LLM)
+*Objective:* Architectural Pattern Selection
 
 </details>
 
@@ -254,15 +254,38 @@ Contact-center agents want suggested answers during live calls, built from a pro
 - **C fails:** Pre-generated answers can't reflect the live call or current status.
 - **D fails:** Retrieval is doing a job live state should own. Order status changes during the day.
 
-*Objective:* Translate business problems into Claude-based AI solutions
+*Objective:* Architectural Pattern Selection
+
+</details>
+
+### Q11
+
+An enterprise prospect requires every workload to run inside its AWS account, under its existing AWS commitment, with data-residency controls. Its team asks about the direct Claude API. What do you recommend?
+
+- A. The direct Claude API, because new features usually arrive there first.
+- B. Wait until all access routes reach full feature parity before choosing.
+- C. Claude through Amazon Bedrock, because the procurement and residency constraints rule out other routes before latency or cost; flag any feature-availability differences.
+- D. Let each team pick its own route so they can compare later.
+
+<details><summary>Answer</summary>
+
+**Answer: C**
+
+**Why C wins:** Governance and procurement constraints eliminate options before any other trade-off applies.
+
+- **A fails:** Ignores the hard constraint.
+- **B fails:** Stalls the project indefinitely.
+- **D fails:** Fragmented governance and duplicated security review.
+
+*Objective:* Deployment Surface and Agent Runtime Selection
 
 </details>
 
 ---
 
-## D2: Claude Models, Prompting & Context Engineering
+## D2: Claude Models, Prompting, and Context Engineering
 
-### Q11
+### Q12
 
 A triage system classifies 2 million tickets a month into 12 categories. The policy floor is 95% accuracy. On the eval set, the current large model scores 96.0%; a smaller model scores 95.6% at one-fifth the cost and three times the speed. What should the architect do?
 
@@ -281,11 +304,11 @@ A triage system classifies 2 million tickets a month into 12 categories. The pol
 - **B fails:** Lossy shortcut. Removing the gate means the next regression ships unseen.
 - **D fails:** Over-engineering. It adds cost and latency to an already compliant task.
 
-*Objective:* Select appropriate Claude models based on trade-offs
+*Objective:* Model Tier Selection
 
 </details>
 
-### Q12
+### Q13
 
 A legal drafting assistant sends a 40,000-token firm style guide and 30 examples before each user question, several times a minute. Time to first token is 6 seconds. Which change most reduces both latency and cost without losing quality?
 
@@ -304,11 +327,11 @@ A legal drafting assistant sends a 40,000-token firm style guide and 30 examples
 - **C fails:** Lossy shortcut. The guide and examples are what make the drafts right.
 - **D fails:** Batch processing is asynchronous. It would make an interactive assistant slower.
 
-*Objective:* Implement prompt reuse strategies (caching, modular prompts, Skills)
+*Objective:* Cache Breakpoints and Reusable Packaging
 
 </details>
 
-### Q13
+### Q14
 
 An invoice extractor formats dates inconsistently and confuses 'ship date' with 'invoice date' on unusual layouts. Which first change is most effective?
 
@@ -327,11 +350,11 @@ An invoice extractor formats dates inconsistently and confuses 'ship date' with 
 - **B fails:** Wrong trigger. More randomness increases inconsistency.
 - **C fails:** Bigger model. Try the cheap, targeted fix first and let evals decide.
 
-*Objective:* Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought)
+*Objective:* Prompting Technique Selection
 
 </details>
 
-### Q14
+### Q15
 
 A financial-analysis feature answers multi-step questions. Final answers are often wrong, yet when the model shows its steps the logic is usually right and the arithmetic sometimes slips. What is the best fix?
 
@@ -350,11 +373,11 @@ A financial-analysis feature answers multi-step questions. Final answers are oft
 - **C fails:** Lossy shortcut. It suppresses the reasoning the task needs.
 - **D fails:** Self-reported confidence is not calibrated, so it is a weak filter.
 
-*Objective:* Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought)
+*Objective:* Prompting Technique Selection
 
 </details>
 
-### Q15
+### Q16
 
 A support agent handles cases that run 200+ turns with many large tool results. Late in a case it forgets constraints the customer stated early, and cost per case keeps rising. What is the best approach?
 
@@ -373,11 +396,11 @@ A support agent handles cases that run 200+ turns with many large tool results. 
 - **B fails:** Lossy shortcut. It deletes exactly the early constraints that matter.
 - **D fails:** Lossy shortcut. Restarting loses the case state.
 
-*Objective:* Optimize context windows and manage token usage
+*Objective:* Reasoning Effort and Context Lifecycle
 
 </details>
 
-### Q16
+### Q17
 
 A bank is designing the system prompt for a customer chatbot. Which TWO items belong in the system prompt? **(Choose TWO.)**
 
@@ -397,11 +420,11 @@ A bank is designing the system prompt for a customer chatbot. Which TWO items be
 - **C fails:** Authorization must come from the authenticated session, not from text the model reads.
 - **E fails:** Secrets never go into prompts. Tools authenticate server-side.
 
-*Objective:* Design system prompts, templates, and guardrails
+*Objective:* System Prompt Diagnosis and Revision
 
 </details>
 
-### Q17
+### Q18
 
 Thirty teams each have procedural knowledge (brand rules, report templates, analysis scripts) that Claude should use across Claude apps and Claude Code. Loading all of it into every prompt wastes context. What is the best mechanism?
 
@@ -420,11 +443,11 @@ Thirty teams each have procedural knowledge (brand rules, report templates, anal
 - **C fails:** Over-engineering. Fine-tuning is costly and can't carry executable scripts or templates.
 - **D fails:** Manual and inconsistent. It does not scale.
 
-*Objective:* Implement prompt reuse strategies (caching, modular prompts, Skills)
+*Objective:* Cache Breakpoints and Reusable Packaging
 
 </details>
 
-### Q18
+### Q19
 
 A Q&A feature puts the user's question first, followed by a 120,000-token contract. Answers miss details in the middle of the document. What should change first?
 
@@ -443,7 +466,7 @@ A Q&A feature puts the user's question first, followed by a 120,000-token contra
 - **B fails:** Lossy shortcut. Answers that span sections get fragmented.
 - **C fails:** Wrong trigger. Temperature does not control attention.
 
-*Objective:* Optimize context windows and manage token usage
+*Objective:* Context Composition and Token Economics
 
 </details>
 
@@ -451,7 +474,7 @@ A Q&A feature puts the user's question first, followed by a 120,000-token contra
 
 ## D3: Integration
 
-### Q19
+### Q20
 
 An internal agent connects to seven MCP servers exposing 52 tools. It picks the wrong tool 18% of the time, and tool definitions use about 30,000 tokens per request. What is the best change?
 
@@ -470,11 +493,11 @@ An internal agent connects to seven MCP servers exposing 52 tools. It picks the 
 - **B fails:** Prompt emphasis does not shrink the catalog or the token cost.
 - **D fails:** Watch, don't remove. It measures the problem without fixing it.
 
-*Objective:* Evaluate tool/agent configuration for capability bloat
+*Objective:* Least-Privilege Tool Configuration
 
 </details>
 
-### Q20
+### Q21
 
 A CRM MCP server authenticates with one service account. The agent passes a user_email argument, taken from what the user typed in chat, to decide whose records to return. What is the core gap and fix?
 
@@ -493,11 +516,11 @@ A CRM MCP server authenticates with one service account. The agent passes a user
 - **C fails:** Transport encryption is irrelevant. The value itself is untrusted.
 - **D fails:** Watch, don't remove. The breach still happens.
 
-*Objective:* Analyze authentication and authorization requirements to identify security gaps
+*Objective:* Authentication and Authorization Posture
 
 </details>
 
-### Q21
+### Q22
 
 Reviewing a remote MCP server design, which TWO findings are security gaps? **(Choose TWO.)**
 
@@ -517,11 +540,11 @@ Reviewing a remote MCP server design, which TWO findings are security gaps? **(C
 - **D fails:** OAuth with PKCE is the recommended authorization flow.
 - **E fails:** Data minimization is good practice.
 
-*Objective:* Analyze authentication and authorization requirements to identify security gaps
+*Objective:* Authentication and Authorization Posture
 
 </details>
 
-### Q22
+### Q23
 
 A customer chat has a full-response p95 latency of 9 s against a 4 s SLA. Accuracy is 94% against a 90% target. It uses a large model at high effort and sends the top 20 retrieved chunks. Which approach best resolves this?
 
@@ -540,11 +563,11 @@ A customer chat has a full-response p95 latency of 9 s against a 4 s SLA. Accura
 - **C fails:** Lossy shortcut. Accuracy would collapse below target.
 - **D fails:** Streaming improves perceived latency only. The SLA is on the full response.
 
-*Objective:* Evaluate accuracy-latency trade-offs and justify configuration decisions
+*Objective:* Relieving the Binding Performance Constraint
 
 </details>
 
-### Q23
+### Q24
 
 A multi-agent system in production gives occasional wrong answers that the team cannot reproduce. Logs capture only the final answer. Which monitoring strategy fits?
 
@@ -563,11 +586,11 @@ A multi-agent system in production gives occasional wrong answers that the team 
 - **B fails:** Bigger model without a diagnosis.
 - **C fails:** Users report a fraction of failures, and the traces still won't exist.
 
-*Objective:* Analyze observability challenges and select monitoring strategies at scale
+*Objective:* Instrumentation and Monitoring Gaps
 
 </details>
 
-### Q24
+### Q25
 
 A RAG system over equipment manuals uses fixed 500-token chunks. Tables and multi-step procedures are split mid-step, and answers skip steps. What is the best fix?
 
@@ -586,11 +609,11 @@ A RAG system over equipment manuals uses fixed 500-token chunks. Tables and mult
 - **B fails:** Bigger model. It would guess missing steps, which is hallucination.
 - **D fails:** Smaller chunks fragment procedures further.
 
-*Objective:* Design a RAG pipeline with appropriate chunking and indexing strategies
+*Objective:* Retrieval Architecture Selection
 
 </details>
 
-### Q25
+### Q26
 
 Technicians search with part numbers such as 'XR-7741-B' and error codes. Embedding-only retrieval returns similar but wrong parts. Which change fits the query pattern?
 
@@ -609,11 +632,11 @@ Technicians search with part numbers such as 'XR-7741-B' and error codes. Embedd
 - **C fails:** Larger chunks dilute relevance.
 - **D fails:** Prompt as policy. The model can't verify what retrieval never returned.
 
-*Objective:* Apply retrieval strategies matched to data shape and query pattern
+*Objective:* Retrieval Architecture Selection
 
 </details>
 
-### Q26
+### Q27
 
 Managers ask questions like 'What were Q3 sales by region for product line X?' The data lives in a sales data warehouse. Which retrieval strategy fits?
 
@@ -632,11 +655,11 @@ Managers ask questions like 'What were Q3 sales by region for product line X?' T
 - **C fails:** Lossy and impossible at warehouse scale.
 - **D fails:** Pre-summaries go stale and can't answer arbitrary slices.
 
-*Objective:* Apply retrieval strategies matched to data shape and query pattern
+*Objective:* Retrieval Architecture Selection
 
 </details>
 
-### Q27
+### Q28
 
 A fixed back-end pipeline calls one internal pricing service at a known step. No other client needs it. The team wants to wrap the service as an MCP server first. What do you recommend?
 
@@ -655,11 +678,11 @@ A fixed back-end pipeline calls one internal pricing service at a known step. No
 - **B fails:** A2A is for independent agents, not a deterministic service call.
 - **D fails:** Moves a deterministic step into model judgment for no benefit.
 
-*Objective:* Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)
+*Objective:* Connection Mechanism Selection
 
 </details>
 
-### Q28
+### Q29
 
 A company wants its data platform usable from Claude Desktop, Claude Code, and three custom agents built by different teams. Which integration fits?
 
@@ -678,11 +701,11 @@ A company wants its data platform usable from Claude Desktop, Claude Code, and t
 - **B fails:** Over-engineering. No independent agent needs to negotiate here.
 - **C fails:** Stale data and no access control.
 
-*Objective:* Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)
+*Objective:* Connection Mechanism Selection
 
 </details>
 
-### Q29
+### Q30
 
 A supplier's inventory agent and a retailer's procurement agent, built by different companies on different stacks, must negotiate stock reservations. Each owns its tools, state, and policies. Which mechanism fits?
 
@@ -701,11 +724,11 @@ A supplier's inventory agent and a retailer's procurement agent, built by differ
 - **C fails:** Neither company will hand over its agent, data, and policies.
 - **D fails:** Unstructured and unreliable for transactional commitments.
 
-*Objective:* Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)
+*Objective:* Connection Mechanism Selection
 
 </details>
 
-### Q30
+### Q31
 
 An agent can call any of 400 internal API endpoints. Loading every schema costs about 150,000 tokens per request, and most tasks touch three or four endpoints. Which strategy fits?
 
@@ -724,15 +747,38 @@ An agent can call any of 400 internal API endpoints. Loading every schema costs 
 - **C fails:** Lossy shortcut. Real tasks need the long tail.
 - **D fails:** Bigger model. It does not fix selection across 400 tools.
 
-*Objective:* Evaluate progressive discovery vs. monolithic context strategy
+*Objective:* Progressive Discovery vs. Monolithic Context Loading
+
+</details>
+
+### Q32
+
+A support-triage agent runs on several hundred workers. When the API returns a 429, all the workers retry at the same moment and trigger another wave of 429s. Traces also show that some retried requests had already created a ticket, so customers receive duplicates. Which change fixes both problems?
+
+- A. Honor retry-after, back off with jitter, and attach an idempotency key to each ticket-creation call.
+- B. Retry at a fixed one-second interval, and tell the model to look for an existing ticket before creating one.
+- C. Add more workers to drain the backlog faster, and merge duplicate tickets in a nightly cleanup job.
+- D. Move to a more capable model that needs fewer calls per ticket, and raise the maximum retry count.
+
+<details><summary>Answer</summary>
+
+**Answer: A**
+
+**Why A wins:** The server's wait time plus jitter spreads the retries out, and the key lets the ticket tool recognize a repeated call and return the first ticket. Each failure gets its own control.
+
+- **B fails:** Prompt as policy. The repeat comes from the retry code, where an instruction has no effect, and a fixed interval keeps the workers in step.
+- **C fails:** Watch, don't remove. Customers still receive the duplicates, and more workers push harder on a limit already reached.
+- **D fails:** Bigger model. Neither the synchronized retries nor the repeated ticket comes from the model, and more retries worsen both.
+
+*Objective:* Production Reliability Controls
 
 </details>
 
 ---
 
-## D4: Evaluation, Testing & Optimization
+## D4: Evaluation, Testing, and Optimization
 
-### Q31
+### Q33
 
 Which success criterion for a document-summarization feature is best?
 
@@ -751,35 +797,34 @@ Which success criterion for a document-summarization feature is best?
 - **B fails:** Vague and lagging. It can't gate a release.
 - **D fails:** A design choice, not a success criterion.
 
-*Objective:* Define evaluation metrics (accuracy, latency, cost, safety, security)
+*Objective:* Deriving Evaluations from Business Processes
 
 </details>
 
-### Q32
+### Q34
 
-A system classifies support tickets and drafts replies. Which TWO evaluation practices are sound? **(Choose TWO.)**
+A pairwise LLM judge compares two prompt versions, always showing the current version first. It prefers the current version in 71% of 400 cases. Human reviewers of the same cases split evenly, and the two versions write answers of similar length. What is the best correction?
 
-- A. Code-based exact-match grading for the category labels.
-- B. The same prompt and model under test grade their own replies as the only judge.
-- C. An LLM judge with a detailed rubric for reply accuracy and tone, validated against a human-graded sample.
-- D. Testing only on 20 hand-picked tickets that the current prompt already handles well.
-- E. Tuning prompts against the full dataset, including the held-out set.
+- A. Use a more capable model as the judge, keep the display order, and rerun the same 400 cases.
+- B. Tell the judge to ignore the order in which answers appear, then accept its new verdicts.
+- C. Grow the comparison from 400 to 4,000 cases so that any preference in the judge averages out.
+- D. Judge each pair in both orders, count only consistent wins, and re-check against human labels.
 
 <details><summary>Answer</summary>
 
-**Answer: A, C**
+**Answer: D**
 
-**Why A, C wins:** Mixed methods: code grading where outputs are checkable, a validated LLM judge where they are nuanced.
+**Why D wins:** The judge favors whichever answer it sees first, which is position bias. Scoring both orders cancels the effect, and the human labels show whether the corrected judge can be trusted.
 
-- **B fails:** Self-grading shares the system's blind spots.
-- **D fails:** Cherry-picked cases hide failures.
-- **E fails:** Tuning on the held-out set leaks it and inflates scores.
+- **A fails:** Bigger model. The current version still gets the favored position in every case.
+- **B fails:** Prompt as policy. An instruction may soften the bias, and nobody checks whether it did.
+- **C fails:** Wrong trigger. The error is systematic, not noise, so more cases repeat it with more confidence.
 
-*Objective:* Design evaluation datasets and test frameworks using mixed methodologies
+*Objective:* LLM-as-Judge Design and Bias
 
 </details>
 
-### Q33
+### Q35
 
 A new prompt variant scores 2.1 points higher on an LLM-judge metric across 60 conversations. Cost and latency are unchanged. The PM wants a global rollout today. What is best?
 
@@ -798,11 +843,11 @@ A new prompt variant scores 2.1 points higher on an LLM-judge metric across 60 c
 - **C fails:** Overclaims in the other direction. The effect may be real.
 - **D fails:** Several simultaneous changes make the result unattributable.
 
-*Objective:* Conduct A/B testing and iterative improvements
+*Objective:* Experimental Design for Configuration Comparison
 
 </details>
 
-### Q34
+### Q36
 
 After moving to a newer model version, a JSON extraction pipeline still returns valid JSON, but string fields now include extra commentary. Prompts and retrieval are unchanged. What is the most likely cause and first fix?
 
@@ -821,11 +866,11 @@ After moving to a newer model version, a JSON extraction pipeline still returns 
 - **B fails:** Wrong trigger. Temperature doesn't add commentary.
 - **C fails:** Wrong trigger. Context windows don't shrink.
 
-*Objective:* Diagnose system issues (prompt failure, hallucinations, model mismatch)
+*Objective:* Model Version Migration
 
 </details>
 
-### Q35
+### Q37
 
 A policy Q&A bot sometimes invents clauses when the knowledge base lacks an answer. For those questions, retrieval returns only low-relevance chunks. What combination works best?
 
@@ -844,11 +889,11 @@ A policy Q&A bot sometimes invents clauses when the knowledge base lacks an answ
 - **C fails:** Deterministic sampling still fabricates, just consistently.
 - **D fails:** Teaches confidence, which worsens fabrication.
 
-*Objective:* Diagnose system issues (prompt failure, hallucinations, model mismatch)
+*Objective:* Root-Cause Isolation from Logs and Traces
 
 </details>
 
-### Q36
+### Q38
 
 After switching to a smaller model for cost, overall accuracy drops 2 points. All of the drop comes from multi-clause legal questions, 8% of traffic. Other categories are unchanged. What is best?
 
@@ -867,11 +912,11 @@ After switching to a smaller model for cost, overall accuracy drops 2 points. Al
 - **B fails:** Accepts a known, fixable failure.
 - **D fails:** Unmeasured prompt tweak instead of a targeted, testable fix.
 
-*Objective:* Diagnose system issues (prompt failure, hallucinations, model mismatch)
+*Objective:* Root-Cause Isolation from Logs and Traces
 
 </details>
 
-### Q37
+### Q39
 
 Every night, 50,000 product descriptions are generated with the same 6,000-token instructions. Nothing is user-facing until morning. What is the best cost optimization?
 
@@ -890,58 +935,34 @@ Every night, 50,000 product descriptions are generated with the same 6,000-token
 - **C fails:** Raises cost with no stated quality problem.
 - **D fails:** Lossy shortcut. The instructions drive quality.
 
-*Objective:* Optimize token usage, latency, and cost-performance trade-offs
-
-</details>
-
-### Q38
-
-Which metric should guide cost optimization for an agent that resolves support tickets?
-
-- A. Cost per input token across all requests.
-- B. Total monthly tokens consumed by the agent.
-- C. Average response length in tokens.
-- D. Cost per successfully resolved ticket, including retries and human rework.
-
-<details><summary>Answer</summary>
-
-**Answer: D**
-
-**Why D wins:** The business pays per outcome. A cheaper configuration that fails more can cost more after retries and escalations.
-
-- **A fails:** Per-token price ignores how many tokens and attempts a resolution takes.
-- **B fails:** Volume rises with success. It isn't efficiency.
-- **C fails:** Length is a proxy that says nothing about resolution.
-
-*Objective:* Optimize token usage, latency, and cost-performance trade-offs
-
-</details>
-
-### Q39
-
-Which TWO conditions should trigger alerts for a production Claude system? **(Choose TWO.)**
-
-- A. Any single user complaint about tone.
-- B. A sustained drop in sampled LLM-judge scores against the baseline.
-- C. Any request that uses more than 1,000 tokens.
-- D. Refusal rate or schema-failure rate rising above a set threshold.
-- E. The model name appearing in application logs.
-
-<details><summary>Answer</summary>
-
-**Answer: B, D**
-
-**Why B, D wins:** Alert on sustained drift in quality and safety signals measured against thresholds.
-
-- **A fails:** A single complaint is noise for paging. Track it as a trend.
-- **C fails:** Normal usage. It would page constantly.
-- **E fails:** Expected and harmless.
-
-*Objective:* Monitor system performance using logging and observability tools
+*Objective:* Cost and Latency Optimization
 
 </details>
 
 ### Q40
+
+A benefits assistant passed its release gates: 94% accuracy on 300 curated questions and p95 latency under 4 s. In its first week, reviewers find many answers that cite plan documents which do not support what the answer says. Which addition to the evaluation suite would have caught this before release?
+
+- A. A higher accuracy gate, 98% on the same 300 questions, met by moving to a more capable model.
+- B. A groundedness metric that checks claims against their cited passages, on production-like questions.
+- C. A weekly report on how often users open the cited documents, with an alert when the rate drops.
+- D. A format check that every answer carries a citation, backed by a system-prompt rule requiring one.
+
+<details><summary>Answer</summary>
+
+**Answer: B**
+
+**Why B wins:** The suite measured accuracy and latency but never whether the sources support the answer. Groundedness is the missing dimension, and the test cases must resemble what users really ask.
+
+- **A fails:** Bigger model. It raises the bar on a dimension that already passed and still never checks the sources.
+- **C fails:** Watch, don't remove. It reports on live users after release, and opening a document says nothing about support.
+- **D fails:** Prompt as policy. The failing answers already carry citations. Presence is not support.
+
+*Objective:* Evaluation Coverage Gaps
+
+</details>
+
+### Q41
 
 Input costs doubled week over week with flat traffic. Usage logs show cache_read_input_tokens fell to near zero right after a deploy that added the current timestamp at the start of the system prompt. What is the fix?
 
@@ -960,15 +981,38 @@ Input costs doubled week over week with flat traffic. Usage logs show cache_read
 - **B fails:** Asynchronous. Changes the product, not the cause.
 - **D fails:** Unrelated to cost.
 
-*Objective:* Optimize token usage, latency, and cost-performance trade-offs
+*Objective:* Cost and Latency Optimization
+
+</details>
+
+### Q42
+
+Anthropic announces the deprecation of the model snapshot your production system uses. What is the best response?
+
+- A. Wait until the retirement date, then switch to the newest model alias.
+- B. Treat it as a review trigger: run the eval suite on the successor snapshot, fix regressions, migrate to a pinned snapshot ID before retirement, and inform stakeholders.
+- C. Switch to the successor immediately without testing, since newer models are better.
+- D. Take no action. Deprecated models keep working indefinitely.
+
+<details><summary>Answer</summary>
+
+**Answer: B**
+
+**Why B wins:** Deprecations are planned lifecycle events. Evals gate the migration, and pinned snapshots keep behavior stable.
+
+- **A fails:** Last-minute and alias-based, so behavior can change without warning.
+- **C fails:** Skips the eval gate.
+- **D fails:** Retired models stop serving requests.
+
+*Objective:* Model Version Migration
 
 </details>
 
 ---
 
-## D5: Governance, Safety & Risk Management
+## D5: Governance, Safety, and Risk Management
 
-### Q41
+### Q43
 
 A procurement agent approves purchase orders. Policy says orders over $10,000 need a director's approval. The rule is in the system prompt, yet logs show three violations last month. What is the best fix?
 
@@ -987,11 +1031,11 @@ A procurement agent approves purchase orders. Policy says orders over $10,000 ne
 - **C fails:** Watch, don't remove. It records violations after they happen.
 - **D fails:** Bigger model. Still best effort.
 
-*Objective:* Implement guardrails and safety controls
+*Objective:* Guardrail Placement
 
 </details>
 
-### Q42
+### Q44
 
 A public chatbot that can create support tickets screens inputs with a moderation classifier. The classifier times out on 1% of requests. What should happen to those requests?
 
@@ -1010,11 +1054,11 @@ A public chatbot that can create support tickets screens inputs with a moderatio
 - **B fails:** Unbounded latency. Users abandon.
 - **C fails:** The screened input is grading itself, which defeats the control.
 
-*Objective:* Implement guardrails and safety controls
+*Objective:* Guardrail Placement
 
 </details>
 
-### Q43
+### Q45
 
 An agent reads inbound customer emails and has tools to search the CRM and send emails. What is the biggest risk class, and what is the primary mitigation?
 
@@ -1033,11 +1077,11 @@ An agent reads inbound customer emails and has tools to search the CRM and send 
 - **C fails:** Not a safety risk.
 - **D fails:** Not the dominant risk for this design.
 
-*Objective:* Identify risks, limitations, and failure modes of LLM systems
+*Objective:* Prompt Injection Surface and Controls
 
 </details>
 
-### Q44
+### Q46
 
 A clinical-information assistant refuses 12% of legitimate clinician questions about drug dosing. What should the architect do first?
 
@@ -1056,11 +1100,11 @@ A clinical-information assistant refuses 12% of legitimate clinician questions a
 - **B fails:** Unmeasured switch.
 - **D fails:** Shifts the burden to users and hides the problem.
 
-*Objective:* Identify risks, limitations, and failure modes of LLM systems
+*Objective:* Guardrail Placement
 
 </details>
 
-### Q45
+### Q47
 
 Which human-in-the-loop routing is best for an insurance claims assistant?
 
@@ -1079,11 +1123,11 @@ Which human-in-the-loop routing is best for an insurance claims assistant?
 - **C fails:** Self-reported confidence is not calibrated.
 - **D fails:** Watch, don't remove. Errors reach customers first.
 
-*Objective:* Apply human-in-the-loop validation strategies
+*Objective:* Human-in-the-Loop Checkpoints
 
 </details>
 
-### Q46
+### Q48
 
 A US hospital wants Claude to summarize patient records containing PHI. What must be in place before any PHI is sent?
 
@@ -1102,11 +1146,11 @@ A US hospital wants Claude to summarize patient records containing PHI. What mus
 - **B fails:** The model can't process ciphertext.
 - **C fails:** Names are one of many identifiers. The rest is still PHI.
 
-*Objective:* Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)
+*Objective:* Architectural Controls for Compliance Obligations
 
 </details>
 
-### Q47
+### Q49
 
 An EU retailer's support assistant processes customer personal data. Which TWO controls address GDPR obligations? **(Choose TWO.)**
 
@@ -1126,11 +1170,11 @@ An EU retailer's support assistant processes customer personal data. Which TWO c
 - **D fails:** The model reading a notice doesn't inform users or limit processing.
 - **E fails:** Violates storage limitation.
 
-*Objective:* Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)
+*Objective:* Architectural Controls for Compliance Obligations
 
 </details>
 
-### Q48
+### Q50
 
 A resume-screening assistant removed name and gender fields, and the team says it is now fair. What is the best next step?
 
@@ -1149,38 +1193,38 @@ A resume-screening assistant removed name and gender fields, and the team says i
 - **B fails:** Prompt as policy.
 - **D fails:** Bigger model. No measurement.
 
-*Objective:* Address ethical AI considerations (bias, fairness, transparency)
+*Objective:* Bias Source Identification and Mitigation
+
+</details>
+
+### Q51
+
+A pre-launch review of a finance agent lists four findings: a third-party Skill that nobody has reviewed and that holds write credentials to the ledger, answers longer than users want, a usage dashboard that loads slowly, and an occasional typo in summaries. How should the architect rank them?
+
+- A. The typos first, since users see them every day. Log the Skill's ledger writes for a quarterly review.
+- B. All four as equal launch blockers. Hold the release until each one is fixed and signed off.
+- C. The long answers first, since they raise token cost. Tell the Skill in the prompt not to alter records.
+- D. The Skill first, by impact and reach. Review it, pin it, and cut its credentials before the rest.
+
+<details><summary>Answer</summary>
+
+**Answer: D**
+
+**Why D wins:** Rank by exposure: how much damage a finding can do and how far it spreads. Unreviewed third-party code that can write to the ledger is a supply-chain risk; the other three are quality issues.
+
+- **A fails:** Watch, don't remove. A quarterly log review finds a bad ledger write months after it happened.
+- **B fails:** Over-engineering. A typo and a path to the ledger get the same effort, so nothing has been ranked.
+- **C fails:** Prompt as policy. The Skill keeps its write credentials whatever the prompt says.
+
+*Objective:* Risk Assessment and Ranking
 
 </details>
 
 ---
 
-## D6: Stakeholder Communication & Lifecycle Management
+## D6: Stakeholder Communication and Lifecycle Management
 
-### Q49
-
-A COO opens the first meeting with 'we want AI for operations.' What is the best opening move for the architect?
-
-- A. Ask about current processes, volumes, the metrics the COO reports, the cost of errors, and constraints such as data, compliance, and budget.
-- B. Demo the newest model's capabilities to show what is possible.
-- C. Propose a multi-agent reference architecture to anchor the conversation.
-- D. Ask which vector database and cloud provider the company prefers.
-
-<details><summary>Answer</summary>
-
-**Answer: A**
-
-**Why A wins:** Discovery starts from the business problem and its measures, so the design traces back to the business case.
-
-- **B fails:** Solution-first. Requirements are still unknown.
-- **C fails:** Architecture before requirements.
-- **D fails:** Technology questions before the problem is understood.
-
-*Objective:* Conduct structured discovery and requirement gathering
-
-</details>
-
-### Q50
+### Q52
 
 The CFO must choose between two model configurations for a claims summarizer. How should the architect present the choice?
 
@@ -1199,11 +1243,11 @@ The CFO must choose between two model configurations for a claims summarizer. Ho
 - **B fails:** Not decision-relevant for a CFO.
 - **D fails:** Over-engineering, and no trade-off is shown.
 
-*Objective:* Communicate architectural decisions and trade-offs
+*Objective:* Architecture Decision Records
 
 </details>
 
-### Q51
+### Q53
 
 Which SLA is most appropriate to agree with stakeholders for an AI drafting tool?
 
@@ -1222,34 +1266,11 @@ Which SLA is most appropriate to agree with stakeholders for an AI drafting tool
 - **C fails:** Not measurable or enforceable.
 - **D fails:** Abdicates expectation alignment.
 
-*Objective:* Manage stakeholder feedback loops and expectation alignment (including SLAs)
+*Objective:* Unsupportable Commitments in Requirements and SLAs
 
 </details>
 
-### Q52
-
-Two months after launch, accuracy on a newly added product line is 15 points below the others. Other categories are stable. What should the team do?
-
-- A. Re-architect to a multi-agent design with one agent per product line.
-- B. Switch to a different model vendor.
-- C. Pause the whole system until the issue is resolved.
-- D. Iterate locally: add the new line's documents and examples to retrieval and the eval set, tune, and verify. Re-architect only if the structure can't support it.
-
-<details><summary>Answer</summary>
-
-**Answer: D**
-
-**Why D wins:** A local failure calls for local iteration with evals. Re-architecture is for structural failures.
-
-- **A fails:** Over-engineering for a content gap.
-- **B fails:** Unmeasured and unrelated to the gap.
-- **C fails:** Over-reaction. Other categories work.
-
-*Objective:* Support lifecycle phases (discovery, design, handoff, monitoring, iteration)
-
-</details>
-
-### Q53
+### Q54
 
 The architect leaves the project in three weeks. Which TWO items must the handoff include so the system survives their absence? **(Choose TWO.)**
 
@@ -1269,57 +1290,11 @@ The architect leaves the project in three weeks. Which TWO items must the handof
 - **C fails:** Vision without operational detail.
 - **E fails:** Not searchable or maintainable.
 
-*Objective:* Document architectures and provide implementation guidance
-
-</details>
-
-### Q54
-
-Anthropic announces the deprecation of the model snapshot your production system uses. What is the best response?
-
-- A. Wait until the retirement date, then switch to the newest model alias.
-- B. Treat it as a review trigger: run the eval suite on the successor snapshot, fix regressions, migrate to a pinned snapshot ID before retirement, and inform stakeholders.
-- C. Switch to the successor immediately without testing, since newer models are better.
-- D. Take no action. Deprecated models keep working indefinitely.
-
-<details><summary>Answer</summary>
-
-**Answer: B**
-
-**Why B wins:** Deprecations are planned lifecycle events. Evals gate the migration, and pinned snapshots keep behavior stable.
-
-- **A fails:** Last-minute and alias-based, so behavior can change without warning.
-- **C fails:** Skips the eval gate.
-- **D fails:** Retired models stop serving requests.
-
-*Objective:* Support lifecycle phases (discovery, design, handoff, monitoring, iteration)
+*Objective:* Operational Handoff Completeness
 
 </details>
 
 ### Q55
-
-An enterprise prospect requires every workload to run inside its AWS account, under its existing AWS commitment, with data-residency controls. Its team asks about the direct Claude API. What do you recommend?
-
-- A. The direct Claude API, because new features usually arrive there first.
-- B. Wait until all access routes reach full feature parity before choosing.
-- C. Claude through Amazon Bedrock, because the procurement and residency constraints rule out other routes before latency or cost; flag any feature-availability differences.
-- D. Let each team pick its own route so they can compare later.
-
-<details><summary>Answer</summary>
-
-**Answer: C**
-
-**Why C wins:** Governance and procurement constraints eliminate options before any other trade-off applies.
-
-- **A fails:** Ignores the hard constraint.
-- **B fails:** Stalls the project indefinitely.
-- **D fails:** Fragmented governance and duplicated security review.
-
-*Objective:* Communicate architectural decisions and trade-offs
-
-</details>
-
-### Q56
 
 Midway through design, you learn the team assumed every document is in English. About 20% are in Spanish. What is the right practice?
 
@@ -1338,15 +1313,15 @@ Midway through design, you learn the team assumed every document is in English. 
 - **B fails:** Hides a design change from stakeholders.
 - **C fails:** Silently cuts scope the business needs.
 
-*Objective:* Conduct structured discovery and requirement gathering
+*Objective:* Operational Handoff Completeness
 
 </details>
 
 ---
 
-## D7: Developer Productivity & Operational Enablement
+## D7: Developer Productivity and Operational Enablement
 
-### Q57
+### Q56
 
 Security requires that no developer can run Claude Code in bypass-permissions mode or connect unapproved MCP servers. Where should this be configured?
 
@@ -1365,11 +1340,11 @@ Security requires that no developer can run Claude Code in bypass-permissions mo
 - **C fails:** Developers can change their own files.
 - **D fails:** Documentation is not enforcement.
 
-*Objective:* Configure Claude tools and environments for teams (e.g., Claude Code)
+*Objective:* Agent SDK and Claude Code Configuration
 
 </details>
 
-### Q58
+### Q57
 
 New hires' Claude Code sessions ignore the repo's testing conventions, while veterans' sessions follow them. Veterans keep the conventions in ~/.claude/CLAUDE.md. What is the fix?
 
@@ -1388,11 +1363,11 @@ New hires' Claude Code sessions ignore the repo's testing conventions, while vet
 - **B fails:** Bigger model. It can't follow conventions it never sees.
 - **C fails:** Personal scope again.
 
-*Objective:* Configure Claude tools and environments for teams (e.g., Claude Code)
+*Objective:* Agent SDK and Claude Code Configuration
 
 </details>
 
-### Q59
+### Q58
 
 A team wants Claude to review every pull request automatically, with structured output that a bot posts as comments. What is the best setup?
 
@@ -1411,29 +1386,52 @@ A team wants Claude to review every pull request automatically, with structured 
 - **C fails:** The author shares its own blind spots. Use an independent reviewer.
 - **D fails:** Not automated.
 
-*Objective:* Improve developer workflows using AI-assisted tooling
+*Objective:* Agent SDK and Claude Code Configuration
 
 </details>
 
-### Q60
+### Q59
 
-A production agent's answers degrade overnight, and on-call engineers page the architect every time. What is the best long-term fix?
+One team's Claude Code setup works well: a release skill, a hook that blocks edits to migration files, and an MCP connection to the issue tracker. Thirty other teams want it, and security requires that no team can switch the hook off. How should the setup be distributed?
 
-- A. Keep the architect on the on-call rotation permanently.
-- B. Move the agent to a more capable model.
-- C. Build runbooks that map symptoms to architectural causes (retrieval, prompt version, model change, tool errors), with traces, dashboards, and an eval command the team can run.
-- D. Disable the agent automatically whenever quality drops.
+- A. Ask each team to copy the .claude directory into its repositories and adapt the files as needed.
+- B. Describe the workflow and the protected files in a CLAUDE.md template that all repositories include.
+- C. Publish the workflow as a plugin in an internal marketplace, and enforce the hook in managed settings.
+- D. Build a central service that runs the workflow for all teams and replaces their local Claude Code.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** Connecting symptoms to causes and giving the team tools builds self-sufficiency.
+**Why C wins:** A plugin bundles the skill and the MCP connection into one versioned install, and managed settings apply the security rule where no team can override it.
 
-- **A fails:** The system stays dependent on one person.
-- **B fails:** Bigger model without a diagnosis.
-- **D fails:** Over-reaction, and it builds no capability.
+- **A fails:** Thirty copies drift apart, and any team can delete the hook.
+- **B fails:** Prompt as policy. CLAUDE.md is guidance, and it can't carry the hook or the MCP connection.
+- **D fails:** Over-engineering. It builds and operates a platform to share a few configuration files.
 
-*Objective:* Support debugging and operational issue resolution
+*Objective:* Packaging and Distributing Claude Code Workflows
+
+</details>
+
+### Q60
+
+A team merges about 40 AI-written pull requests a week. After an outage, nobody can explain why a merged change rewrote the retry logic. The author says Claude wrote it, and the approver says the tests passed. Which control addresses the cause?
+
+- A. A second Claude session reviews each pull request and approves it when it finds no problems.
+- B. A named human owner for every merge, who reviews the change, can explain it, and approves it.
+- C. A label on every AI-written pull request, with defect rates reviewed on a dashboard each quarter.
+- D. A more capable model that writes a detailed rationale into the description of each pull request.
+
+<details><summary>Answer</summary>
+
+**Answer: B**
+
+**Why B wins:** The gap is ownership, not code generation. One accountable person must understand and approve each change, whoever or whatever wrote it.
+
+- **A fails:** An independent AI review can find bugs, but still no person answers for the change.
+- **C fails:** Watch, don't remove. It counts unowned changes after they have shipped.
+- **D fails:** Bigger model. A generated rationale doesn't mean that anyone on the team read or understood it.
+
+*Objective:* Accountability for AI-Generated Code
 
 </details>

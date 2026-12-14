@@ -1,3 +1,5 @@
+Written 2026-10-13 against Exam Guide v1.0. Superseded by v1.1 (December 7, 2026): see `exam-guide-v1.1-2026-12-07.txt`.
+
 # Official Prep Path: Claude Certified Architect – Professional Prep Course
 
 The Anthropic Partner Academy hosts a five-course prep path for CCAR-P at https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional. Registration requires a Partner Academy account. The notes below record only the public structure of each course (title, blurb, table of contents, screen and checkpoint counts). Course content itself is not reproduced here.

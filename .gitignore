@@ -3,3 +3,4 @@
 # Course process artifacts (not student-facing content)
 Plans/
 walkthrough.md
+__pycache__/

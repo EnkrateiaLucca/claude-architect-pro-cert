@@ -95,7 +95,6 @@ li+li{margin-top:6px}
 .who li{padding-left:26px;position:relative}
 .who li::before{position:absolute;left:0;top:0;font-weight:700}
 .who.yes li::before{content:"✓";color:var(--good)}
-.who.no li::before{content:"✕";color:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
 .chips li{margin:0;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--surface-2);color:var(--ink-2)}
 .checks{list-style:none;padding:0;display:grid;gap:8px}
@@ -146,7 +145,9 @@ td{color:var(--ink-2)}
   .dready{grid-column:2;grid-row:2;margin-top:8px}
 }
 .objs{list-style:none;padding:0 4px 20px;margin:0}
-.obj{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:12px 0;border-top:1px dashed var(--line);color:var(--ink-2)}
+.obj{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start;padding:14px 0;border-top:1px dashed var(--line);color:var(--ink-2)}
+.ob{display:grid;gap:3px;max-width:66ch;font-size:15px;line-height:1.5}
+.ob b{font-size:16px;color:var(--ink);line-height:1.35}
 @media (max-width:560px){.obj{grid-template-columns:1fr}}
 .rate{position:relative;display:inline-flex;gap:2px;margin:0;padding:3px;border:1px solid var(--line);border-radius:9px;min-width:0;justify-self:start;background:var(--surface)}
 .rate input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
@@ -208,13 +209,13 @@ footer p+p{margin-top:6px}
 </style>
 
 <header class="wrap hero">
-  <p class="eyebrow">Study companion · Exam guide v1.0 · Effective July 2026</p>
+  <p class="eyebrow">Study companion · Exam guide v1.1 · Effective December 7, 2026</p>
   <h1>Claude Certified Architect – Professional</h1>
-  <p class="lead">This exam checks that you can design, build and deliver production-grade AI systems on Claude. You pick models and API patterns, engineer prompts and context, integrate Claude into enterprise systems, and design for evaluation, security and governance.</p>
+  <p class="lead">This exam checks that you can design, build and deliver production-grade AI systems on Claude. You pick models, architectures, deployment surfaces and API patterns, engineer prompts and context, integrate Claude into enterprise systems, and design for evaluation, security and governance.</p>
   <dl class="facts">
     <div><dt>Exam code</dt><dd><b>CCAR-P</b><small>proctored by Pearson VUE</small></dd></div>
-    <div><dt>Items</dt><dd><b>63</b><small>multiple choice and multiple response</small></dd></div>
-    <div><dt>Time</dt><dd><b>120 min</b><small>≈ 1 min 54 s per item</small></dd></div>
+    <div><dt>Items</dt><dd><b>70</b><small>60 scored + 10 unscored, not marked</small></dd></div>
+    <div><dt>Time</dt><dd><b>120 min</b><small>≈ 1 min 43 s per item</small></dd></div>
     <div><dt>To pass</dt><dd><b>720</b><small>scaled score, 100–1,000</small></dd></div>
     <div><dt>Fee</dt><dd><b>$175</b><small>USD, charged per attempt</small></dd></div>
     <div><dt>Valid for</dt><dd><b>12 mo</b><small>free on-time renewal</small></dd></div>
@@ -235,7 +236,7 @@ footer p+p{margin-top:6px}
 <!-- OVERVIEW -->
 <section id="overview" class="panel" role="tabpanel" aria-labelledby="tab-overview">
   <div class="panel-head"><h2>What the credential proves</h2><button type="button" class="ghost" data-expand>Expand all</button></div>
-  <p class="prose">The credential is an independent check that you can architect Claude-based solutions in production. It tells employers, clients and teams that you can own, or significantly contribute to, the full lifecycle of a Claude-powered system.</p>
+  <p class="prose">The credential is an independent check that you can design, implement and govern Claude-powered solutions in production. It tells employers, clients and teams that you can turn business requirements into scalable, secure and reliable architectures.</p>
 
   <div class="split">
     <div class="card who yes">
@@ -248,14 +249,14 @@ footer p+p{margin-top:6px}
         <li>Senior software engineers</li>
       </ul>
     </div>
-    <div class="card who no">
-      <h3>Not built for</h3>
-      <p class="small muted">Anyone without experience designing end-to-end AI systems.</p>
+    <div class="card who yes">
+      <h3>Works daily with</h3>
+      <p class="small muted">The tools the guide expects you to know, on the Anthropic API, Amazon Bedrock, Google Vertex AI and Microsoft Foundry.</p>
       <ul>
-        <li>Entry-level developers</li>
-        <li>Casual users of Claude-based apps</li>
-        <li>Purely non-technical roles</li>
-        <li>Prompt writing with no system design responsibility</li>
+        <li>Claude Developer Platform</li>
+        <li>Agent Skills and Claude Code</li>
+        <li>Claude Agent SDK and Managed Agents</li>
+        <li>Model Context Protocol (MCP)</li>
       </ul>
     </div>
   </div>
@@ -265,47 +266,49 @@ footer p+p{margin-top:6px}
 
   <div class="folds">
     <details class="fold" id="can-do">
-      <summary><span class="ft">What a certified architect can do</span><span class="fs">Seven capabilities, from prototyping to explaining decisions to stakeholders</span></summary>
+      <summary><span class="ft">What a certified architect can do</span><span class="fs">The guide's seven areas, from end-to-end design to explaining decisions to stakeholders</span></summary>
       <div class="fb">
         <ul>
-          <li>Design and prototype AI-driven solutions that address real business problems</li>
-          <li>Select appropriate models, architectures and API patterns for specific use cases</li>
-          <li>Implement prompt engineering and context strategies to guide model behavior</li>
-          <li>Integrate Claude into production systems using APIs, orchestration tools and data pipelines</li>
-          <li>Apply evaluation, monitoring and observability practices to ensure solution quality</li>
-          <li>Incorporate security, compliance and governance considerations into system design</li>
-          <li>Collaborate with cross-functional stakeholders and communicate architectural decisions effectively</li>
+          <li>Designing end-to-end enterprise Claude architectures, including reference architectures, integration patterns, and feasibility scoping under regulatory, security, and cost constraints, and leading design decisions through to deployment</li>
+          <li>Selecting appropriate models, architectures, deployment surfaces, and API patterns for specific use cases</li>
+          <li>Implementing prompt engineering and context strategies to guide model behavior</li>
+          <li>Integrating Claude into production systems using APIs, orchestration tools, and data pipelines</li>
+          <li>Applying evaluation, monitoring, and observability practices to ensure solution quality</li>
+          <li>Incorporating security, compliance, and governance considerations into system design</li>
+          <li>Collaborating with cross-functional stakeholders and communicating architectural decisions effectively</li>
         </ul>
       </div>
     </details>
 
-    <details class="fold" id="mqc">
-      <summary><span class="ft">The minimally qualified candidate (MQC)</span><span class="fs">The person the passing score is set for, and the experience the guide recommends</span></summary>
+    <details class="fold" id="audience">
+      <summary><span class="ft">Who the exam is written for</span><span class="fs">The work these architects do, and the experience they typically have</span></summary>
       <div class="fb">
-        <p>The MQC designs, implements and governs Claude-powered solutions in production. They combine an engineering mindset with real deployment experience and turn business requirements into scalable, secure and reliable architectures.</p>
-        <p>They can design end-to-end systems that cover prompt and context engineering, retrieval-augmented generation (RAG), API integration, orchestration and evaluation. They understand the trade-offs between cost, latency, performance, safety and maintainability.</p>
-        <h4>Recommended experience <span class="muted" style="font-weight:400">· tick what you already have</span></h4>
+        <p>"Professional candidates own, or significantly contribute to, the full lifecycle of Claude-powered systems, from initial discovery through deployment and operationalization."</p>
+        <p>They choose models, prompts, context and orchestration, and they answer for safety, compliance and governance. They advise clients or internal teams and bring security, legal and executive stakeholders into decisions about risk. They also debug complex systems, analyze logs, and review code and architecture diagrams.</p>
+        <p>They are at home in production cloud environments, regulated enterprises with data residency and audit obligations, multi-tenant SaaS architectures and CI/CD pipelines.</p>
+        <h4>Typical experience <span class="muted" style="font-weight:400">· tick what you already have</span></h4>
         <ul class="checks">
-          <li><label><input type="checkbox" id="exp-0" data-c="exp-0"><span>A foundation in software engineering practice: modular design, separation of concerns, scalability</span></label></li>
-          <li><label><input type="checkbox" id="exp-1" data-c="exp-1"><span>3+ years in systems architecture or platform engineering</span></label></li>
-          <li><label><input type="checkbox" id="exp-2" data-c="exp-2"><span>6+ months hands-on with Claude or comparable LLM systems in production</span></label></li>
-          <li><label><input type="checkbox" id="exp-3" data-c="exp-3"><span>Delivered end-to-end systems from discovery through deployment and operations</span></label></li>
+          <li><label><input type="checkbox" id="exp-0" data-c="exp-0"><span>3+ years in systems architecture or platform engineering</span></label></li>
+          <li><label><input type="checkbox" id="exp-1" data-c="exp-1"><span>6+ months hands-on with Claude in production</span></label></li>
+          <li><label><input type="checkbox" id="exp-2" data-c="exp-2"><span>A strong foundation in software engineering practice: modular design, separation of concerns, scalability</span></label></li>
+          <li><label><input type="checkbox" id="exp-3" data-c="exp-3"><span>Comfort with retrieval infrastructure, observability and evaluation tooling, and enterprise identity and secrets management</span></label></li>
         </ul>
-        <p class="note">There are no prerequisites. The experience above is recommended, not required. The credential is awarded on exam performance alone.</p>
+        <p class="note">There are no prerequisites. The experience above is typical, not required. Architect – Foundations is recommended, and the guide treats its scope as "assumed knowledge for this exam." The credential is awarded on exam performance alone.</p>
       </div>
     </details>
 
     <details class="fold" id="exam-details">
-      <summary><span class="ft">Exam details</span><span class="fs">Format, delivery, scoring, fee and validity in one table</span></summary>
+      <summary><span class="ft">Exam details</span><span class="fs">Format, delivery, prerequisites, scoring, fee and validity in one table</span></summary>
       <div class="fb">
         <div class="table-scroll">
           <table>
             <tr><th>Credential</th><td>Claude Certified Architect – Professional</td></tr>
             <tr><th>Exam code</th><td>CCAR-P</td></tr>
-            <tr><th>Number of items</th><td>63</td></tr>
-            <tr><th>Item format</th><td>Multiple choice and multiple response. Each item states how many responses to select.</td></tr>
+            <tr><th>Number of items</th><td>70: 60 scored and 10 unscored. Unscored items are not identified and do not affect your score.</td></tr>
+            <tr><th>Item format</th><td>Scenario-based multiple choice. Each item states how many responses to select.</td></tr>
             <tr><th>Time limit</th><td>120 minutes</td></tr>
             <tr><th>Delivery</th><td>Proctored, online and/or at a test center, per program policy</td></tr>
+            <tr><th>Prerequisites</th><td>None. Architect – Foundations is recommended, not required.</td></tr>
             <tr><th>Passing score</th><td>Scaled score of 720 on a 100–1,000 scale</td></tr>
             <tr><th>Exam fee</th><td>$175 USD</td></tr>
             <tr><th>Validity</th><td>12 months from the date the credential is awarded</td></tr>
@@ -320,12 +323,12 @@ footer p+p{margin-top:6px}
 <!-- BLUEPRINT -->
 <section id="blueprint" class="panel" role="tabpanel" aria-labelledby="tab-blueprint" hidden>
   <div class="panel-head"><h2>Exam blueprint</h2><button type="button" class="ghost" data-expand>Expand all</button></div>
-  <p class="prose">Seven domains. Each weight is the approximate share of scored items. Select a domain to see the objectives exam items are written against.</p>
+  <p class="prose">Seven domains. Each weight is the approximate share of scored items. Select a domain to see the skills exam items are written against, in the guide's own words.</p>
   <div class="wbar-wrap" id="wbar-wrap">
     <div class="wbar" id="wbar" role="group" aria-label="Domain weights"></div>
     <div class="tip" id="tip" role="status" hidden></div>
   </div>
-  <p class="small muted">Integration (19%) and Solution Design (17%) make up over a third of the exam. Developer Productivity is the smallest domain at 7%, about 4 items.</p>
+  <p class="small muted">Integration (21%) and Solution Design and Architecture (18%) make up over a third of the exam. Stakeholder Communication and Lifecycle Management is the smallest domain at 7%, about 4 items. Item counts are weight × 60 scored items, rounded, so they add up to 61.</p>
 
   <div class="card ready">
     <div class="ready-top">
@@ -347,11 +350,13 @@ footer p+p{margin-top:6px}
   <div class="panel-head"><h2>How to prepare</h2></div>
   <p class="prose">No course is required, and no single resource guarantees a pass. Combine hands-on work with these steps.</p>
   <ul class="checks">
-    <li><label><input type="checkbox" id="prep-0" data-c="prep-0"><span>Study the blueprint and self-assess against each objective. The Blueprint tab lets you rate every one.</span></label></li>
-    <li><label><input type="checkbox" id="prep-1" data-c="prep-1"><span>Review the official Anthropic docs for the Claude API, models, prompt engineering, MCP and Skills</span></label></li>
-    <li><label><input type="checkbox" id="prep-2" data-c="prep-2"><span>Build and run at least one end-to-end Claude solution, including RAG, evaluation and observability</span></label></li>
-    <li><label><input type="checkbox" id="prep-3" data-c="prep-3"><span>Practice architectural decisions: model selection, integration protocols and security trade-offs</span></label></li>
-    <li><label><input type="checkbox" id="prep-4" data-c="prep-4"><span>Work through the sample questions below to learn the item style</span></label></li>
+    <li><label><input type="checkbox" id="prep-0" data-c="prep-0"><span>Study the blueprint and self-assess against each skill. The Blueprint tab lets you rate every one.</span></label></li>
+    <li><label><input type="checkbox" id="prep-1" data-c="prep-1"><span>Review the Architect – Foundations exam guide. This exam assumes you know its scope.</span></label></li>
+    <li><label><input type="checkbox" id="prep-2" data-c="prep-2"><span>Review the official Anthropic docs for the Claude Developer Platform, Agent Skills, Claude Code and the Agent SDK, Managed Agents and MCP. Include how features and data handling differ across the Anthropic API, Amazon Bedrock, Google Vertex AI and Microsoft Foundry.</span></label></li>
+    <li><label><input type="checkbox" id="prep-3" data-c="prep-3"><span>Design and deliver at least one end-to-end Claude solution in production: model and surface selection, prompt and context engineering, retrieval or tools, an evaluation suite, observability and layered guardrails</span></label></li>
+    <li><label><input type="checkbox" id="prep-4" data-c="prep-4"><span>Practice the decisions the exam tests: judge an architecture against its constraints, diagnose a failure from logs and traces, calibrate an LLM judge against human review, choose reliability and security controls, place human approval by reversibility and stakes, and find the gaps in requirements, decision records and handoff packages</span></label></li>
+    <li><label><input type="checkbox" id="prep-5" data-c="prep-5"><span>Practice reading artifacts other people produced: architecture diagrams, configuration files, logs and traces, evaluation results and code. Exam scenarios present them and expect you to reason from them.</span></label></li>
+    <li><label><input type="checkbox" id="prep-6" data-c="prep-6"><span>Work through the sample questions below to learn the item style</span></label></li>
   </ul>
 
   <div class="panel-head"><h2 id="samples">Sample questions</h2><span id="score" class="small muted"></span></div>
@@ -375,29 +380,35 @@ footer p+p{margin-top:6px}
         </div>
         <p>The exam is criterion-referenced. Every candidate is measured against the same fixed standard, so other candidates' results never affect yours.</p>
         <p>Trained subject matter experts set the 720 cut score in a formal standard-setting study, based on the performance expected of a minimally qualified candidate.</p>
+        <p>Ten of the 70 items are unscored. Anthropic is evaluating them for future exams. They are mixed in with the scored items and not marked, so allow time for every item.</p>
         <p>Your score report shows pass or fail, your scaled score, and your percent correct in each domain. The domain percentages are feedback only. Pass or fail depends on the total scaled score.</p>
       </div>
     </details>
 
     <details class="fold" id="register">
-      <summary><span class="ft">Registering and scheduling</span><span class="fs">Register on the Anthropic Partner Academy, test with Pearson VUE. Changes are free until 24 hours before.</span></summary>
+      <summary><span class="ft">Registering and scheduling</span><span class="fs">Register on the Anthropic Partner Academy, test with Pearson VUE. You can change an online exam until 1 hour before, a test center exam until 48 hours before.</span></summary>
       <div class="fb">
         <ol>
           <li>Open your exam's certification page on the Anthropic Partner Academy and review the details.</li>
           <li>Download the Exam Guide. Read the Certification Terms and Conditions and the Certification Exam Policy.</li>
-          <li>Register and check out. The checkout price includes any discount for your partner tier.</li>
-          <li>Follow the confirmation instructions to create a Pearson VUE account, then sign in to schedule.</li>
-          <li>Pick a date and choose online proctoring or a Pearson test center.</li>
-          <li>Cancel or reschedule up to 24 hours before your appointment.</li>
+          <li>Click <b>Register</b>, confirm your exam and exam profile, then select <b>Continue to Pearson</b>.</li>
+          <li>At Pearson, choose online proctoring or a test center, pick a date and time, and check out. The price includes any partner discount.</li>
+          <li>Already registered? Use <b>Go to my Pearson account</b> to schedule, take your exam, or see your results and receipts.</li>
         </ol>
-        <p class="note warn">Changes made within 24 hours of the appointment forfeit the exam fee.</p>
+        <div class="states">
+          <div><b>Online</b><span>Cancel or reschedule an OnVUE exam up to 1 hour before your appointment.</span></div>
+          <div><b>Test center</b><span>Cancel or reschedule up to 48 hours before.</span></div>
+        </div>
+        <p class="note warn">Later changes forfeit the exam fee.</p>
+        <p>Rescheduling keeps your price, including any discount. Canceling starts an automatic refund of what you paid at Pearson's checkout, which takes 7 to 10 business days. If you paid through the Partner Academy before 8 a.m. PT on November 12, 2026, Anthropic refunds you after you cancel, which can take a few extra days. If the refund has not arrived after 10 business days, email <a href="mailto:certifications-support@anthropic.com">certifications-support@anthropic.com</a>.</p>
       </div>
     </details>
 
     <details class="fold" id="identification">
       <summary><span class="ft">ID and accommodations</span><span class="fs">Bring a government photo ID that matches your registration exactly. Get accommodations approved before you book.</span></summary>
       <div class="fb">
-        <p>On exam day, present a valid, unexpired, government-issued photo ID. The name on it must match your registration exactly. To correct the name on your registration, contact Anthropic before you schedule:</p>
+        <p>On exam day, present a valid, unexpired, government-issued photo ID. The name on it must match your registration exactly.</p>
+        <p>To correct the name on your registration, edit the exam profile in your Partner Academy profile before you schedule. You can do this yourself once: the name locks when you confirm your profile. Online (OnVUE) exams pick up the change almost at once. Test center appointments sync once a day, so make the change at least 24 hours ahead. For any later change, contact Anthropic:</p>
         <p class="copyline"><code>certifications-support@anthropic.com</code><button type="button" class="ghost copy" data-copy="certifications-support@anthropic.com">Copy</button></p>
         <p>Accommodations are available for documented disabilities or needs. Pearson VUE must approve them before you schedule, so wait for approval before booking. Request them at <a href="https://pearsonvue.com/us/en/test-takers/accommodations" target="_blank" rel="noopener">pearsonvue.com/us/en/test-takers/accommodations</a>.</p>
       </div>
@@ -441,6 +452,7 @@ footer p+p{margin-top:6px}
             <ul>
               <li>Mobile phones</li>
               <li>Smart watches</li>
+              <li>Smart glasses</li>
               <li>Headphones</li>
               <li>Study materials</li>
               <li>Any recording device</li>
@@ -464,7 +476,7 @@ footer p+p{margin-top:6px}
       <div class="fb">
         <p>The credential expires after 12 months because the technology changes quickly.</p>
         <div class="states">
-          <div><b>Renew on time</b><span>Review what changed since you certified, then pass a free, non-proctored assessment on the Anthropic Partner Academy.</span></div>
+          <div><b>Renew on time</b><span>Review what changed since you certified, then complete a free, non-proctored assessment on the Anthropic Partner Academy.</span></div>
           <div><b>Let it lapse</b><span>Retake the full exam at the full fee.</span></div>
           <div><b>Major changes</b><span>If exam content changes significantly, Anthropic may require the full exam instead of the renewal assessment.</span></div>
         </div>
@@ -473,11 +485,13 @@ footer p+p{margin-top:6px}
     </details>
 
     <details class="fold" id="support">
-      <summary><span class="ft">Support, appeals and privacy</span><span class="fs">Name fixes go to Anthropic. Everything else, including appeals, goes to Pearson VUE within 14 days.</span></summary>
+      <summary><span class="ft">Support, appeals and privacy</span><span class="fs">Account, profile and discount problems go to Anthropic. Exam-day problems, scheduling, results and appeals go to Pearson VUE.</span></summary>
       <div class="fb">
         <h4>Name corrections</h4>
+        <p>Edit the exam profile in your Partner Academy profile before you confirm it.</p>
+        <h4>Sign-in trouble, an exam missing from your Pearson account, a missing partner discount, or profile details you can't change</h4>
         <p class="copyline"><code>certifications-support@anthropic.com</code><button type="button" class="ghost copy" data-copy="certifications-support@anthropic.com">Copy</button></p>
-        <h4>Registration, scheduling, accommodations and results</h4>
+        <h4>Exam-day problems, other checkout issues, scheduling, canceling, accommodations and results</h4>
         <p>Pearson VUE support at <a href="https://pearsonvue.com/us/en/anthropic.html" target="_blank" rel="noopener">pearsonvue.com/us/en/anthropic.html</a></p>
         <h4>Appeals</h4>
         <p>Appeal a decision within 14 days of being notified. For a concern about your exam result, appeal within 14 days of your exam date. Submit appeals to Pearson VUE support. The standard-setting outcome and the content of individual items cannot be appealed.</p>
@@ -490,85 +504,125 @@ footer p+p{margin-top:6px}
 </main>
 
 <footer class="wrap">
-  <p>Unofficial study companion built from the Claude Certified Architect – Professional Exam Guide, version 1.0 (initial publication, July 2026). The guide is subject to change without notice.</p>
-  <p>Read the <a href="https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf" target="_blank" rel="noopener">official exam guide (PDF)</a> before you register. Your ratings and checkmarks stay in this browser.</p>
+  <p>Unofficial study companion built from the Claude Certified Architect – Professional Exam Guide, version 1.1 (effective December 7, 2026). The guide is subject to change without notice.</p>
+  <p>Read the <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">official exam guide (PDF)</a> before you register. Your ratings and checkmarks stay in this browser.</p>
 </footer>
 
 <script>
 const LEVELS = ['New', 'Familiar', 'Confident'];
 const DOMAINS = [
-  {id:'d1', name:'Solution Design & Architecture', w:17, obj:[
-    'Translate business problems into Claude-based AI solutions',
-    'Design end-to-end architectures (input → processing → output → feedback loops)',
-    'Select appropriate architectural patterns (workflow, agentic, augmented LLM)',
-    'Design multi-agent systems and orchestration strategies',
-    'Apply decomposition techniques for complex problem solving',
-    'Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)']},
-  {id:'d2', name:'Claude Models, Prompting & Context Engineering', w:13, obj:[
-    'Select appropriate Claude models based on trade-offs',
-    'Design system prompts, templates and guardrails',
-    'Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought)',
-    'Optimize context windows and manage token usage',
-    'Implement prompt reuse strategies (caching, modular prompts, Skills)']},
-  {id:'d3', name:'Integration', w:19, obj:[
-    'Evaluate tool/agent configuration for capability bloat',
-    'Analyze authentication and authorization requirements to identify security gaps',
-    'Evaluate accuracy-latency trade-offs and justify configuration decisions',
-    'Analyze observability challenges and select monitoring strategies at scale',
-    'Design a RAG pipeline with appropriate chunking and indexing strategies',
-    'Apply retrieval strategies matched to data shape and query pattern',
-    'Evaluate connection protocols and select the integration mechanism (MCP, API/CLI, agent-to-agent)',
-    'Evaluate progressive discovery vs. monolithic context strategy']},
-  {id:'d4', name:'Evaluation, Testing & Optimization', w:16, obj:[
-    'Define evaluation metrics (accuracy, latency, cost, safety, security)',
-    'Design evaluation datasets and test frameworks using mixed methodologies',
-    'Conduct A/B testing and iterative improvements',
-    'Diagnose system issues (prompt failure, hallucinations, model mismatch)',
-    'Optimize token usage, latency and cost-performance trade-offs',
-    'Monitor system performance using logging and observability tools']},
-  {id:'d5', name:'Governance, Safety & Risk Management', w:14, obj:[
-    'Implement guardrails and safety controls',
-    'Identify risks, limitations and failure modes of LLM systems',
-    'Apply human-in-the-loop validation strategies',
-    'Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)',
-    'Address ethical AI considerations (bias, fairness, transparency)']},
-  {id:'d6', name:'Stakeholder Communication & Lifecycle Management', w:14, obj:[
-    'Conduct structured discovery and requirement gathering',
-    'Communicate architectural decisions and trade-offs',
-    'Manage stakeholder feedback loops and expectation alignment (including SLAs)',
-    'Document architectures and provide implementation guidance',
-    'Support lifecycle phases (discovery, design, handoff, monitoring, iteration)']},
-  {id:'d7', name:'Developer Productivity & Operational Enablement', w:7, obj:[
-    'Configure Claude tools and environments for teams (e.g., Claude Code)',
-    'Improve developer workflows using AI-assisted tooling',
-    'Support debugging and operational issue resolution']},
+  {id:'d1', name:'Solution Design and Architecture', w:18, obj:[
+    {n:'Task Delegation Between Claude and Humans',
+     d:'Determining which components of a described business process should be delegated to Claude, retained by humans, or handled collaboratively, and justifying each assignment against reversibility, stakes, and accountability.'},
+    {n:'End-to-End Architecture Evaluation',
+     d:'Evaluating whether a proposed end-to-end architecture (input, processing, output, feedback) satisfies stated scalability, maintainability, and access-control requirements, and identifying the component that fails first under a specified load or trust condition.'},
+    {n:'Architectural Pattern Selection',
+     d:'Selecting among workflow, agentic, augmented-LLM, and Skills-based architectural patterns for a use case with stated reuse, governance, and risk-profile constraints, and justifying the delegation boundary the selected pattern establishes.'},
+    {n:'Orchestrator and Subagent Decomposition',
+     d:'Evaluating a proposed orchestrator/subagent decomposition for a multi-step workload against stated observability and error-recovery requirements, and identifying where task boundaries, control flow, or result synthesis will fail.'},
+    {n:'Value-Based Architectural Decisions',
+     d:'Selecting the architectural option that maximizes measurable business outcome under a stated cost or SLA ceiling, weighing competing feature proposals against stated business value pillars such as efficiency, transformation, productivity, solution cost, and performance SLAs.'},
+    {n:'Deployment Surface and Agent Runtime Selection',
+     d:'Selecting a deployment surface (Anthropic API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry) and an agent runtime (Messages API loop, self-hosted Agent SDK or headless Claude Code, Claude Managed Agents) under data residency, compliance, model-availability, and operational-ownership constraints, and justifying the trade-offs the selection imposes on latency, feature availability, hosting, session state, sandboxing, and data custody.'}]},
+  {id:'d2', name:'Claude Models, Prompting, and Context Engineering', w:13, obj:[
+    {n:'Model Tier Selection',
+     d:'Selecting the Claude model tier that satisfies all binding latency, cost, and quality constraints for a stated workload profile, and identifying why each rejected alternative fails.'},
+    {n:'System Prompt Diagnosis and Revision',
+     d:'Diagnosing the underspecification in a system prompt that produces degraded or inconsistent output, and selecting the revision that constrains scope, format, and behavior without over-constraining legitimate variation.'},
+    {n:'Prompting Technique Selection',
+     d:'Applying the prompting technique (zero-shot, few-shot, prompted reasoning versus native thinking, structured output) that addresses an observed failure pattern for a task of stated complexity without unnecessary token cost.'},
+    {n:'Context Composition and Token Economics',
+     d:'Analyzing context composition and caching behavior against a token budget and a defined call volume to determine where token consumption can be reduced without loss of task-relevant information.'},
+    {n:'Cache Breakpoints and Reusable Packaging',
+     d:'Applying cache breakpoints and modular or Skill-based packaging to a repeated prompt sequence so that stable content precedes dynamic content and reuse is maximized across the stated call pattern.'},
+    {n:'Reasoning Effort and Context Lifecycle',
+     d:'Allocating reasoning effort and selecting a context lifecycle strategy (context editing, memory tool, compaction) that sustains task performance across the stated session length for a long-running agent workload with stated latency and accuracy requirements.'}]},
+  {id:'d3', name:'Integration', w:21, obj:[
+    {n:'Least-Privilege Tool Configuration',
+     d:'Evaluating an agent or subagent tool configuration against least-privilege and minimal-footprint principles, and determining which tool connections to remove, scope down, or replace with a context-efficient access pattern.'},
+    {n:'Authentication and Authorization Posture',
+     d:'Analyzing the authentication and authorization posture of an integration design to identify credential exposure and privilege escalation risks, and specifying the mitigation for each.'},
+    {n:'Relieving the Binding Performance Constraint',
+     d:'Evaluating candidate configuration changes (retrieval depth, model tier, caching, call pattern) for a system whose dominant constraint is accuracy or latency, and selecting the change that relieves the binding constraint at least cost to the other.'},
+    {n:'Instrumentation and Monitoring Gaps',
+     d:'Analyzing the instrumentation gap in a scaled agentic architecture where a described failure went undetected, and selecting the monitoring strategy that would have surfaced it.'},
+    {n:'Retrieval Architecture Selection',
+     d:'Selecting among retrieval architectures (pre-built RAG pipeline, agentic search with tools, full-corpus context) based on corpus characteristics, query pattern, and latency and cost limits, and, when indexing is chosen, specifying the contextual-retrieval and fallback configuration that maximizes retrieval quality within those limits.'},
+    {n:'Connection Mechanism Selection',
+     d:'Evaluating MCP, direct API/CLI, and agent-to-agent handoff against scenario constraints on latency, security, and statefulness, and selecting the connection mechanism the constraints favor.'},
+    {n:'Progressive Discovery vs. Monolithic Context Loading',
+     d:'Evaluating progressive discovery against loading everything into context up front for a task with stated context demands and latency tolerance, and selecting the strategy whose context economics fit the workload.'},
+    {n:'Production Reliability Controls',
+     d:'Analyzing the failure pattern in error traces or throughput data from a production integration, and specifying the reliability control (rate-limit handling, retry and backoff, idempotency for side-effecting tools, or fallback routing) that addresses it without introducing duplicate effects.'}]},
+  {id:'d4', name:'Evaluation, Testing, and Optimization', w:17, obj:[
+    {n:'Evaluation Coverage Gaps',
+     d:'Analyzing an existing evaluation suite after a failure reached production to determine which metric dimension (accuracy, groundedness, latency, cost, safety, security) or grading target was missing, and specifying the metric that would have detected the failure pre-release.'},
+    {n:'Deriving Evaluations from Business Processes',
+     d:'Determining which portion of a business process constitutes a valid evaluation for a decision it must support (model change, prompt change, release gate), deriving the success criterion from the business outcome, and selecting the test-methodology mix that covers the deployed distribution.'},
+    {n:'LLM-as-Judge Design and Bias',
+     d:'Evaluating the design of an LLM-as-judge or rubric-based evaluation whose results are inconsistent with human review, and selecting the correction that addresses the responsible bias (position, verbosity, self-preference, judge drift).'},
+    {n:'Experimental Design for Configuration Comparison',
+     d:'Applying an experimental design that, within a stated sample and cost budget, yields an interpretable comparison of two candidate prompt or model configurations, including the number of trials per case needed to separate the configuration effect from run-to-run variance.'},
+    {n:'Root-Cause Isolation from Logs and Traces',
+     d:'Isolating the root cause of a failing Claude system from its logs or traces among prompt failure, retrieval failure, hallucination, tool or subagent error, and model mismatch, and specifying the corrective action.'},
+    {n:'Cost and Latency Optimization',
+     d:'Analyzing cost and latency telemetry, including cache hit rates, to determine where spend or latency is concentrated, and specifying the optimization that reduces it without violating the stated quality floor.'},
+    {n:'Model Version Migration',
+     d:'Evaluating migration readiness from a model deprecation timeline and regression results for a candidate version, and selecting the response (pin, re-tune prompts, re-baseline evaluations, or defer) that manages behavioral drift within the timeline.'}]},
+  {id:'d5', name:'Governance, Safety, and Risk Management', w:16, obj:[
+    {n:'Guardrail Placement',
+     d:'Analyzing guardrail placement in a system design against a described misuse path, and selecting the control that closes the path without degrading a stated legitimate use case.'},
+    {n:'Prompt Injection Surface and Controls',
+     d:'Analyzing the injection surface of an architecture whose model context includes retrieved documents, tool results, MCP server responses, or third-party Skills, and specifying the controls that prevent untrusted content from being treated as instruction.'},
+    {n:'Risk Assessment and Ranking',
+     d:'Analyzing a proposed deployment for risk categories (attack surface, failure modes, token and quota exhaustion, dependency and supply-chain risk) and ranking them by exposure.'},
+    {n:'Human-in-the-Loop Checkpoints',
+     d:'Analyzing where human-in-the-loop checkpoints must sit in an agentic workflow containing irreversible or high-stakes actions, and specifying gates that pause execution without stalling acceptable-risk paths.'},
+    {n:'Architectural Controls for Compliance Obligations',
+     d:'Evaluating candidate architectural controls (data residency and deployment surface, retention and zero-data-retention configuration, PII detection and redaction, audit logging, tenant isolation) against a stated compliance obligation, and selecting the control set that evidences the obligation.'},
+    {n:'Bias Source Identification and Mitigation',
+     d:'Evaluating the evidence for bias when outputs or a dataset show disparate results across groups, and selecting the mitigation appropriate to its source, distinguishing data bias from prompt-framing and evaluation-design bias.'}]},
+  {id:'d6', name:'Stakeholder Communication and Lifecycle Management', w:7, obj:[
+    {n:'Unsupportable Commitments in Requirements and SLAs',
+     d:'Identifying a commitment in discovery notes or a draft SLA that the proposed Claude architecture cannot meet, and specifying the requirement clarification or architectural change that resolves it.'},
+    {n:'Architecture Decision Records',
+     d:'Evaluating a draft architecture decision record against a stakeholder constraint it fails to address, and selecting the revision that makes the trade-off and its residual risk explicit without overstating certainty about model behavior.'},
+    {n:'Operational Handoff Completeness',
+     d:'Identifying the missing assumption, dependency, or runbook element in a handoff package that would block the team receiving a Claude system entering operation, and specifying the documentation that closes the gap.'}]},
+  {id:'d7', name:'Developer Productivity and Operational Enablement', w:8, obj:[
+    {n:'Packaging and Distributing Claude Code Workflows',
+     d:'Evaluating how to package and distribute a Claude Code workflow proven on one team across an organization, including plugin contents (skills, hooks, subagents, commands, MCP configuration), marketplace, and managed settings, and deciding which controls are enforced centrally versus left to teams so the workflow stays safe when it runs unattended.'},
+    {n:'Agent SDK and Claude Code Configuration',
+     d:'Configuring the Claude Agent SDK or Claude Code (permission modes such as default, acceptEdits, plan, auto, dontAsk, and bypassPermissions; hooks; subagent definitions; headless or CI operation) to support a team workflow within stated safety and automation guardrails.'},
+    {n:'Accountability for AI-Generated Code',
+     d:'Analyzing the review and accountability process of a team adopting AI-assisted development, and identifying the control that preserves human ownership of AI-generated code.'}]},
 ];
 const SAMPLES = [
+  {domain:'D1 · Solution Design and Architecture', a:0,
+   q:'A financial services firm is designing a Claude-based contract-analysis assistant. Its legal team requires that customer documents and all model inputs remain inside the firm’s existing cloud provider boundary, where the firm already holds its data-residency attestations. The product team wants the assistant to adopt newly released Claude features as soon as they are available, and the platform team would prefer that Anthropic host and scale the agent loop so they do not have to own session state. Which option correctly identifies the constraint that decides the architecture and the trade-off the firm must accept?',
+   opts:['Deploy through the firm’s cloud marketplace surface; the residency constraint is binding, and the firm accepts feature lag and ownership of the agent runtime and its session state.',
+         'Deploy on the Anthropic API with a hosted agent runtime; the hosting preference is binding, and residency is addressed by a zero-data-retention arrangement.',
+         'Deploy on the Anthropic API for feature availability and mirror customer documents into the firm’s cloud provider; the feature-availability requirement is binding.',
+         'Deploy through the firm’s cloud marketplace surface with a hosted agent runtime; all three requirements are satisfied and no trade-off is required.'],
+   why:'A residency obligation backed by existing attestations is a hard constraint that eliminates any design in which model inputs leave the firm’s cloud boundary. The marketplace surface satisfies it, and the firm must accept the trade-offs that surface imposes: feature availability lags the first-party API, and the agent loop and its session state become the firm’s responsibility. Zero-data-retention (B) governs how long data is held, not where it is processed, so it does not satisfy a residency obligation. Mirroring documents (C) still sends model inputs outside the boundary. Option D assumes a hosted runtime is available on every surface and that the requirements do not conflict; surface choice constrains both runtime options and feature availability, so an answer claiming no trade-off should be rejected.'},
   {domain:'D3 · Integration', a:1,
-   q:'A team exposes a customer-support agent that can read tickets, draft replies, issue refunds, and delete user accounts. Support staff only ever need to read tickets and draft replies. Applying least-privilege principles, which change best reduces risk?',
-   opts:['Add logging to the refund and delete tools so misuse can be audited later.',
-         "Remove the refund and delete tools from the agent's configuration entirely.",
-         'Keep all tools but add a confirmation prompt before refunds and deletions.',
-         'Replace the agent with a larger model that follows instructions more reliably.'],
-   why:'Least privilege means removing capabilities the role does not require, eliminating the attack surface rather than monitoring or guarding it. Logging (A) and confirmations (C) are detective/compensating controls, not removal of unnecessary privilege; model size (D) is unrelated to authorization scope.'},
-  {domain:'D2 · Models, Prompting & Context', a:2,
-   q:'An application sends the same 8,000-token system prompt and policy document on every request, followed by a short, varying user message. Latency and cost are both concerns. Which optimization most directly addresses both?',
-   opts:['Truncate the policy document to the first 1,000 tokens.',
-         'Switch to the smallest available model regardless of task fit.',
-         'Place the static system prompt and policy before the dynamic content and enable prompt caching.',
-         'Move the policy document into a few-shot example block.'],
-   why:'Ordering stable content first and enabling prompt caching lets repeated prefixes be reused, reducing both time-to-first-token and per-request cost without discarding required context. Truncation (A) loses needed policy; downsizing blindly (B) risks quality; relocating to few-shot (D) does not create a cacheable, reusable prefix.'},
-  {domain:'D4 · Evaluation & Optimization', a:1,
-   q:'A RAG system suddenly returns confident but incorrect answers after a document refresh, while latency and model version are unchanged. What is the most likely first place to investigate?',
-   opts:['The model weights have silently changed.',
-         'The retrieval/indexing step is returning irrelevant or stale chunks.',
-         'The temperature setting is too low.',
-         'The context window has shrunk.'],
-   why:'Confident-but-wrong answers following a document refresh, with model and latency unchanged, point to retrieval feeding the model poor context, for example a broken re-index or mismatched embeddings. The other options would not be triggered specifically by a document refresh.'},
+   q:'A Claude agent files expense reimbursements by calling a payments tool. During a traffic surge the integration layer receives a burst of rate-limit errors, and the team’s client wrapper retries every failed request with exponential backoff. The next morning, finance reports that several employees were reimbursed twice. Traces show that each duplicated payment corresponds to a request that timed out on the client side after the payments tool had already executed. Which change most directly resolves the failure without reintroducing it elsewhere?',
+   opts:['Lengthen the client timeout and reduce the maximum retry count so that fewer requests are retried during a surge.',
+         'Attach an idempotency key to each payment call so that the payments tool returns the original result when a retried request repeats an action it has already completed.',
+         'Route payment requests through batch processing during surges, since batch workloads are not subject to the same rate limits as real-time requests.',
+         'Add a system prompt instruction directing the model to check for an existing payment before calling the payments tool again.'],
+   why:'The side-effecting tool executed before the client observed a result, so every retry replays a completed action. An idempotency key makes retry safe by letting the tool recognize and deduplicate the repeated request, which is the guard the objective calls for when retries meet side effects. Adjusting timeouts and retry counts (A) reduces how often the race occurs but leaves the mechanism in place. Batch processing (C) changes throughput characteristics but is not a fit for synchronous side-effecting actions and does nothing about duplicate semantics. A prompt instruction (D) relies on model behavior rather than an enforceable guard, and the retry happens in the client wrapper, where the model never sees the earlier result.'},
+  {domain:'D5 · Governance, Safety, and Risk Management', a:1,
+   q:'An operations agent processes customer account-change requests through six steps: read the request, look up the account, draft an update plan, update contact details, change the billing plan (which triggers an immediate pro-rated charge), and send a confirmation email. To be safe, the team placed a human approval gate before every tool call. Approvals now accumulate, and requests wait several hours on average. Which revision keeps risk at an acceptable level while removing unnecessary delay?',
+   opts:['Remove all gates and rely on post-execution review of the audit log, since every action the agent takes is logged.',
+         'Keep a pre-execution gate on the billing plan change only; let the remaining steps run without approval, constrain the confirmation email to the address already on file for the account, and rely on the audit log to reverse an incorrect contact-detail update.',
+         'Keep the gate on the update plan only, since a human who reviews the plan can catch problems before any action is taken.',
+         'Replace the gates with a confidence threshold so that the agent requests approval only when it reports low confidence in its plan.'],
+   why:'Reversibility and stakes decide where a gate must sit. The billing change produces an immediate financial effect that cannot be undone by the agent, so it warrants pre-execution approval. Reading the request and looking up the account have no side effects, the contact-detail update is reversible and auditable, and the outbound email is constrained deterministically rather than by review. Post-execution review (A) cannot prevent an irreversible charge. Gating the plan (C) still delays every request, and execution may diverge from the reviewed plan. A self-reported confidence threshold (D) is not a reliable control for irreversible actions; a gate for an irreversible step must be deterministic rather than left to the model’s judgment.'},
 ];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const KEY = 'ccarp-guide-v1';
+const KEY = 'ccarp-guide-v1.1';
 let store = {r:{}, c:{}, tab:'overview'};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = {...store, ...s}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
@@ -577,19 +631,19 @@ const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'a
 /* ---------- blueprint ---------- */
 const bar = $('#wbar'), wrap = $('#wbar-wrap'), tip = $('#tip'), doms = $('#domains');
 DOMAINS.forEach((d, i) => {
-  d.n = Math.round(63 * d.w / 100);
+  d.n = Math.round(60 * d.w / 100);
   d.label = 'D' + (i + 1);
   bar.insertAdjacentHTML('beforeend',
-    `<button type="button" class="seg" data-d="${d.id}" style="flex:${d.w} 1 0" aria-label="${d.label} ${d.name}: ${d.w}% of the exam, about ${d.n} items"><b>${d.label}</b><span>${d.w}%</span></button>`);
+    `<button type="button" class="seg" data-d="${d.id}" style="flex:${d.w} 1 0" aria-label="${d.label} ${d.name}: ${d.w}% of the exam, about ${d.n} scored items"><b>${d.label}</b><span>${d.w}%</span></button>`);
   doms.insertAdjacentHTML('beforeend', `<details class="fold dom" id="${d.id}">
     <summary>
       <span class="dnum">${d.label}</span>
-      <span class="dt"><span class="ft">${d.name}</span><span class="fs">${d.w}% of the exam · ≈ ${d.n} items · ${d.obj.length} objectives</span></span>
+      <span class="dt"><span class="ft">${d.name}</span><span class="fs">${d.w}% of the exam · ≈ ${d.n} scored items · ${d.obj.length} skills</span></span>
       <span class="dready" title="Your readiness for this domain"><span class="meter"><i></i></span><span class="pct">0%</span></span>
     </summary>
     <ul class="objs">${d.obj.map((o, j) => {
       const k = `${d.id}-${j}`;
-      return `<li class="obj"><span>${o}</span><fieldset class="rate"><legend class="sr">How confident are you?</legend>${
+      return `<li class="obj"><span class="ob"><b>${o.n}</b><span>${o.d}</span></span><fieldset class="rate"><legend class="sr">How confident are you?</legend>${
         LEVELS.map((l, v) => `<input type="radio" name="${k}" id="${k}-${v}" value="${v}"${store.r[k] === v ? ' checked' : ''}><label for="${k}-${v}">${l}</label>`).join('')
       }</fieldset></li>`;
     }).join('')}</ul>
@@ -611,11 +665,11 @@ function updateReadiness() {
   $('#ready-pct').textContent = Math.round(total) + '%';
   $('#ready-bar').style.width = total + '%';
   const focus = $('#focus');
-  if (!rated) { focus.textContent = 'Open a domain and rate each objective as New, Familiar or Confident. The meter weights your ratings by each domain\'s share of the exam.'; return; }
+  if (!rated) { focus.textContent = 'Open a domain and rate each skill as New, Familiar or Confident. The meter weights your ratings by each domain\'s share of the exam.'; return; }
   const gap = DOMAINS.reduce((a, d) => d.w * (1 - d.r) > a.w * (1 - a.r) ? d : a);
   focus.innerHTML = gap.r === 1
-    ? `${rated} of ${TOTAL_OBJ} objectives rated. Every objective is Confident.`
-    : `${rated} of ${TOTAL_OBJ} objectives rated. Biggest weighted gap: <a href="#${gap.id}">${gap.label} ${gap.name}</a> (${gap.w}% of the exam, ${Math.round(gap.r * 100)}% ready).`;
+    ? `${rated} of ${TOTAL_OBJ} skills rated. Every skill is Confident.`
+    : `${rated} of ${TOTAL_OBJ} skills rated. Biggest weighted gap: <a href="#${gap.id}">${gap.label} ${gap.name}</a> (${gap.w}% of the exam, ${Math.round(gap.r * 100)}% ready).`;
 }
 doms.addEventListener('change', e => { store.r[e.target.name] = +e.target.value; save(); updateReadiness(); });
 
@@ -628,7 +682,7 @@ bar.addEventListener('click', e => {
 function showTip(b) {
   if (!b) return;
   const d = DOMAINS.find(x => x.id === b.dataset.d);
-  tip.textContent = `${d.label} · ${d.name} · ${d.w}% · ≈ ${d.n} items`;
+  tip.textContent = `${d.label} · ${d.name} · ${d.w}% · ≈ ${d.n} scored items`;
   tip.hidden = false;
   const c = b.offsetLeft + b.offsetWidth / 2, w = tip.offsetWidth;
   tip.style.left = Math.min(Math.max(c - w / 2, 0), wrap.offsetWidth - w) + 'px';

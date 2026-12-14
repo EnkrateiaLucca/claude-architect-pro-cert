@@ -112,6 +112,7 @@
   td.c, th.c { text-align: center; }
   .t-acc td:first-child { color: var(--accent); }
   table.notbold td:first-child { font-weight: 400; }
+  table.nw td:first-child { white-space: nowrap; }
   .pat { font-style: italic; color: var(--accent); white-space: nowrap; }
 
   /* page 1 */
@@ -146,39 +147,39 @@
     <div class="kicker">Exam summary · Exam code CCAR-P</div>
     <h1>Claude Certified Architect – Professional: Exam Cheatsheet</h1>
   </div>
-  <div class="sub">Companion to the O'Reilly exam-prep course. Exam facts follow the official Exam Guide v1.0 (July 2026). Platform facts checked against Anthropic docs, October 2026.</div>
+  <div class="sub">Companion to the O'Reilly exam-prep course. Exam facts follow the official Exam Guide v1.1 (December 7, 2026). Platform facts checked against Anthropic docs, December 2026.</div>
 </header>
 
 <div class="glance">
-  <div class="tile"><div class="big">63 <small>items</small></div><div class="cap">Multiple-choice and multiple-response. Each item states how many to pick.</div></div>
-  <div class="tile"><div class="big">120 <small>min</small></div><div class="cap">About 1 min 54 s per item.</div></div>
+  <div class="tile"><div class="big">70 <small>items</small></div><div class="cap">60 scored + 10 unscored, not marked. Each item states how many responses to select.</div></div>
+  <div class="tile"><div class="big">120 <small>min</small></div><div class="cap">About 1 min 43 s per item. Answer all 70.</div></div>
   <div class="tile"><div class="big">720 <small>/ 1,000</small></div><div class="cap">Scaled cut score on 100–1,000. Not 72% raw.</div></div>
   <div class="tile"><div class="big">$175 <small>USD</small></div><div class="cap">Per attempt. Partner-tier discounts may apply.</div></div>
   <div class="tile"><div class="big">12 <small>months</small></div><div class="cap">Valid 12 months. On-time renewal is free and non-proctored.</div></div>
-  <div class="tile"><h4>Prerequisites</h4><div class="cap">None. Architect – Foundations is not required.</div></div>
-  <div class="tile"><h4>Recommended</h4><div class="cap">3+ yrs architecture; 6+ months Claude or LLMs in production.</div></div>
+  <div class="tile"><h4>Prerequisites</h4><div class="cap">None. Architect – Foundations is recommended; its scope is assumed.</div></div>
+  <div class="tile"><h4>Typical candidate</h4><div class="cap">3+ yrs architecture or platform engineering; 6+ months Claude in production.</div></div>
   <div class="tile"><h4>Delivery</h4><div class="cap">Pearson VUE, online proctored or test center. Closed book, NDA.</div></div>
   <div class="tile"><h4>Retakes</h4><div class="cap">Wait 14 / 30 / 90 days. Max 4 attempts per rolling 12 months.</div></div>
-  <div class="tile"><h4>Reschedule</h4><div class="cap">Use ≥ <b>48 h</b>. The guide says 24 h; FAQ and policies say 48 h.</div></div>
+  <div class="tile"><h4>Reschedule</h4><div class="cap">Online: up to <b>1 h</b> before. Test center: up to <b>48 h</b>. Later changes forfeit the fee.</div></div>
 </div>
-<div class="elig"><b class="acc">MQC lens.</b> An experienced practitioner who designs, implements, and governs Claude systems in production and weighs every choice on <b>cost, latency, performance, safety, and maintainability</b>. Registration requires a Claude Partner Network company email.</div>
+<div class="elig"><b class="acc">Who it is for.</b> People who own, or significantly contribute to, the full lifecycle of Claude-powered systems. Read every item through five trade-offs: <b>cost, latency, performance, safety, and maintainability</b>. Registration requires a Claude Partner Network company email. The name must match your ID; you can correct it once in your exam profile.</div>
 
 <div class="row r-60">
   <div class="card plain">
-    <h4>Blueprint: 7 domains, 38 objectives</h4>
+    <h4>Blueprint: 7 domains, 39 skills</h4>
     <table>
-      <thead><tr><th>#</th><th>Domain</th><th class="c">Weight</th><th class="c">~Items</th><th class="c">Lesson</th></tr></thead>
+      <thead><tr><th>#</th><th>Domain</th><th class="c">Weight</th><th class="c">≈&nbsp;Items</th><th class="c">Lesson</th></tr></thead>
       <tbody>
-        <tr><td>D1</td><td>Solution Design &amp; Architecture</td><td class="c">17%</td><td class="c">11</td><td class="c">01</td></tr>
-        <tr><td>D2</td><td>Claude Models, Prompting &amp; Context Engineering</td><td class="c">13%</td><td class="c">8</td><td class="c">02</td></tr>
-        <tr><td>D3</td><td><b>Integration</b></td><td class="c"><b>19%</b></td><td class="c">12</td><td class="c">03</td></tr>
-        <tr><td>D4</td><td>Evaluation, Testing &amp; Optimization</td><td class="c">16%</td><td class="c">10</td><td class="c">04</td></tr>
-        <tr><td>D5</td><td>Governance, Safety &amp; Risk Management</td><td class="c">14%</td><td class="c">9</td><td class="c">05</td></tr>
-        <tr><td>D6</td><td>Stakeholder Communication &amp; Lifecycle</td><td class="c">14%</td><td class="c">9</td><td class="c">06</td></tr>
-        <tr><td>D7</td><td>Developer Productivity &amp; Operational Enablement</td><td class="c">7%</td><td class="c">4</td><td class="c">07</td></tr>
+        <tr><td>D1</td><td>Solution Design and Architecture</td><td class="c">18%</td><td class="c">11</td><td class="c">01</td></tr>
+        <tr><td>D2</td><td>Claude Models, Prompting, and Context Engineering</td><td class="c">13%</td><td class="c">8</td><td class="c">02</td></tr>
+        <tr><td>D3</td><td><b>Integration</b></td><td class="c"><b>21%</b></td><td class="c">13</td><td class="c">03</td></tr>
+        <tr><td>D4</td><td>Evaluation, Testing, and Optimization</td><td class="c">17%</td><td class="c">10</td><td class="c">04</td></tr>
+        <tr><td>D5</td><td>Governance, Safety, and Risk Management</td><td class="c">16%</td><td class="c">10</td><td class="c">05</td></tr>
+        <tr><td>D6</td><td>Stakeholder Communication and Lifecycle Management</td><td class="c">7%</td><td class="c">4</td><td class="c">06</td></tr>
+        <tr><td>D7</td><td>Developer Productivity and Operational Enablement</td><td class="c">8%</td><td class="c">5</td><td class="c">07</td></tr>
       </tbody>
     </table>
-    <p class="small muted" style="margin-top:3px">Counts are weight × 63, rounded. <b class="acc">D1 + D3 + D4 = 52%.</b> D5–D7 (35%) have no Architect – Foundations counterpart. Objectives name no API parameters: the exam tests decisions.</p>
+    <p class="small muted" style="margin-top:3px">Counts are weight × 60 scored items, rounded, so they add up to 61. <b class="acc">D1 + D3 + D4 = 56%.</b> D5–D7 (31%) have no Architect – Foundations counterpart. Older notes may give D6 14%, its weight in the retired v1.0 guide.</p>
   </div>
   <div class="card key">
     <h4>Core exam logic</h4>
@@ -189,12 +190,12 @@
       <li><b>Static first, then cache.</b> Batch what can wait.</li>
       <li><b>Diagnose from what changed.</b> Match the trigger to the layer.</li>
       <li><b>Evals gate every change.</b> Measured criteria, cost per task.</li>
-      <li><b>Design for the handoff.</b> Cost, risk, reversal; runbooks, owners.</li>
+      <li><b>Let the hard constraint decide.</b> Residency and compliance rule options out first. Name the trade-off you accept.</li>
     </ol>
   </div>
 </div>
 
-<div class="answer-move"><b>How items are written:</b> a production scenario → a <b>trigger</b> in the stem ("only ever need", "after a document refresh", "same prompt every request") → "best reduces risk" / "most directly addresses" / "first place to investigate" → four options. <b>Pick the structural fix that matches the trigger and keeps the needed capability.</b></div>
+<div class="answer-move"><b>How items are written:</b> a production scenario, often with an artifact (diagram, config, logs, eval results, code) → a <b>constraint or trigger</b> in the stem ("remain inside the firm's existing cloud provider boundary", "after the payments tool had already executed") → a question about a decision and its limits ("the trade-off the firm must accept", "without reintroducing it elsewhere") → four options. <b>Pick the structural fix that matches the constraint or trigger and admits what it costs.</b></div>
 
 <div class="card plain" style="margin-bottom:6px">
   <h4>The six distractor patterns: name the pattern, cross it out</h4>
@@ -209,38 +210,39 @@
       <tr><td>Over-engineering</td><td>"Split into five specialized agents." "Fine-tune."</td><td>Complexity without evidence; ~15× tokens for multi-agent</td></tr>
     </tbody>
   </table>
+  <p class="small" style="margin-top:3px"><b>Two more tells:</b> an option that claims "no trade-off is required", and a gate that relies on the model's own reported confidence.</p>
 </div>
 
 <div class="card plain">
-  <h4>Official samples (exam guide, Section 8)</h4>
+  <h4>Official samples (exam guide v1.1, Section 7)</h4>
   <table class="notbold">
-    <thead><tr><th>Sample</th><th>Trigger</th><th>Answer</th><th>Wrong options</th></tr></thead>
+    <thead><tr><th style="width:24%">Sample</th><th style="width:24%">Trigger</th><th style="width:21%">Answer</th><th>Wrong options</th></tr></thead>
     <tbody>
-      <tr><td><b>1 · D3</b> Support agent can refund and delete</td><td>"Staff only ever need to read and draft"</td><td><b>Remove the tools</b></td><td>Logging, confirmation (watch, don't remove); bigger model</td></tr>
-      <tr><td><b>2 · D2</b> 8,000-token prompt on every request</td><td>"Latency and cost are both concerns"</td><td><b>Static first + prompt caching</b></td><td>Truncate, smallest model (lossy); few-shot block (no cache)</td></tr>
-      <tr><td><b>3 · D4</b> RAG wrong after document refresh</td><td>"Model version unchanged"</td><td><b>Investigate retrieval/indexing</b></td><td>Weights, temperature, window (wrong trigger)</td></tr>
+      <tr><td><b>1 · D1</b> Contract assistant: residency vs. new features vs. a hosted agent loop</td><td>"remain inside the firm's existing cloud provider boundary"</td><td><b>A. Marketplace surface:</b> accept feature lag, own the runtime and its state</td><td>B: zero retention is how long, not where<br>C: mirroring still sends inputs outside<br>D: claims no trade-off</td></tr>
+      <tr><td><b>2 · D3</b> Reimbursement agent pays some employees twice</td><td>"timed out on the client side after the payments tool had already executed"</td><td><b>B. Idempotency key</b> on each payment call</td><td>A, C: treat the rate limit, not the duplicate<br>D: prompt as policy</td></tr>
+      <tr><td><b>3 · D5</b> Account agent waits hours: approval before every tool call</td><td>The billing change "triggers an immediate pro-rated charge"</td><td><b>B. Gate the billing change only</b></td><td>A: watch, don't remove<br>C: gates the plan, not the action<br>D: self-reported confidence</td></tr>
     </tbody>
   </table>
 </div>
 
 <!-- ============================ PAGE 2: D1 + D2 ============================ -->
 <section class="page" style="font-size:8.6pt">
-<div class="head"><div class="sec-h"><span class="code">D1</span><h2>Solution Design &amp; Architecture</h2><span class="meta"><b>17%</b> · ~11 items · Lesson 01</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Translate business problems into Claude-based AI solutions</li><li>Design end-to-end architectures (input → processing → output → feedback loops)</li><li>Select patterns (workflow, agentic, augmented LLM)</li><li>Design multi-agent systems and orchestration</li><li>Apply decomposition techniques</li><li>Align to value pillars (efficiency, transformation, productivity, cost, performance SLAs)</li></ol></div></div>
+<div class="head"><div class="sec-h"><span class="code">D1</span><h2>Solution Design and Architecture</h2><span class="meta"><b>18%</b> · ≈ 11 scored items · Lesson 01</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Task Delegation Between Claude and Humans</li><li>End-to-End Architecture Evaluation</li><li>Architectural Pattern Selection</li><li>Orchestrator and Subagent Decomposition</li><li>Value-Based Architectural Decisions</li><li>Deployment Surface and Agent Runtime Selection</li></ol></div></div>
 
 <div class="row r2">
   <div class="card">
     <h4>Four decisions before code, in order</h4>
-    <ol class="rules"><li><b>Ownership:</b> Claude vs. existing systems vs. humans</li><li><b>Shape:</b> augment (live, seconds) · automate (pipeline) · agent (open-ended)</li><li><b>Reference architecture:</b> name the pattern</li><li><b>Entry point:</b> model, context strategy, surface, route</li></ol>
+    <ol class="rules"><li><b>Ownership:</b> Claude vs. existing systems vs. humans</li><li><b>Shape:</b> augment (live, seconds) · automate (pipeline) · agent (open-ended)</li><li><b>Reference architecture:</b> name the pattern</li><li><b>Entry point:</b> model, context strategy, surface, runtime</li></ol>
     <p class="small" style="margin-top:2px"><b>Lens:</b> systems own exact figures, live facts, and state · code owns control flow · humans own consequential decisions.</p>
   </div>
   <div class="card">
     <h4>The ladder: climb only on evidence</h4>
-    <table><thead><tr><th>Rung</th><th>Definition</th><th>Cost</th></tr></thead><tbody>
-      <tr><td>Augmented LLM</td><td>One call + retrieval, tools, memory</td><td>Least flexible</td></tr>
+    <table class="nw"><thead><tr><th>Rung</th><th>Definition</th><th>Cost</th></tr></thead><tbody>
+      <tr><td>Augmented LLM</td><td>Call + retrieval, tools, memory</td><td>Least flexible</td></tr>
       <tr><td>Workflow</td><td>Predefined code paths</td><td>No adaptation</td></tr>
-      <tr><td>Agent</td><td>LLM directs its own steps in a loop</td><td>Latency, tokens, compounding errors</td></tr>
-      <tr><td>Multi-agent</td><td>Orchestrator + subagents</td><td>~15× chat tokens (agents ~4×)</td></tr>
+      <tr><td>Agent</td><td>LLM directs its own steps in a loop</td><td>~4× chat tokens, compounding errors</td></tr>
+      <tr><td>Multi-agent</td><td>Orchestrator + subagents</td><td>~15× chat tokens</td></tr>
     </tbody></table>
     <p class="small" style="margin-top:2px">Flowchart drawable in advance → workflow. Agents need ground truth per step, stop conditions, sandbox.</p>
   </div>
@@ -259,44 +261,59 @@
   </div>
   <div class="card">
     <h4>Multi-agent rules</h4>
-    <ul><li>Beat single agent by <b>90.2%</b> on Anthropic's research eval</li><li><b>Fits:</b> breadth-first, parallel, info exceeds one context</li><li><b>Fails:</b> tightly coupled work (most coding), shared context, real-time coordination</li><li><b>Subagents don't inherit context.</b> Pass task, constraints, format</li><li>Scope tools per subagent; clear boundaries; orchestrator synthesizes</li></ul>
+    <ul><li><b>Fits:</b> breadth-first, parallel, info exceeds one context</li><li><b>Fails:</b> tightly coupled work (most coding), shared context, real-time coordination</li><li><b>Subagents don't inherit context.</b> Pass task, constraints, format</li><li>Scope tools per subagent; orchestrator synthesizes</li></ul>
   </div>
 </div>
 
 <div class="row r2">
   <div class="card">
     <h4>Decomposition and reference architectures</h4>
-    <ul><li><b>Pipeline</b> (stages) · <b>map-reduce</b> (partitions) · <b>local + integration pass</b> (big reviews) · <b>specialist</b> · <b>plan-then-execute</b></li><li>Docs Q&amp;A → <b>RAG</b> · live state → <b>tool call to system of record</b> · bulk extraction → <b>batch pipeline + structured outputs</b> · support with actions → <b>least-privilege agent + approvals</b> · broad research → <b>orchestrator-workers</b></li></ul>
+    <ul><li><b>Pipeline</b> · <b>map-reduce</b> · <b>local + integration pass</b> (big reviews) · <b>specialist</b> · <b>plan-then-execute</b></li><li>Docs Q&amp;A → <b>RAG</b> · live state → <b>tool call to system of record</b> · bulk extraction → <b>batch pipeline + structured outputs</b> · support with actions → <b>least-privilege agent + approvals</b> · broad research → <b>orchestrator-workers</b></li></ul>
   </div>
   <div class="card">
     <h4>End-to-end and value</h4>
-    <ul><li>Input (screening) → processing (pattern, model, context) → output (validation) → <b>feedback loop</b> (corrections → eval set → next version)</li><li>No feedback loop = can't improve or detect drift</li><li>Pillars: efficiency · transformation · productivity · cost · performance SLAs. Name the pillar <b>and its metric</b> first</li><li class="acc">Traps: agent for known steps · multi-agent for coupled work · RAG for live data</li></ul>
+    <ul><li>Input → processing → output → <b>feedback loop</b> (corrections → eval set → next version). Find what fails first</li><li>Pillars: efficiency · transformation · productivity · cost · performance SLAs. Name the pillar <b>and its metric</b> first</li><li class="acc">Traps: agent for known steps · multi-agent for coupled work · RAG for live data</li></ul>
   </div>
 </div>
 
-<div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">D2</span><h2>Models, Prompting &amp; Context Engineering</h2><span class="meta"><b>13%</b> · ~8 items · Lesson 02</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Select Claude models based on trade-offs</li><li>Design system prompts, templates, guardrails</li><li>Apply zero-shot, few-shot, chain-of-thought</li><li>Optimize context windows and token usage</li><li>Prompt reuse: caching, modular prompts, Skills</li></ol></div></div>
+<div class="row r-60">
+  <div class="card">
+    <h4>Agent runtime: who runs the loop?</h4>
+    <table><thead><tr><th>Runtime</th><th>Loop and session state</th><th>Where</th></tr></thead><tbody>
+      <tr><td>Messages API loop</td><td>You</td><td>Every surface</td></tr>
+      <tr><td>Agent SDK, headless Claude Code</td><td>You, with Claude Code's loop and tools</td><td>A process you operate</td></tr>
+      <tr><td>Managed Agents (beta)</td><td>Hosted for you</td><td>Claude API, AWS, Google Cloud. Not Foundry</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h4>Surface: the hard constraint decides</h4>
+    <ul><li><b>Claude API</b> (newest features first) · <b>Bedrock</b> · <b>Vertex AI</b> · <b>Foundry</b></li><li><b>Residency or procurement binding?</b> On the exam: the customer's cloud surface, accept feature lag, own the loop and its state</li><li>Zero retention = how long, not where</li></ul>
+  </div>
+</div>
+
+<div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">D2</span><h2>Claude Models, Prompting, and Context Engineering</h2><span class="meta"><b>13%</b> · ≈ 8 scored items · Lesson 02</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Model Tier Selection</li><li>System Prompt Diagnosis and Revision</li><li>Prompting Technique Selection</li><li>Context Composition and Token Economics</li><li>Cache Breakpoints and Reusable Packaging</li><li>Reasoning Effort and Context Lifecycle</li></ol></div></div>
 
 <div class="row r2">
   <div class="card">
-    <h4>Model choice (lineup as of Oct 2026)</h4>
-    <table><thead><tr><th>Model</th><th>Fit</th><th>$/MTok in · out</th></tr></thead><tbody>
-      <tr><td>Fable 5.1</td><td>Hardest reasoning, long-horizon agents</td><td>10 · 50</td></tr>
-      <tr><td>Opus 5.5</td><td>Agentic coding, knowledge work; "start here"</td><td>4 · 20</td></tr>
+    <h4>Model choice (lineup as of Dec 2026)</h4>
+    <table class="nw"><thead><tr><th>Model</th><th>Fit</th><th>$/MTok</th></tr></thead><tbody>
+      <tr><td>Fable 5.2</td><td>Hardest reasoning, long-horizon agents</td><td>8 · 40</td></tr>
+      <tr><td>Opus 5.5</td><td>Agentic coding, knowledge work</td><td>4 · 20</td></tr>
       <tr><td>Sonnet 5.5</td><td>Speed + intelligence</td><td>2 · 10</td></tr>
       <tr><td>Haiku 5.5</td><td>Classify, extract, route at volume</td><td>0.10 · 0.50</td></tr>
     </tbody></table>
-    <p class="small" style="margin-top:2px">Decide on <b>your eval set</b>. <b>Tune effort before switching models.</b> Route by difficulty. Compare <b>cost per completed task</b>.</p>
+    <p class="small" style="margin-top:2px">Decide on <b>your eval set</b>. <b>Tune effort before switching models.</b> Route by difficulty. Compare <b>cost per completed task</b>. Prices: input · output. Unsure? Start with Opus.</p>
   </div>
   <div class="card">
     <h4>Prompt caching</h4>
-    <ul><li>Order <b>tools → system → messages</b>, static → dynamic. Exact-prefix match</li><li>Up to <b>4 breakpoints</b>; min <b>512 tokens</b> on current models</li><li>TTL 5 min (write <b>1.25×</b>) or 1 h (write <b>2×</b>); reads a fraction of base input</li><li>Cache reads don't count toward ITPM on most models</li><li>Killers: timestamp/user ID at the top, changed tools, changing effort</li></ul>
+    <ul><li>Order <b>tools → system → messages</b>, static → dynamic. Exact-prefix match</li><li>Up to <b>4 breakpoints</b>; min <b>512 tokens</b> on current models</li><li>TTL 5 min (write <b>1.25×</b>) or 1 h (write <b>2×</b>); reads a fraction of base input</li><li>Cache reads don't count toward ITPM on most models</li><li>Killers: timestamp or user ID on top, changed tools or effort</li></ul>
   </div>
 </div>
 <div class="row r2">
   <div class="card">
     <h4>Techniques and guardrails</h4>
-    <ul><li><b>Few-shot:</b> 3–5 diverse examples in tags for exact format/mapping</li><li><b>CoT:</b> higher effort or reasoning before the answer; arithmetic to a tool</li><li><b>Shape guarantee:</b> structured outputs / strict tool use. Prefill and forced <code>tool_choice</code> error on new models</li><li>System prompt = role, scope, tone, "say I don't know." Not: hard limits, authz, secrets</li></ul>
+    <ul><li><b>Few-shot:</b> 3–5 diverse examples in tags for exact format</li><li><b>CoT:</b> raise effort or reason first; arithmetic to a tool</li><li><b>Shape guarantee:</b> structured outputs / strict tool use. Prefill and forced <code>tool_choice</code> error on new models</li><li>System prompt = role, scope, tone, "say I don't know." Not: hard limits, authz, secrets</li></ul>
   </div>
   <div class="card">
     <h4>Context engineering</h4>
@@ -307,8 +324,8 @@
 
 <!-- ============================ PAGE 3: D3 ============================ -->
 <section class="page">
-<div class="head"><div class="sec-h"><span class="code">D3</span><h2>Integration</h2><span class="meta"><b>19%, the largest domain</b> · ~12 items · Lesson 03</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Evaluate tool/agent config for capability bloat</li><li>Analyze authn/authz to find security gaps</li><li>Evaluate accuracy-latency trade-offs</li><li>Observability and monitoring at scale</li><li>Design RAG chunking and indexing</li><li>Match retrieval to data shape and query</li><li>Choose MCP vs. API/CLI vs. agent-to-agent</li><li>Progressive discovery vs. monolithic context</li></ol></div></div>
+<div class="head"><div class="sec-h"><span class="code">D3</span><h2>Integration</h2><span class="meta"><b>21%, the largest domain</b> · ≈ 13 scored items · Lesson 03</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Least-Privilege Tool Configuration</li><li>Authentication and Authorization Posture</li><li>Relieving the Binding Performance Constraint</li><li>Instrumentation and Monitoring Gaps</li><li>Retrieval Architecture Selection</li><li>Connection Mechanism Selection</li><li>Progressive Discovery vs. Monolithic Context Loading</li><li>Production Reliability Controls</li></ol></div></div>
 
 <div class="row r2">
   <div class="card">
@@ -366,31 +383,38 @@
 
 <div class="row r2">
   <div class="card">
-    <h4>Observability and reliability</h4>
-    <ul><li>Log: request ID, model, prompt version, tokens incl. cache, latency, <code>stop_reason</code>, tool calls + args, chunk IDs. Redact PII. One trace ID across agents</li><li><code>stop_reason: "refusal"</code> arrives as <b>HTTP 200</b>: instrument separately, set fallback per request</li><li>429: honor <code>retry-after</code>, ramp gradually · spend-cap 429: no <code>retry-after</code>, alert · 529 overloaded: backoff/fallback</li><li>Patterns: retries · fallbacks · circuit breakers</li></ul>
+    <h4>Reliability controls</h4>
+    <table><thead><tr><th>Signal</th><th>Control</th></tr></thead><tbody>
+      <tr><td>429 rate limit</td><td>Honor <code>retry-after</code>; back off with jitter; ramp gradually</td></tr>
+      <tr><td>429 spend cap</td><td>No <code>retry-after</code>: alert, don't retry</td></tr>
+      <tr><td>529 overloaded</td><td>Backoff; fallback model or queue</td></tr>
+      <tr><td>Timeout after the action ran</td><td><b>Idempotency key:</b> the retry returns the first result instead of acting twice</td></tr>
+      <tr><td>Dependency keeps failing</td><td>Circuit breaker</td></tr>
+    </tbody></table>
   </div>
   <div class="card">
-    <h4>Accuracy-latency and delivery routes</h4>
-    <ul><li>Levers: caching (TTFT) · fewer reranked chunks · lower effort · faster model on easy routes · parallel tools · streaming (perceived only). <b>Justify with eval numbers</b></li><li><b>Claude API:</b> full features, <code>inference_geo: "us"</code> · <b>Platform on AWS</b> · <b>Bedrock</b> (GovCloud FedRAMP High; some features missing) · <b>Vertex AI</b> (FedRAMP High) · <b>Foundry</b></li><li>Procurement, residency, FedRAMP rule routes out <b>before</b> latency or cost</li></ul>
+    <h4>Observability: what dashboards miss</h4>
+    <ul><li>Log: request ID, model, prompt version, tokens incl. cache, latency, <code>stop_reason</code>, tool calls + args, chunk IDs. Redact PII</li><li>One trace ID across agents. Agent failures live in the intermediate steps</li><li><code>stop_reason: "refusal"</code> arrives as <b>HTTP 200</b>: instrument separately, set fallback per request</li><li>Falling cache hit rate = silent cost spike</li></ul>
   </div>
 </div>
-<div class="card trap"><h4>D3 traps</h4><p>Logging instead of removing tools · "only access the user's records" in the prompt · vectors for IDs, aggregates, or live state · MCP for a single fixed call · final-answer-only logs · retrying a spend-cap 429 forever · streaming as an SLA fix.</p></div>
+<div class="card"><h4>Accuracy or latency: relieve the binding constraint</h4><p>Prompt caching (TTFT) · fewer, reranked chunks · lower effort · faster model on easy routes · parallel tool calls · streaming (perceived latency only) · Batch API when nobody is waiting. <b>Justify each change with eval numbers</b> against the SLA and the accuracy floor.</p></div>
+<div class="card trap"><h4>D3 traps</h4><p>Logging instead of removing tools · "only access the user's records" in the prompt · vectors for IDs, aggregates, or live state · MCP for a single fixed call · final-answer-only logs · retrying a spend-cap 429 forever · retrying a payment without an idempotency key · streaming as an SLA fix.</p></div>
 </section>
 
 <!-- ============================ PAGE 4: D4 + D5 ============================ -->
 <section class="page">
-<div class="head"><div class="sec-h"><span class="code">D4</span><h2>Evaluation, Testing &amp; Optimization</h2><span class="meta"><b>16%</b> · ~10 items · Lesson 04</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Define metrics (accuracy, latency, cost, safety, security)</li><li>Design datasets and mixed-method test frameworks</li><li>A/B testing and iteration</li><li>Diagnose prompt failure, hallucination, model mismatch</li><li>Optimize tokens, latency, cost-performance</li><li>Monitor with logging and observability</li></ol></div></div>
+<div class="head"><div class="sec-h"><span class="code">D4</span><h2>Evaluation, Testing, and Optimization</h2><span class="meta"><b>17%</b> · ≈ 10 scored items · Lesson 04</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Evaluation Coverage Gaps</li><li>Deriving Evaluations from Business Processes</li><li>LLM-as-Judge Design and Bias</li><li>Experimental Design for Configuration Comparison</li><li>Root-Cause Isolation from Logs and Traces</li><li>Cost and Latency Optimization</li><li>Model Version Migration</li></ol></div></div>
 
 <div class="row r2">
   <div class="card">
     <h4>Evals are the gate</h4>
-    <table><thead><tr><th>Grader</th><th>Use for</th><th>Rule</th></tr></thead><tbody>
+    <table class="nw"><thead><tr><th>Grader</th><th>Use for</th><th>Rule</th></tr></thead><tbody>
       <tr><td>Code</td><td>Labels, schema, exact match, tests</td><td>Fastest, most reliable</td></tr>
       <tr><td>LLM judge</td><td>Faithfulness, tone, rubric</td><td>Rubric · reason then score · validate vs. humans · different prompt/model</td></tr>
       <tr><td>Human</td><td>Calibrate judge, spot checks</td><td>Gold; avoid at scale</td></tr>
     </tbody></table>
-    <ul style="margin-top:2px"><li>Criteria: specific, measurable, achievable, relevant. Volume over hand-graded perfection. Held-out set</li><li>Agents: start with 20–50 real failures. <b>pass^k</b>: 75% per run × 3 runs ≈ 42%</li><li>Stages: offline → CI regression → online sampled judging</li></ul>
+    <ul style="margin-top:2px"><li><b>Six metrics:</b> accuracy, groundedness, latency, cost, safety, security. Keep a held-out set</li><li><b>Judge bias → fix:</b> position → swap the order · verbosity → rubric ignores length · self-preference → different model · drift → re-check vs. humans</li><li>Agents: 20–50 real failures. <b>pass^k</b>: 75% × 3 runs ≈ 42%</li><li>Offline → CI regression → online sampled judging</li></ul>
   </div>
   <div class="card">
     <h4>Diagnose from what changed</h4>
@@ -402,12 +426,13 @@
       <tr><td>Newer model, format drifts</td><td>Prompt tuned to old model: re-run evals</td></tr>
       <tr><td>Cost spike after deploy</td><td>Cache hit rate (prefix changed)</td></tr>
     </tbody></table>
+    <p class="small" style="margin-top:3px"><b class="acc">Model migration.</b> At least <b>60 days'</b> notice; Bedrock and Google Cloud set their own dates. Run your evals on the successor, then <b>pin, re-tune prompts, re-baseline evaluations, or defer</b>, inside the notice period.</p>
   </div>
 </div>
 <div class="row r2">
   <div class="card">
-    <h4>A/B testing</h4>
-    <p>Hypothesis · one variable · primary + guardrail metrics · sample size up front · report effect size, don't overclaim. Offline evals before online tests. +2 points on 60 samples is noise.</p>
+    <h4>Compare two configurations</h4>
+    <p>Hypothesis · one variable · primary + guardrail metrics · sample size up front · <b>several trials per case, compared case by case</b> · report effect size. Offline before online. +2 points on 60 samples is noise.</p>
   </div>
   <div class="card">
     <h4>Optimize cost per completed task</h4>
@@ -415,13 +440,13 @@
   </div>
 </div>
 
-<div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">D5</span><h2>Governance, Safety &amp; Risk Management</h2><span class="meta"><b>14%</b> · ~9 items · Lesson 05</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Implement guardrails and safety controls</li><li>Identify risks, limitations, failure modes</li><li>Apply human-in-the-loop validation</li><li>Compliance (GDPR, HIPAA, FedRAMP)</li><li>Ethics: bias, fairness, transparency</li></ol></div></div>
+<div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">D5</span><h2>Governance, Safety, and Risk Management</h2><span class="meta"><b>16%</b> · ≈ 10 scored items · Lesson 05</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Guardrail Placement</li><li>Prompt Injection Surface and Controls</li><li>Risk Assessment and Ranking</li><li>Human-in-the-Loop Checkpoints</li><li>Architectural Controls for Compliance Obligations</li><li>Bias Source Identification and Mitigation</li></ol></div></div>
 
 <div class="row r-60">
   <div class="card">
     <h4>The safety stack (fails closed)</h4>
-    <table><thead><tr><th>Layer</th><th>Control</th><th>Type</th></tr></thead><tbody>
+    <table class="nw"><thead><tr><th>Layer</th><th>Control</th><th>Type</th></tr></thead><tbody>
       <tr><td>Input</td><td>Injection/jailbreak screen (fast Haiku), PII redaction</td><td>Model + rules</td></tr>
       <tr><td>System prompt</td><td>Scope, "say I don't know"</td><td><b>Guidance only</b></td></tr>
       <tr><td>Tool calls</td><td>Least privilege, per-user authz, parameter limits, approvals</td><td><b>Deterministic</b></td></tr>
@@ -436,50 +461,57 @@
       <tr><td>High conf.</td><td>Automate + sample</td><td>Approval first</td></tr>
       <tr><td>Low conf.</td><td>Review queue</td><td>Human decides</td></tr>
     </tbody></table>
-    <p class="small" style="margin-top:2px">Calibrate on labeled data, not self-reported confidence. Usage Policy high-risk areas need qualified human review + AI disclosure (expanded to 11 areas from Nov 12, 2026; "wholly favorable" decisions exempt).</p>
+    <p class="small" style="margin-top:2px"><b>Gate only the irreversible step.</b> Let reversible steps run and audit them. Calibrate on labeled data, not self-reported confidence.</p>
+    <p class="small"><b>Usage Policy</b> ("Effective Dec 8, 2026"): 11 high-risk areas need review by a qualified person with authority to change the recommendation, plus AI disclosure. Only a closed list of wholly favorable decisions skips it. Credit approvals are not on it.</p>
   </div>
 </div>
 <div class="row r2">
   <div class="card">
     <h4>Compliance: obligation → control → owner → evidence</h4>
-    <ul><li><b>GDPR:</b> minimize before the call, residency/transfer + DPA, retention limits, human review of legal-effect decisions</li><li><b>HIPAA:</b> BAA before PHI; HIPAA readiness is permanent; Managed Agents and Claude Code not covered; no PHI in schemas</li><li><b>FedRAMP High:</b> Bedrock in AWS GovCloud (also IL4/5) or Vertex AI</li><li><b>ZDR not for:</b> Batch, Files API, Skills, code execution, MCP connector, Managed Agents</li></ul>
+    <ul><li><b>GDPR:</b> minimize before the call, residency/transfer + DPA, retention limits, human review of legal-effect decisions</li><li><b>HIPAA:</b> BAA before PHI; readiness is permanent; no PHI in schemas. Managed Agents not covered. Claude Code: only under Claude Enterprise's HIPAA configuration, run locally</li><li><b>FedRAMP High:</b> Bedrock in AWS GovCloud (also IL4/5) or Vertex AI</li><li><b>Standard ZDR</b> ("Legacy ZDR" in the docs) <b>not for:</b> Batch, Files API, Skills, code execution, MCP connector, Managed Agents. Fable models need 30-day retention unless Anthropic authorizes ZDR</li></ul>
   </div>
   <div class="card">
-    <h4>Failure modes and fairness</h4>
-    <ul><li>Hallucination · prompt injection · excessive agency · <b>over-refusal</b> (measure false-refusal rate) · data leakage · sycophancy · cascading agent errors</li><li>Refusals return HTTP 200 with <code>stop_reason: "refusal"</code></li><li>Fairness: proxies survive column deletion. <b>Measure outcomes by group</b></li><li>Transparency for users, regulators, and your debugging team</li></ul>
+    <h4>Risks and fairness: rank by exposure first</h4>
+    <ul><li>Hallucination · prompt injection · excessive agency · <b>over-refusal</b> (measure false-refusal rate) · data leakage · sycophancy · cascading agent errors</li><li><b>Token and quota exhaustion:</b> per-user limits, iteration and spend caps</li><li><b>Supply chain:</b> review and pin third-party Skills, plugins, and MCP servers</li><li>Bias source → fix: data → better data · prompt framing → reword · eval design → fix test set or rubric</li><li>Proxies survive column deletion. <b>Measure outcomes by group</b></li></ul>
   </div>
 </div>
-<div class="card trap"><h4>D4 + D5 traps</h4><p>Model swap without evals · unvalidated judge · winner declared on a tiny sample · per-token cost thinking · Batch for live users · rule in the prompt only · fail open when a screen is down · self-rated confidence as router · "fair because we removed gender."</p></div>
+<div class="card trap"><h4>D4 + D5 traps</h4><p>Model swap without evals · unvalidated judge · winner declared on a tiny sample · per-token cost thinking · Batch for live users · rule in the prompt only · a gate before every step · fail open when a screen is down · self-rated confidence as router · "fair because we removed gender."</p></div>
 </section>
 
 <!-- ============================ PAGE 5: D6 + D7 + DAY ============================ -->
 <section class="page">
-<div class="head"><div class="sec-h"><span class="code">D6</span><h2>Stakeholder Communication &amp; Lifecycle</h2><span class="meta"><b>14%</b> · ~9 items · Lesson 06</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Structured discovery and requirements</li><li>Communicate decisions and trade-offs</li><li>Feedback loops and expectations (incl. SLAs)</li><li>Document architectures; implementation guidance</li><li>Lifecycle: discovery, design, handoff, monitoring, iteration</li></ol></div></div>
+<div class="head"><div class="sec-h"><span class="code">D6</span><h2>Stakeholder Communication and Lifecycle Management</h2><span class="meta"><b>7%</b> · ≈ 4 scored items · Lesson 06</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Unsupportable Commitments in Requirements and SLAs</li><li>Architecture Decision Records</li><li>Operational Handoff Completeness</li></ol></div></div>
 
 <div class="row r3">
-  <div class="card"><h4>Discovery</h4><p>Process + baseline, volume, latency tolerance, cost of a wrong answer, reversibility, data location and sensitivity, regulatory and procurement constraints, the metric. <b>Write assumptions down.</b> Never open with technology.</p></div>
-  <div class="card"><h4>Approval</h4><p>Each option: <b>cost · risk · reversal</b>, in business terms. A recommendation and what would change your mind. Record it in an <b>ADR</b>.</p></div>
-  <div class="card"><h4>Handoff</h4><p>Diagrams, ADRs, prompt/config registry, <b>eval suite + thresholds</b>, <b>runbooks</b> (symptom → action → owner), named owners. Test: the team ships and rolls back without you.</p></div>
+  <div class="card"><h4>Discovery</h4><p>Process + baseline, volume, latency tolerance, cost of errors, data, constraints, the metric. <b>Write assumptions down.</b> Never open with technology.</p></div>
+  <div class="card"><h4>Approval and the ADR</h4><p>Each option: <b>cost · risk · reversal</b>. A recommendation and what would reopen it. <b>State the residual risk</b>; don't overstate certainty about the model.</p></div>
+  <div class="card"><h4>Handoff</h4><p>Diagrams, ADRs, prompt registry, <b>eval suite + thresholds</b>, <b>runbooks</b>, named owners. Test: the team ships and rolls back without you.</p></div>
 </div>
-<div class="row r2">
-  <div class="card"><h4>SLAs and loops</h4><ul><li>Measured: p95 latency, quality floor on sampled review, availability, cost ceiling</li><li>Fallback when degraded; breach → owner + deadline</li><li><b>Iterate</b> on local failures; <b>re-architect</b> on structural ones</li><li>Never promise "always correct"</li></ul></div>
-  <div class="card"><h4>Lifecycle</h4><ul><li>Deprecation: ≥ <b>60 days'</b> notice; Bedrock/Google set own dates → eval successor, re-baseline cost/latency, migrate before retirement</li><li>Pilot: business-critical but low risk; agree <b>graduation criteria</b> (performance, operations, risk)</li><li>"Must run in our AWS" → Bedrock first</li></ul></div>
+<div class="row r-60">
+  <div class="card"><h4>Promises the design can't keep</h4>
+    <table><thead><tr><th>Commitment in the draft</th><th>Repair</th></tr></thead><tbody>
+      <tr><td>"100% accurate"</td><td>Measured quality floor + human review</td></tr>
+      <tr><td>"Every new feature on day one", on a marketplace surface</td><td>Accept the lag, or change the boundary</td></tr>
+      <tr><td>"Zero retention", with batch processing</td><td>Drop batch processing</td></tr>
+    </tbody></table></div>
+  <div class="card"><h4>SLAs and loops</h4><ul><li>p95 latency, quality floor, availability, cost ceiling; breach → fallback, owner, deadline</li><li><b>Iterate</b> on local failures; <b>re-architect</b> on structural ones</li><li>Pilot: agree <b>graduation criteria</b> up front</li></ul></div>
 </div>
 
-<div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">D7</span><h2>Developer Productivity &amp; Operational Enablement</h2><span class="meta"><b>7%</b> · ~4 items · Lesson 07</span></div>
-<div class="objectives"><span class="lbl">Objectives</span><ol><li>Configure Claude tools and environments for teams (e.g., Claude Code)</li><li>Improve developer workflows with AI tooling</li><li>Support debugging and operational issue resolution</li></ol></div></div>
+<div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">D7</span><h2>Developer Productivity and Operational Enablement</h2><span class="meta"><b>8%</b> · ≈ 5 scored items · Lesson 07</span></div>
+<div class="objectives"><span class="lbl">Skills</span><ol><li>Packaging and Distributing Claude Code Workflows</li><li>Agent SDK and Claude Code Configuration</li><li>Accountability for AI-Generated Code</li></ol></div></div>
 <div class="row r-60">
   <div class="card"><h4>Which layer?</h4>
     <table><thead><tr><th>Scope</th><th>Put here</th></tr></thead><tbody>
-      <tr><td>Managed (no opt-out)</td><td>Deny rules, MCP allowlist, marketplace limits, no bypass mode, telemetry</td></tr>
+      <tr><td>Managed (no opt-out)</td><td>Deny rules, MCP allowlist, approved plugin marketplaces, no bypass mode, telemetry</td></tr>
       <tr><td>Project (committed)</td><td><code>CLAUDE.md</code>, <code>.claude/settings.json</code>, hooks, <code>.mcp.json</code>, skills</td></tr>
       <tr><td>Local (gitignored)</td><td><code>settings.local.json</code>, <code>CLAUDE.local.md</code></td></tr>
       <tr><td>User</td><td>Personal preferences</td></tr>
     </tbody></table>
     <p class="small" style="margin-top:2px">Precedence: managed → CLI → local → project → user. Permissions: <b>deny → ask → allow</b>.</p>
+    <p class="small"><b>Six permission modes:</b> <code>default</code> (ask) · <code>plan</code> (read-only) · <code>acceptEdits</code> · <code>auto</code> · <code>dontAsk</code> (denies anything that would prompt; for locked-down CI) · <code>bypassPermissions</code>.</p>
   </div>
-  <div class="card"><h4>Guidance vs. enforcement</h4><ul><li><code>CLAUDE.md</code> = guidance</li><li>Permissions, <b>hooks</b> (exit 2 blocks), managed settings = enforcement</li><li>CI: <code>claude -p</code>, JSON output, scoped tools, GitHub Action; humans approve; independent reviewer</li><li>Rollout: pilot → shared config → champions → wider; Skills via plugins; spend limits + OTel</li><li>Runbooks map symptoms to architecture causes</li></ul></div>
+  <div class="card"><h4>Enforce, distribute, own</h4><ul><li><code>CLAUDE.md</code> = guidance. Permissions, hooks, managed settings = enforcement</li><li><b>Hooks:</b> exit code 2 on <code>PreToolUse</code> blocks the call; <code>PostToolUse</code> can only report back</li><li><b>Plugins</b> bundle skills, subagents, hooks, MCP servers. Teams own the workflow; managed settings own the security rules</li><li>CI: <code>claude -p</code>, JSON output, scoped tools, <code>dontAsk</code></li><li><b>A named human owner</b> reviews every AI-written change, can explain it, and approves the merge</li><li>Rollout: pilot → shared config → champions → wider; spend limits + OTel</li></ul></div>
 </div>
 
 <div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">DAY</span><h2>Exam-day strategy</h2><span class="meta">Lesson 08</span></div></div>
@@ -488,17 +520,21 @@
     <table class="notbold"><tbody>
       <tr><td>"only ever need"</td><td>Remove tools</td></tr>
       <tr><td>"must always", "never"</td><td>Code, hooks, permissions, schema</td></tr>
+      <tr><td>"inside our cloud boundary"</td><td>Marketplace surface; own the runtime</td></tr>
+      <tr><td>"charged twice", "timed out after it executed"</td><td>Idempotency key</td></tr>
+      <tr><td>"approval before every step"</td><td>Gate only the irreversible step</td></tr>
       <tr><td>"same prompt every request"</td><td>Caching, static first</td></tr>
       <tr><td>"overnight", "not user-facing"</td><td>Batch API</td></tr>
       <tr><td>"after a document refresh"</td><td>Retrieval / indexing</td></tr>
+      <tr><td>"after switching models"</td><td>Re-run evals; route or re-tune</td></tr>
       <tr><td>"steps are known"</td><td>Workflow</td></tr>
       <tr><td>"live status", "balance"</td><td>Tool call, not RAG</td></tr>
       <tr><td>"across organizations"</td><td>Agent-to-agent</td></tr>
       <tr><td>"every developer, no opt-out"</td><td>Managed settings</td></tr>
     </tbody></table>
   </div>
-  <div class="card"><h4>Process</h4><ol class="rules"><li>Read the last sentence first</li><li>Find the trigger or constraint</li><li>Predict, then read options</li><li>Label each wrong option with a pattern</li><li>Pace: item 21 @ 40 min, 42 @ 80, 63 @ 110</li><li>Flag &gt; 2.5 min; never leave blanks</li><li>Multiple-response: each option true/false; assume all-or-nothing</li></ol>
-  <p class="foot-note">Practice: <b>questions/quiz.html</b> (60 items) · <b>anki/ccar-p-flashcards.apkg</b> (60 cards) · exercises 00–07.</p></div>
+  <div class="card"><h4>Process</h4><ol class="rules"><li>Read the last sentence first</li><li>Find the trigger or constraint</li><li>Predict, then read options</li><li>Label each wrong option with a pattern</li><li>Pace: item 23 @ 40 min, 47 @ 80, 70 @ 110</li><li>Flag &gt; 2.5 min; never leave blanks</li><li>Each item states how many responses to select; pick exactly that number</li></ol>
+  <p class="foot-note">Practice: <b>questions/quiz.html</b> (60 questions, 103 min at exam pace) · <b>anki/ccar-p-flashcards.apkg</b> (60 cards) · exercises 00–07.</p></div>
 </div>
 </section>
 

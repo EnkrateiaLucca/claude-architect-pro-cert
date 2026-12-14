@@ -1,14 +1,14 @@
-# Lesson 7: Developer Productivity & Operational Enablement
+# Lesson 7: Developer Productivity and Operational Enablement
 
-**Exam domain:** D7 (7%, ~4 items) · **Time in session:** Segment 4, about 6 minutes
+**Exam domain:** D7 (8%, ≈ 5 scored items) · **Time in session:** Segment 4, about 6 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Skills quoted from the Exam Guide v1.1, Section 5:
 
-- Configure Claude tools and environments for teams (e.g., Claude Code)
-- Improve developer workflows using AI-assisted tooling
-- Support debugging and operational issue resolution
+- **Packaging and Distributing Claude Code Workflows.** Evaluating how to package and distribute a Claude Code workflow proven on one team across an organization, including plugin contents (skills, hooks, subagents, commands, MCP configuration), marketplace, and managed settings, and deciding which controls are enforced centrally versus left to teams so the workflow stays safe when it runs unattended.
+- **Agent SDK and Claude Code Configuration.** Configuring the Claude Agent SDK or Claude Code (permission modes such as default, acceptEdits, plan, auto, dontAsk, and bypassPermissions; hooks; subagent definitions; headless or CI operation) to support a team workflow within stated safety and automation guardrails.
+- **Accountability for AI-Generated Code.** Analyzing the review and accountability process of a team adopting AI-assisted development, and identifying the control that preserves human ownership of AI-generated code.
 
 The official prep course frames D7 as running a live system "without depending on you": shared configuration, a rollout pattern, a Skills distribution strategy, spend controls, review discipline for AI-generated work, and a team that resolves issues on its own.
 
@@ -25,7 +25,7 @@ Claude Code reads configuration from several scopes. The exam tests whether you 
 | **Project (local)** | `.claude/settings.local.json`, `CLAUDE.local.md` | Gitignored | One developer's overrides for this repo |
 | **User** | `~/.claude/settings.json`, `~/.claude/CLAUDE.md` | Personal | Personal preferences across all repos |
 
-Precedence runs managed → command-line flags → local project → shared project → user. Permission rules evaluate **deny → ask → allow**: an allow rule can't carve an exception out of a deny. Permission modes range from `default` (ask) and `plan` (read-only) to `acceptEdits`, `auto`, and `bypassPermissions`; managed settings can disable the risky ones. A team convention in someone's user file never reaches the rest of the team; a security rule in a project file can be overridden by a managed setting only.
+Precedence runs managed → command-line flags → local project → shared project → user. Permission rules evaluate **deny → ask → allow**: an allow rule can't carve an exception out of a deny. The six permission modes are `default` (ask), `plan` (read-only), `acceptEdits`, `auto`, `dontAsk` (anything that would prompt is denied; suited to locked-down CI), and `bypassPermissions`. Managed settings can disable the risky ones. A team convention in someone's user file never reaches the rest of the team; a security rule in a project file can be overridden by a managed setting only.
 
 ### Guidance vs. enforcement
 
@@ -33,7 +33,7 @@ Precedence runs managed → command-line flags → local project → shared proj
 |---|---|---|
 | `CLAUDE.md` | Guidance (instructions in context) | Conventions, commands, architecture notes |
 | **Permissions** (allow / ask / deny) | Enforced | Which tools and commands may run |
-| **Hooks** (e.g., `PreToolUse`, `PostToolUse`) | Enforced, deterministic (exit code 2 blocks the action) | Block a command, run the formatter, run tests after edits |
+| **Hooks** (e.g., `PreToolUse`, `PostToolUse`) | Enforced, deterministic. Exit code 2 on `PreToolUse` blocks the call. `PostToolUse` runs after the tool, so it can't block, only report back to Claude | Block a command, run the formatter, run tests after edits |
 | **Managed settings** | Enforced org-wide | Policy that no developer can turn off |
 
 If a rule must always hold, it belongs in permissions, hooks, or managed settings. A line in `CLAUDE.md` is best effort. This is the D7 version of the exam-wide rule: enforce in code, not in the prompt.
@@ -42,7 +42,7 @@ If a rule must always hold, it belongs in permissions, hooks, or managed setting
 
 - **Pilot → shared config → champions → wider rollout.** Start with one team, commit the working configuration to the repo, measure, then expand.
 - **Skills** package reusable know-how (`SKILL.md` + scripts + references). They load by **progressive disclosure**: only the name and description sit in context until the skill is needed.
-- **Plugins** bundle skills, slash commands, subagents, hooks, and MCP servers for distribution through a **plugin marketplace**. Managed settings can restrict which marketplaces and MCP servers are allowed.
+- **Plugins** bundle skills, subagents, hooks, and MCP servers for distribution through a **plugin marketplace**. Teams own the workflow. Managed settings own the security rules, including which marketplaces and MCP servers are allowed.
 - **Spend controls** belong in team setup: workspace or organization spend limits, per-user limits on Team/Enterprise plans, and usage monitoring (OpenTelemetry export, the analytics dashboard, the Claude Code Analytics API). Anthropic's budgeting baseline is roughly $150–250 per developer per month across enterprise deployments.
 - **Lock-down options** for regulated orgs: managed-only permission rules, hooks, and MCP servers; `strictKnownMarketplaces` / `blockedMarketplaces`; and `forceRemoteSettingsRefresh`, which refuses to start a session if org policy can't be fetched (fail closed).
 
@@ -51,12 +51,12 @@ If a rule must always hold, it belongs in permissions, hooks, or managed setting
 | Workflow | How |
 |---|---|
 | Explore → plan → code → commit | **Plan mode** for read-only exploration before edits |
-| CI and automation | **Headless mode** `claude -p "<task>"`, with `--output-format json`, scoped `--allowedTools` |
+| CI and automation | **Headless mode** `claude -p "<task>"`, with `--output-format json`, scoped `--allowedTools`, and `--permission-mode dontAsk` |
 | PR review and issue triage | Claude Code **GitHub Actions** (`@claude` mentions) |
-| Repeated team procedures | Skills and custom slash commands in the repo |
+| Repeated team procedures | Skills in the repo. Custom commands are part of skills; `.claude/commands/` files keep working |
 | Specialized helpers | **Subagents** in `.claude/agents/` with their own tools and context |
 
-**Review discipline.** AI-generated code passes the same gates as human code: tests, linters, human PR review. Use an **independent** review pass (a fresh session or a separate reviewer instance). The session that wrote the code shares its blind spots.
+**Review discipline.** AI-generated code passes the same gates as human code: tests, linters, human PR review. Use an **independent** review pass (a fresh session or a separate reviewer instance). The session that wrote the code shares its blind spots. A **named human owner** reviews every AI-written change, can explain it, and approves it before merge. An AI review does not replace that owner.
 
 ### Debugging and operational issue resolution
 
@@ -103,6 +103,9 @@ Build the team toward self-sufficiency: runbooks for common failures, a shared e
 - Claude Code settings: https://code.claude.com/docs/en/settings
 - Claude Code memory (CLAUDE.md): https://code.claude.com/docs/en/memory
 - Hooks: https://code.claude.com/docs/en/hooks
+- Permission modes: https://code.claude.com/docs/en/permission-modes
+- Plugins: https://code.claude.com/docs/en/plugins/overview
+- Skills in Claude Code: https://code.claude.com/docs/en/skills
 - Agent Skills overview: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
 - Claude Code best practices: https://code.claude.com/docs/en/best-practices
 - Managed settings and admin setup: https://code.claude.com/docs/en/admin-setup

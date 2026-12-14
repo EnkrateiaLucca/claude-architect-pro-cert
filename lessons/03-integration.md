@@ -1,21 +1,21 @@
 # Lesson 3: Integration
 
-**Exam domain:** D3 (19%, ~12 items, the largest domain) · **Time in session:** Segment 2, about 20 minutes
+**Exam domain:** D3 (21%, ≈ 13 scored items, the largest domain) · **Time in session:** Segment 2, about 20 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Skills quoted from the Exam Guide v1.1, Section 5:
 
-- Evaluate tool/agent configuration for capability bloat
-- Analyze authentication and authorization requirements to identify security gaps
-- Evaluate accuracy-latency trade-offs and justify configuration decisions
-- Analyze observability challenges and select monitoring strategies at scale
-- Design a RAG pipeline with appropriate chunking and indexing strategies
-- Apply retrieval strategies matched to data shape and query pattern
-- Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)
-- Evaluate progressive discovery vs. monolithic context strategy
+- **Least-Privilege Tool Configuration.** Evaluating an agent or subagent tool configuration against least-privilege and minimal-footprint principles, and determining which tool connections to remove, scope down, or replace with a context-efficient access pattern.
+- **Authentication and Authorization Posture.** Analyzing the authentication and authorization posture of an integration design to identify credential exposure and privilege escalation risks, and specifying the mitigation for each.
+- **Relieving the Binding Performance Constraint.** Evaluating candidate configuration changes (retrieval depth, model tier, caching, call pattern) for a system whose dominant constraint is accuracy or latency, and selecting the change that relieves the binding constraint at least cost to the other.
+- **Instrumentation and Monitoring Gaps.** Analyzing the instrumentation gap in a scaled agentic architecture where a described failure went undetected, and selecting the monitoring strategy that would have surfaced it.
+- **Retrieval Architecture Selection.** Selecting among retrieval architectures (pre-built RAG pipeline, agentic search with tools, full-corpus context) based on corpus characteristics, query pattern, and latency and cost limits, and, when indexing is chosen, specifying the contextual-retrieval and fallback configuration that maximizes retrieval quality within those limits.
+- **Connection Mechanism Selection.** Evaluating MCP, direct API/CLI, and agent-to-agent handoff against scenario constraints on latency, security, and statefulness, and selecting the connection mechanism the constraints favor.
+- **Progressive Discovery vs. Monolithic Context Loading.** Evaluating progressive discovery against loading everything into context up front for a task with stated context demands and latency tolerance, and selecting the strategy whose context economics fit the workload.
+- **Production Reliability Controls.** Analyzing the failure pattern in error traces or throughput data from a production integration, and specifying the reliability control (rate-limit handling, retry and backoff, idempotency for side-effecting tools, or fallback routing) that addresses it without introducing duplicate effects.
 
-Official Sample 1 sets the tone: when a support agent can issue refunds and delete accounts but staff only read tickets and draft replies, **remove the tools**. Logging, confirmations, and bigger models are the wrong answers.
+A sample from the retired v1.0 guide sets the tone: when a support agent can issue refunds and delete accounts but staff only read tickets and draft replies, **remove the tools**. Logging, confirmations, and bigger models are the wrong answers.
 
 ## Key ideas
 
@@ -53,12 +53,13 @@ Log per request: request ID, model, prompt version, tokens (including cache read
 | Watch for | Why it's easy to miss |
 |---|---|
 | `stop_reason: "refusal"` | Arrives as **HTTP 200**. Error-rate dashboards never see it. Instrument refusals separately and configure fallback per request |
-| 429 rate limit | Honor `retry-after`; ramp traffic gradually |
+| 429 rate limit | Honor `retry-after`; add jitter so clients don't all retry at once; ramp traffic gradually |
 | 429 from a spend cap | No `retry-after`; retries keep failing. Alert, don't retry |
 | 529 overloaded | Retry with backoff; fallback model or queue |
+| Duplicate effects after a timeout | The action ran, but the client never saw the result, so the retry repeated it |
 | Cache hit rate falling | Silent cost spike (Lesson 2) |
 
-Reliability patterns the prep course names: **retries** with backoff (SDKs retry twice by default), **fallbacks** (another model, a cached answer, a human queue), and **circuit breakers** (stop calling a failing dependency).
+Reliability patterns the prep course names: **retries** with backoff (SDKs retry twice by default), **fallbacks** (another model, a cached answer, a human queue), and **circuit breakers** (stop calling a failing dependency). When a tool has side effects, attach an **idempotency key** to each call, so a retry returns the first result instead of acting twice.
 
 Admin tooling: workspaces (per environment or tenant, with their own limits), the Usage & Cost Admin API, the Compliance API activity feed, and Claude Code's OpenTelemetry export.
 
@@ -75,7 +76,7 @@ Before building RAG: if the knowledge base is under about **200,000 tokens (~500
 | **Generation** | Cite sources; allow "I don't know" |
 | **Refresh** | Re-index on content change with the **same embedding model**; re-run retrieval evals (recall@k) after every refresh |
 
-Official Sample 3: confident wrong answers right after a document refresh, with the model unchanged, point to the **retrieval/indexing step**.
+A sample from the retired v1.0 guide: confident wrong answers right after a document refresh, with the model unchanged, point to the **retrieval/indexing step**.
 
 ### Retrieval matched to data shape and query pattern
 
@@ -98,6 +99,8 @@ Official Sample 3: confident wrong answers right after a document refresh, with 
 
 The API's **MCP connector** supports tool calls only, needs a public remote server, and is not covered by Zero Data Retention. Use client-side SDK helpers for local servers.
 
+Which surface to deploy on (Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry) is a D1 skill: see Lesson 1, Decision 4.
+
 ### Progressive discovery vs. monolithic context
 
 | | Monolithic | Progressive discovery |
@@ -105,18 +108,6 @@ The API's **MCP connector** supports tool calls only, needs a public remote serv
 | What | Load all tools/knowledge up front | Load an index; fetch details on demand (tool search, Skills, retrieval, file exploration) |
 | Wins when | Small, static, always-needed context (cache it) | Large catalogs with sparse use per task |
 | Costs | Context bloat, selection errors, attention dilution | Extra round trips; discovery can miss |
-
-### Delivery routes
-
-| Route | Fit | Watch |
-|---|---|---|
-| **Claude API** (Anthropic) | Full, newest feature set; `inference_geo: "us"` for US-only processing | Procurement may require a cloud route |
-| **Claude Platform on AWS** | AWS billing with Anthropic operating inference | Check feature and ZDR terms |
-| **Amazon Bedrock** | AWS-resident workloads, AWS commit, GovCloud (FedRAMP High) | Several features missing or delayed (e.g., Files API, Skills, MCP connector, Batches endpoint) |
-| **Google Cloud Vertex AI** | GCP-resident workloads (FedRAMP High authorized) | Feature gaps similar to Bedrock; own deprecation dates |
-| **Microsoft Foundry** | Azure customers | Some features need "Hosted on Anthropic" |
-
-Constraints (procurement, residency, FedRAMP) rule routes out **before** latency and cost are compared.
 
 ## Exam traps
 
@@ -155,5 +146,5 @@ Constraints (procurement, residency, FedRAMP) rule routes out **before** latency
 - MCP connector: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 - Rate limits: https://platform.claude.com/docs/en/api/rate-limits · Errors: https://platform.claude.com/docs/en/api/errors
 - Refusals and fallback: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
-- Claude in Amazon Bedrock: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock
+- Idempotent requests (Stripe's API as a worked example): https://docs.stripe.com/api/idempotent_requests
 - Official prep course 2, Enterprise Integration & Production: https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional

@@ -15,7 +15,7 @@ The script sends three questions against a ~2,500-token policy prefix in three l
 2. **Timestamp before the policy.** Every call writes. The cache never hits, and you pay the write premium each time.
 3. **Timestamp after the cached block.** Reads return.
 
-**What to look for:** one misplaced dynamic value turns a cost saving into a cost increase. This is the pattern behind official Sample 2 and practice question Q40.
+**What to look for:** one misplaced dynamic value turns a cost saving into a cost increase. This is the pattern behind a sample from the retired v1.0 guide and practice question Q41.
 
 ## Part 2: Design the context strategy
 

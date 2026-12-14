@@ -47,7 +47,7 @@ Final credit decisions are made by underwriters. The bank operates in the EU and
 | GDPR data minimization | Redact non-required PII before model calls; collect only pre-qual fields | Data protection officer | DPIA, data-flow diagram |
 | GDPR residency / transfers | EU traffic processed in-region via the chosen cloud route | Platform lead | Provider configuration, DPA |
 | GDPR rights on automated decisions | Underwriter makes the credit decision; applicant can reach a human | Head of lending | Process doc, HITL logs |
-| Usage Policy high-risk (finance) | Human in the loop + AI disclosure in the chat UI | Product owner | UI screenshot, review logs |
+| Usage Policy high-risk (credit) | Underwriter reviews before any credit decision + AI disclosure in the chat UI | Product owner | UI screenshot, review logs |
 | Fair lending (US) | Outcome monitoring by group; adverse-action explanations from underwriters | Model risk management | Monthly fairness report |
 
 **5. Fairness**

@@ -8,7 +8,7 @@ A legal-ops team uses Claude to **extract key terms from vendor contracts** (par
 
 Write:
 
-1. **Success criteria** for each output, in measurable form (accuracy, latency, cost, safety).
+1. **Success criteria** for each output, in measurable form (accuracy, groundedness, latency, cost, safety).
 2. **Dataset:** how many cases, where they come from, which edge and adversarial cases.
 3. **Graders:** which fields get code-based grading, which get an LLM judge, and where humans come in.
 4. **The gate:** what result allows the model switch?

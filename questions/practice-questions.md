@@ -121,22 +121,22 @@ A wealth-management firm wants advisors to ask: 'What is client X's current allo
 
 ### Q5
 
-A contract-review assistant launched three months ago. Quality has plateaued, and the team cannot say which failure types are most common. Reviewers fix outputs by hand in the document editor. What is the architecture missing?
+An architect reviews this design for an internal HR assistant: employees ask questions in chat, a retrieval service searches one shared index built from every HR document (including salary bands and disciplinary files), Claude answers with citations, and answers are logged for review. Requirements: 15,000 employees, and each employee may see only the documents their role permits. Which component fails the requirements first?
 
-- A. A model with a larger context window so whole contract families fit in one request.
-- B. A feedback loop that captures reviewer corrections and overrides, labels them, adds them to the eval set, and drives prompt and retrieval changes.
-- C. A second model that re-reviews every output before the human reviewer sees it.
-- D. A longer, more detailed system prompt that lists every clause type the team has seen.
+- A. The chat front end, which will not handle 15,000 users.
+- B. The shared retrieval index, which returns chunks without checking the asker's permissions, so salary and disciplinary content can reach any employee's answer.
+- C. Claude, which may cite the wrong passage when many employees ask at once.
+- D. The answer log, which will grow too large for anyone to review.
 
 <details><summary>Answer</summary>
 
 **Answer: B**
 
-**Why B wins:** Without a loop from output back into evaluation, the team cannot measure failures or improve. Reviewer edits are free labeled data.
+**Why B wins:** The binding requirement is access control, and the index ignores it. Permissions must be applied at retrieval, per user, before any content enters the context; once a chunk is in the prompt, no instruction can reliably keep it out of the answer.
 
-- **A fails:** Bigger model. Nothing points to context size as the cause.
-- **C fails:** Over-engineering. It adds cost without telling anyone what fails.
-- **D fails:** Prompt guesswork without measurement. It may help or hurt, and nobody would know.
+- **A fails:** Wrong trigger. Nothing in the design suggests the front end is the bottleneck; the stated binding requirement is who may see what.
+- **C fails:** Wrong trigger. Citation quality is a grounding concern, not a breach of the access-control requirement.
+- **D fails:** Wrong trigger. Log volume is an operations detail, and it does not fail the stated trust condition.
 
 *Objective:* End-to-End Architecture Evaluation
 
@@ -144,22 +144,22 @@ A contract-review assistant launched three months ago. Quality has plateaued, an
 
 ### Q6
 
-A claims director says 'we want AI.' Discovery shows handlers spend 40% of their time summarizing medical records, and 30% of claims miss the 5-business-day decision SLA. Which value framing should anchor the design?
+A claims team has a $15,000 monthly model budget and a 5-business-day decision SLA that 30% of claims miss. Discovery shows handlers spend 40% of their time summarizing medical records, the main cause of the delays. Three proposals compete for the budget: a record-summary assistant for handlers ($9,000 a month), a chatbot that answers claimants' status questions ($6,000 a month), and an agent that drafts denial letters ($12,000 a month). What should the architect recommend?
 
-- A. Transformation, measured by the number of AI features shipped to the claims team this year.
-- B. Cost, measured by keeping monthly model token spend under a fixed budget.
-- C. Efficiency and performance SLA, measured by handler time per claim and the share of claims decided within 5 days.
-- D. Productivity, measured by the number of prompts each handler runs per day.
+- A. The denial-letter agent, because it automates the most visible step in the process.
+- B. All three at reduced scale, splitting the budget evenly so every team gets something.
+- C. The record-summary assistant, measured by handler time per claim and the share of claims decided within 5 days, because it attacks the cause of the missed SLA within the budget.
+- D. The status chatbot, because it is the cheapest proposal and the quickest to ship.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** The pain is handler time and a missed SLA, so the pillars are efficiency and SLA performance, with metrics the director already reports.
+**Why C wins:** Pick the option that moves the measurable outcome the business already tracks, under the stated ceiling. Summarization time is the cause of the missed SLA, so the summary assistant has the clearest value, and its metrics are the ones the director reports.
 
-- **A fails:** Feature count is an output, not business value.
-- **B fails:** Token spend is a cost input. It says nothing about the claims problem.
-- **D fails:** Prompt volume measures activity, not outcomes.
+- **A fails:** Visibility is not the outcome. Denials are high-stakes, and drafting letters does not shorten the decision that misses the SLA.
+- **B fails:** Spreading the budget leaves no proposal at the scale needed to move the SLA, and it never weighs the proposals against the outcome.
+- **D fails:** Cheapest is not the criterion. Answering status questions does not make claims decided any faster.
 
 *Objective:* Value-Based Architectural Decisions
 
@@ -291,14 +291,14 @@ A triage system classifies 2 million tickets a month into 12 categories. The pol
 
 - A. Keep the large model, since it is the most accurate option tested.
 - B. Switch to the smaller model and retire the eval suite to save on evaluation costs.
-- C. Switch to the smaller model, keep the eval suite as a CI gate, and route low-confidence tickets to the large model.
+- C. Switch to the smaller model and keep the eval suite as a CI gate that re-runs before any prompt or model change.
 - D. Keep the large model and enable extended thinking to push accuracy higher.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** The smaller model clears the policy floor with large cost and latency gains. Evals stay as the gate, and routing handles the hard tail.
+**Why C wins:** The smaller model meets every binding constraint: it clears the 95% floor at one-fifth the cost and three times the speed. The large model fails on cost for 0.4 points nobody requires. The eval suite stays as the gate that catches a later regression.
 
 - **A fails:** Over-engineering. It pays five times the cost for 0.4 points nobody requires.
 - **B fails:** Lossy shortcut. Removing the gate means the next regression ships unseen.
@@ -358,7 +358,7 @@ An invoice extractor formats dates inconsistently and confuses 'ship date' with 
 
 A financial-analysis feature answers multi-step questions. Final answers are often wrong, yet when the model shows its steps the logic is usually right and the arithmetic sometimes slips. What is the best fix?
 
-- A. Enable extended thinking or step-by-step reasoning before the final answer, and send calculations to a code or calculator tool.
+- A. Raise the effort level or ask for step-by-step reasoning before the final answer, and send calculations to a code or calculator tool.
 - B. Provide few-shot examples that show only final numeric answers for similar questions.
 - C. Lower max_tokens so the model answers concisely without working through steps.
 - D. Ask the model to state its confidence and suppress answers below 80%.
@@ -383,14 +383,14 @@ A support agent handles cases that run 200+ turns with many large tool results. 
 
 - A. Move to a model with a larger context window and keep the full transcript in every request.
 - B. Delete the oldest half of the conversation whenever usage passes a threshold.
-- C. Keep a structured case-facts block (constraints, decisions, IDs) at the top, clear stale tool results, and compact older turns into a summary.
+- C. Keep the case's constraints, decisions, and IDs in a memory file the agent reads back, clear stale tool results with context editing, and compact older turns into a summary.
 - D. Restart the session every 20 turns with no carry-over to keep requests small.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** Persisting critical facts outside the rolling history and trimming bulky, stale tool output keeps attention on what matters and controls cost.
+**Why C wins:** Facts that must survive the whole case live outside the rolling history (memory), bulky tool output that is no longer needed is cleared (context editing), and old turns are summarized (compaction). Attention stays on what matters and cost stops climbing.
 
 - **A fails:** Bigger model. A longer window still buries early facts and raises cost.
 - **B fails:** Lossy shortcut. It deletes exactly the early constraints that matter.
@@ -402,23 +402,23 @@ A support agent handles cases that run 200+ turns with many large tool results. 
 
 ### Q17
 
-A bank is designing the system prompt for a customer chatbot. Which TWO items belong in the system prompt? **(Choose TWO.)**
+A retailer's support assistant has this system prompt: 'You are a helpful assistant for Acme. Answer customer questions.' Output is inconsistent: some replies run 600 words, some compare competitors' products, and some give legal advice about warranty claims. Which TWO revisions fix the underspecification without over-constraining legitimate variation? **(Choose TWO.)**
 
-- A. The rule that refunds over $200 need manager approval, enforced only through this instruction.
-- B. Role, scope, and tone guidance for customer conversations.
-- C. The customer's account number, so Claude can decide what they are authorized to see.
-- D. An instruction to say it does not know when the knowledge base lacks the answer.
-- E. The API key for the core banking system, so tools can authenticate.
+- A. State the scope: Acme orders, products, and returns. For warranty legal questions, explain the published policy and offer a human agent.
+- B. Add 200 approved answers and instruct the model to reply only with one of them.
+- C. Specify the format: a direct answer in under 120 words, with a numbered list when the customer must take steps.
+- D. Add 'BE CONCISE AND STAY ON TOPIC' in capital letters at the top.
+- E. Move to a more capable model and keep the prompt as it is.
 
 <details><summary>Answer</summary>
 
-**Answer: B, D**
+**Answer: A, C**
 
-**Why B, D wins:** System prompts carry role, scope, tone, and behavioral guidance such as admitting uncertainty. Hard rules, authorization, and secrets live outside the model.
+**Why A, C wins:** The prompt defines no scope, no escalation route, and no format, so behavior drifts. A concrete scope with a hand-off for legal questions and a concrete format constrain exactly the observed failures while leaving the wording of each answer free.
 
-- **A fails:** Prompt as policy. A refund limit must be enforced in the tool or a pre-tool check.
-- **C fails:** Authorization must come from the authenticated session, not from text the model reads.
-- **E fails:** Secrets never go into prompts. Tools authenticate server-side.
+- **B fails:** Over-engineering. Canned answers remove the legitimate variation customers need.
+- **D fails:** Still underspecified. It names no scope or length the model can apply; capitals add emphasis, not meaning.
+- **E fails:** Bigger model. No model can infer a scope and format the prompt never states.
 
 *Objective:* System Prompt Diagnosis and Revision
 
@@ -449,22 +449,22 @@ Thirty teams each have procedural knowledge (brand rules, report templates, anal
 
 ### Q19
 
-A Q&A feature puts the user's question first, followed by a 120,000-token contract. Answers miss details in the middle of the document. What should change first?
+A policy assistant handles 30,000 calls a day. Each request carries a 3,000-token system prompt and 20,000 tokens of worked examples, both cached with a hit rate above 95%, then the top 20 retrieved chunks (about 12,000 tokens) and a 200-token question. On the eval set, answers are just as accurate when only the top 5 chunks after reranking are sent. Finance asks for lower input spend. Where is the biggest reduction without loss of quality?
 
-- A. Switch to the largest model available and keep the prompt layout.
-- B. Split the contract into ten parts, ask the question of each, and concatenate the ten answers.
-- C. Raise the temperature so the model samples more of the document.
-- D. Place the contract first inside XML tags, put the question at the end, and ask Claude to quote the relevant passages before answering.
+- A. Remove the worked examples, because they are the largest block in every request.
+- B. Rewrite the system prompt to half its length.
+- C. Put the question before the retrieved chunks so the model reads less.
+- D. Send only the top 5 reranked chunks instead of 20.
 
 <details><summary>Answer</summary>
 
 **Answer: D**
 
-**Why D wins:** Anthropic's long-context guidance puts long documents at the top and the query at the end, and quote-then-answer focuses attention on the relevant text.
+**Why D wins:** Cache reads bill at about a tenth of the base input price, so the 20,000 cached tokens cost roughly what 2,000 uncached tokens do. The uncached retrieval block is the largest cost, and the eval shows three quarters of it carries nothing the task needs.
 
-- **A fails:** Bigger model before a free layout fix.
-- **B fails:** Lossy shortcut. Answers that span sections get fragmented.
-- **C fails:** Wrong trigger. Temperature does not control attention.
+- **A fails:** Lossy shortcut. The biggest block is not the biggest cost once it is cached, and removing the examples risks quality.
+- **B fails:** A small, cached block: little saving, and the shorter prompt may change behavior.
+- **C fails:** Order does not change how many tokens are sent, and moving the question up breaks long-context guidance.
 
 *Objective:* Context Composition and Token Economics
 
@@ -592,22 +592,22 @@ A multi-agent system in production gives occasional wrong answers that the team 
 
 ### Q25
 
-A RAG system over equipment manuals uses fixed 500-token chunks. Tables and multi-step procedures are split mid-step, and answers skip steps. What is the best fix?
+A company wants Claude to answer staff questions about its travel and expense policy: 60 pages, about 45,000 tokens, revised twice a year, asked a few thousand times a day. The team plans a vector database with chunking, embeddings, and a reranker. What do you recommend?
 
-- A. Raise top-k from 5 to 50 so all pieces of a procedure are likely retrieved.
-- B. Use a larger model that can infer the missing steps from partial chunks.
-- C. Chunk on section and heading boundaries, keep tables and procedures intact, and store the heading path as metadata and chunk context.
-- D. Shrink chunks to 100 tokens so retrieval is more precise.
+- A. Build the planned RAG pipeline, because retrieval always scales better than context.
+- B. Give Claude a file-search tool and let it explore the policy with agentic search on every question.
+- C. Put the whole policy in the prompt and cache it, and revisit retrieval only if the corpus grows past what fits comfortably in context.
+- D. Fine-tune a model on the policy so it no longer needs the document at request time.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** Structure-aware chunking keeps semantic units together, and heading context improves retrieval and grounding.
+**Why C wins:** A small, stable corpus fits in context. Anthropic's guidance is that a knowledge base under about 200,000 tokens can go straight into the prompt with prompt caching, which avoids chunking failures and keeps cost low at high call volume.
 
-- **A fails:** Lossy shortcut in reverse: it floods context with noise and cost without restoring order.
-- **B fails:** Bigger model. It would guess missing steps, which is hallucination.
-- **D fails:** Smaller chunks fragment procedures further.
+- **A fails:** Over-engineering. A pipeline adds chunking failure modes and upkeep for a corpus that fits in one prompt.
+- **B fails:** Over-engineering. Agentic search adds turns and latency to every question about a corpus that fits in context.
+- **D fails:** Fine-tuning does not reliably teach facts, cannot cite the policy, and must be redone at every revision.
 
 *Objective:* Retrieval Architecture Selection
 
@@ -780,22 +780,22 @@ A support-triage agent runs on several hundred workers. When the API returns a 4
 
 ### Q33
 
-Which success criterion for a document-summarization feature is best?
+An insurer plans to swap the model behind its claims-summary step. Adjusters read each summary and then decide to pay, deny, or request more documents; 6% of last year's decisions were reversed on appeal. Which evaluation should gate the model change?
 
-- A. Summaries should be good, accurate, and helpful for the business.
-- B. Users should be satisfied with the summaries most of the time.
-- C. At least 90% of summaries score 4 or higher on a faithfulness rubric validated against human graders, zero unsupported claims on a 200-case held-out set, p95 under 5 s, under $0.01 per summary.
-- D. Summaries should use the most capable model available.
+- A. The new model's score on a public summarization benchmark.
+- B. An adjuster satisfaction survey after one week on the new model.
+- C. Replay past claims with known final outcomes, on a case mix that matches production: check that each summary carries the facts the decision depended on and makes no unsupported claims, with human review of the hard cases.
+- D. The share of summaries that stay under the 300-word limit.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** Criteria must be specific and measurable across accuracy, safety, latency, and cost.
+**Why C wins:** The summary exists to support an adjuster's decision, so the criterion comes from that outcome: does the summary faithfully carry the deciding facts, on cases like production? Automated checks plus human review of hard cases cover what each misses alone.
 
-- **A fails:** Not measurable.
-- **B fails:** Vague and lagging. It can't gate a release.
-- **D fails:** A design choice, not a success criterion.
+- **A fails:** A public benchmark measures someone else's task and distribution, not this decision.
+- **B fails:** Subjective, and measured after the change ships, so it cannot gate the change.
+- **D fails:** It checks a format constraint, not whether the summary supports the decision.
 
 *Objective:* Deriving Evaluations from Business Processes
 
@@ -828,7 +828,7 @@ A pairwise LLM judge compares two prompt versions, always showing the current ve
 
 A new prompt variant scores 2.1 points higher on an LLM-judge metric across 60 conversations. Cost and latency are unchanged. The PM wants a global rollout today. What is best?
 
-- A. Treat the result as inconclusive, estimate the sample size needed to detect a 2-point effect, run to that size with guardrail metrics, then decide.
+- A. Treat the result as inconclusive: run each conversation several times per variant to measure run-to-run variance, size the test to separate a 2-point effect from that variance, watch guardrail metrics, then decide.
 - B. Roll out now; any measured improvement is worth shipping.
 - C. Roll back; a 2-point difference is always noise for LLM outputs.
 - D. Change three more prompt elements in the next test to find a bigger effect faster.
@@ -837,7 +837,7 @@ A new prompt variant scores 2.1 points higher on an LLM-judge metric across 60 c
 
 **Answer: A**
 
-**Why A wins:** Sixty noisy samples can't support the claim. Size the test, watch guardrails, and don't overclaim.
+**Why A wins:** One run of 60 conversations cannot tell a real 2-point effect from run-to-run variance. Repeated trials per case measure that variance, the sample is sized against it, and guardrails catch side effects. Don't overclaim either way.
 
 - **B fails:** Overclaims a result that may be noise.
 - **C fails:** Overclaims in the other direction. The effect may be real.
@@ -854,7 +854,7 @@ After moving to a newer model version, a JSON extraction pipeline still returns 
 - A. The retrieval index went stale. Rebuild it and re-embed the corpus.
 - B. Temperature is too low. Raise it to restore the old behavior.
 - C. The context window shrank. Trim the input documents.
-- D. The prompt was tuned to the old model's behavior. Re-run evals and tighten output constraints for the new model, for example a strict schema with structured outputs.
+- D. The prompt was tuned to the old model's behavior. Re-run evals and re-tune the output instructions and examples for the new model.
 
 <details><summary>Answer</summary>
 
@@ -987,22 +987,22 @@ Input costs doubled week over week with flat traffic. Usage logs show cache_read
 
 ### Q42
 
-Anthropic announces the deprecation of the model snapshot your production system uses. What is the best response?
+Anthropic announces that the model snapshot your extraction system uses retires in 60 days. On your eval suite the successor matches the current model on every field except dates, which it now writes as 'March 3' instead of the ISO format your parser requires. What is the best response?
 
-- A. Wait until the retirement date, then switch to the newest model alias.
-- B. Treat it as a review trigger: run the eval suite on the successor snapshot, fix regressions, migrate to a pinned snapshot ID before retirement, and inform stakeholders.
-- C. Switch to the successor immediately without testing, since newer models are better.
-- D. Take no action. Deprecated models keep working indefinitely.
+- A. Pin the current snapshot and plan the migration after the retirement date.
+- B. Re-tune the date instructions for the successor, re-run the full suite, and migrate before retirement.
+- C. Defer the migration and wait for a later model that formats dates correctly.
+- D. Switch to the successor now and fix the parser if date errors appear in production.
 
 <details><summary>Answer</summary>
 
 **Answer: B**
 
-**Why B wins:** Deprecations are planned lifecycle events. Evals gate the migration, and pinned snapshots keep behavior stable.
+**Why B wins:** The regression is narrow and fixable with a prompt change, and the 60-day window leaves time to re-tune and re-run the whole suite. The migration must finish before retirement, because requests to a retired model fail.
 
-- **A fails:** Last-minute and alias-based, so behavior can change without warning.
-- **C fails:** Skips the eval gate.
-- **D fails:** Retired models stop serving requests.
+- **A fails:** A pin lasts only until the retirement date. After it, requests fail.
+- **C fails:** Deferral has no end date here, and the fix is already within reach.
+- **D fails:** Skips the eval gate and ships a known regression to production.
 
 *Objective:* Model Version Migration
 
@@ -1226,22 +1226,22 @@ A pre-launch review of a finance agent lists four findings: a third-party Skill 
 
 ### Q52
 
-The CFO must choose between two model configurations for a claims summarizer. How should the architect present the choice?
+A draft architecture decision record picks a smaller model for a claims summarizer, citing 70% lower cost and 'equivalent quality'. The compliance lead requires that any summary feeding a denial be checkable against its source documents. Which revision should the architect make?
 
-- A. Show public benchmark leaderboard scores for both models.
-- B. Explain the architectural differences between the two models.
-- C. For each option: cost per claim and per month, accuracy on the company's eval set and the risk of errors, latency against the SLA, and what reversing the decision would take, plus a recommendation.
-- D. Recommend the most capable model, since quality always matters most in claims.
+- A. Add the vendor's public benchmark scores to support the 'equivalent quality' claim.
+- B. Drop the compliance requirement from the record, since another team owns compliance.
+- C. State the compliance constraint and how the design meets it (citations to source passages, human review before any denial), replace 'equivalent quality' with the measured eval difference, and record the residual risk and its owner.
+- D. Replace 'equivalent quality' with 'the model will not make errors on denials'.
 
 <details><summary>Answer</summary>
 
 **Answer: C**
 
-**Why C wins:** Executives act on cost, risk, and reversibility in their own terms, with a clear recommendation.
+**Why C wins:** An ADR records the trade-off and what it leaves open. This draft ignores a stakeholder constraint and overstates certainty, so the revision addresses the constraint, quantifies quality from the eval set, and names the residual risk and who owns it.
 
-- **A fails:** Generic benchmarks don't reflect this workload.
-- **B fails:** Not decision-relevant for a CFO.
-- **D fails:** Over-engineering, and no trade-off is shown.
+- **A fails:** Public benchmarks say nothing certain about this workload, and the compliance constraint is still unaddressed.
+- **B fails:** Removing a stakeholder's constraint hides the very trade-off the record exists to capture.
+- **D fails:** Overstates certainty about model behavior; no evaluation can support a zero-error claim.
 
 *Objective:* Architecture Decision Records
 
@@ -1249,22 +1249,22 @@ The CFO must choose between two model configurations for a claims summarizer. Ho
 
 ### Q53
 
-Which SLA is most appropriate to agree with stakeholders for an AI drafting tool?
+A draft SLA for an AI contract-drafting tool lists four commitments. The design uses one Claude model with retrieval over the firm's clause library. Which commitment can the architecture not meet, so it must be renegotiated?
 
-- A. AI responses will always be correct and complete.
-- B. p95 latency of 5 s or less; at least 92% of drafts accepted with minor edits in monthly sampled review; fallback to a human queue when degraded; a breach triggers review within two business days.
-- C. Accuracy will improve every month after launch.
-- D. No SLA, because LLM outputs are nondeterministic.
+- A. p95 latency of 8 seconds or less for a first draft.
+- B. Every draft is legally accurate and needs no lawyer review.
+- C. Fallback to the human drafting queue when the service is degraded.
+- D. At least 90% of drafts accepted with minor edits, measured by monthly sampled review.
 
 <details><summary>Answer</summary>
 
 **Answer: B**
 
-**Why B wins:** SLAs for probabilistic systems use measured thresholds with a defined breach response and fallback.
+**Why B wins:** A probabilistic system cannot guarantee zero errors. Replace the commitment with a measured acceptance threshold plus lawyer review before a draft is used, which is the form commitment D already takes.
 
-- **A fails:** Promises determinism the system can't deliver.
-- **C fails:** Not measurable or enforceable.
-- **D fails:** Abdicates expectation alignment.
+- **A fails:** Measurable and achievable with model choice and streaming.
+- **C fails:** A standard degradation path the design can provide.
+- **D fails:** A measured threshold with sampling is the supportable form of a quality commitment.
 
 *Objective:* Unsupportable Commitments in Requirements and SLAs
 
@@ -1296,22 +1296,22 @@ The architect leaves the project in three weeks. Which TWO items must the handof
 
 ### Q55
 
-Midway through design, you learn the team assumed every document is in English. About 20% are in Spanish. What is the right practice?
+An operations team takes over a Claude-based invoice system next week. The handoff package contains architecture diagrams, the eval suite with thresholds, and runbooks for common failures. Which missing item would block the team once the system is in operation?
 
-- A. Proceed as planned, since the model handles Spanish.
-- B. Quietly add a translation step and mention it at launch.
-- C. Drop Spanish documents from scope to stay on schedule.
-- D. Record assumptions explicitly in the requirements, validate them with stakeholders, add Spanish cases to the eval set, and design for them.
+- A. The slides from the original vendor selection.
+- B. Notes from the design workshops.
+- C. The list of alternative models the architect considered.
+- D. The pinned model snapshot and its announced deprecation date, who owns the API keys and rate-limit tier, and the steps to migrate.
 
 <details><summary>Answer</summary>
 
 **Answer: D**
 
-**Why D wins:** Undocumented assumptions become unagreed requirements. Make them explicit, validate them, and test them.
+**Why D wins:** The receiving team must keep the system running and change it safely. Without the model's lifecycle dates, the owner of credentials and limits, and a migration path, the first deprecation notice or key rotation stops them.
 
-- **A fails:** Untested assumption. Quality in Spanish is unmeasured.
-- **B fails:** Hides a design change from stakeholders.
-- **C fails:** Silently cuts scope the business needs.
+- **A fails:** History, not something the team needs to run or change the system.
+- **B fails:** History, not something the team needs to run or change the system.
+- **C fails:** Useful context for the next migration, but not a dependency the system needs to operate.
 
 *Objective:* Operational Handoff Completeness
 

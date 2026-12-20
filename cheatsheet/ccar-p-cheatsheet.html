@@ -244,7 +244,7 @@
       <tr><td>Agent</td><td>LLM directs its own steps in a loop</td><td>~4× chat tokens, compounding errors</td></tr>
       <tr><td>Multi-agent</td><td>Orchestrator + subagents</td><td>~15× chat tokens</td></tr>
     </tbody></table>
-    <p class="small" style="margin-top:2px">Flowchart drawable in advance → workflow. Agents need ground truth per step, stop conditions, sandbox.</p>
+    <p class="small" style="margin-top:2px">Flowchart drawable in advance → workflow. Agents need ground truth per step, stop conditions, sandbox. <b>Skills-based:</b> a reviewed, versioned procedure reused across teams; the skill fixes <i>how</i>, the agent decides <i>when</i>.</p>
   </div>
 </div>
 
@@ -352,6 +352,7 @@
       <tr><td>Retrieve</td><td>Wide (top-20), rerank</td></tr>
       <tr><td>Generate</td><td>Cite; allow "I don't know"</td></tr>
       <tr><td>Refresh</td><td>Same embedding model; re-run retrieval evals</td></tr>
+      <tr><td>Fallback</td><td>Low relevance → widen search or live tool → "I don't know" / human</td></tr>
     </tbody></table>
   </div>
 </div>
@@ -402,7 +403,7 @@
 </section>
 
 <!-- ============================ PAGE 4: D4 + D5 ============================ -->
-<section class="page">
+<section class="page" style="font-size:8.7pt">
 <div class="head"><div class="sec-h"><span class="code">D4</span><h2>Evaluation, Testing, and Optimization</h2><span class="meta"><b>17%</b> · ≈ 10 scored items · Lesson 04</span></div>
 <div class="objectives"><span class="lbl">Skills</span><ol><li>Evaluation Coverage Gaps</li><li>Deriving Evaluations from Business Processes</li><li>LLM-as-Judge Design and Bias</li><li>Experimental Design for Configuration Comparison</li><li>Root-Cause Isolation from Logs and Traces</li><li>Cost and Latency Optimization</li><li>Model Version Migration</li></ol></div></div>
 
@@ -425,6 +426,7 @@
       <tr><td>Smaller model, one category fails</td><td>Model mismatch: route that category</td></tr>
       <tr><td>Newer model, format drifts</td><td>Prompt tuned to old model: re-run evals</td></tr>
       <tr><td>Cost spike after deploy</td><td>Cache hit rate (prefix changed)</td></tr>
+      <tr><td>Tool error in the trace</td><td>Tool or subagent error</td></tr>
     </tbody></table>
     <p class="small" style="margin-top:3px"><b class="acc">Model migration.</b> At least <b>60 days'</b> notice; Bedrock and Google Cloud set their own dates. Run your evals on the successor, then <b>pin, re-tune prompts, re-baseline evaluations, or defer</b>, inside the notice period.</p>
   </div>
@@ -468,11 +470,11 @@
 <div class="row r2">
   <div class="card">
     <h4>Compliance: obligation → control → owner → evidence</h4>
-    <ul><li><b>GDPR:</b> minimize before the call, residency/transfer + DPA, retention limits, human review of legal-effect decisions</li><li><b>HIPAA:</b> BAA before PHI; readiness is permanent; no PHI in schemas. Managed Agents not covered. Claude Code: only under Claude Enterprise's HIPAA configuration, run locally</li><li><b>FedRAMP High:</b> Bedrock in AWS GovCloud (also IL4/5) or Vertex AI</li><li><b>Standard ZDR</b> ("Legacy ZDR" in the docs) <b>not for:</b> Batch, Files API, Skills, code execution, MCP connector, Managed Agents. Fable models need 30-day retention unless Anthropic authorizes ZDR</li></ul>
+    <ul><li><b>GDPR:</b> minimize before the call, residency/transfer + DPA, retention limits, human review of legal-effect decisions</li><li><b>HIPAA:</b> BAA before PHI; readiness is permanent; no PHI in schemas. Managed Agents not covered. Claude Code: only under Claude Enterprise's HIPAA configuration, run locally</li><li><b>FedRAMP High:</b> Bedrock in AWS GovCloud (also IL4/5) or Vertex AI</li><li><b>Evidence:</b> residency = where · ZDR = how long · audit log = who · tenant isolation = no cross-tenant access</li><li><b>Standard ZDR</b> ("Legacy ZDR" in the docs) <b>not for:</b> Batch, Files API, Skills, code execution, MCP connector, Managed Agents. Fable models need 30-day retention unless Anthropic authorizes ZDR</li></ul>
   </div>
   <div class="card">
     <h4>Risks and fairness: rank by exposure first</h4>
-    <ul><li>Hallucination · prompt injection · excessive agency · <b>over-refusal</b> (measure false-refusal rate) · data leakage · sycophancy · cascading agent errors</li><li><b>Token and quota exhaustion:</b> per-user limits, iteration and spend caps</li><li><b>Supply chain:</b> review and pin third-party Skills, plugins, and MCP servers</li><li>Bias source → fix: data → better data · prompt framing → reword · eval design → fix test set or rubric</li><li>Proxies survive column deletion. <b>Measure outcomes by group</b></li></ul>
+    <ul><li><b>Attack surface</b> · hallucination · injection (incl. MCP, Skills) · excessive agency · <b>over-refusal</b> (measure false-refusal rate) · data leakage · sycophancy · cascading agent errors</li><li><b>Token and quota exhaustion:</b> per-user limits, iteration and spend caps</li><li><b>Supply chain:</b> review and pin third-party Skills, plugins, and MCP servers</li><li>Bias source → fix: data → better data · prompt framing → reword · eval design → fix test set or rubric</li><li>Proxies survive column deletion. <b>Measure outcomes by group</b></li></ul>
   </div>
 </div>
 <div class="card trap"><h4>D4 + D5 traps</h4><p>Model swap without evals · unvalidated judge · winner declared on a tiny sample · per-token cost thinking · Batch for live users · rule in the prompt only · a gate before every step · fail open when a screen is down · self-rated confidence as router · "fair because we removed gender."</p></div>
@@ -485,8 +487,8 @@
 
 <div class="row r3">
   <div class="card"><h4>Discovery</h4><p>Process + baseline, volume, latency tolerance, cost of errors, data, constraints, the metric. <b>Write assumptions down.</b> Never open with technology.</p></div>
-  <div class="card"><h4>Approval and the ADR</h4><p>Each option: <b>cost · risk · reversal</b>. A recommendation and what would reopen it. <b>State the residual risk</b>; don't overstate certainty about the model.</p></div>
-  <div class="card"><h4>Handoff</h4><p>Diagrams, ADRs, prompt registry, <b>eval suite + thresholds</b>, <b>runbooks</b>, named owners. Test: the team ships and rolls back without you.</p></div>
+  <div class="card"><h4>Approval and the ADR</h4><p>Each option: <b>cost · risk · reversal</b>. A recommendation and what would reopen it. <b>State the residual risk</b>; don't overstate certainty about the model. Draft flaws: missing constraint · implicit trade-off · no residual risk · "the model will never".</p></div>
+  <div class="card"><h4>Handoff</h4><p>Diagrams, ADRs, prompt registry, <b>eval suite + thresholds</b>, <b>runbooks</b>, named owners, <b>assumptions</b>, <b>dependencies</b> (model ID + retirement date, limits, credentials and their owners). Test: the team ships and rolls back without you.</p></div>
 </div>
 <div class="row r-60">
   <div class="card"><h4>Promises the design can't keep</h4>
@@ -509,9 +511,9 @@
       <tr><td>User</td><td>Personal preferences</td></tr>
     </tbody></table>
     <p class="small" style="margin-top:2px">Precedence: managed → CLI → local → project → user. Permissions: <b>deny → ask → allow</b>.</p>
-    <p class="small"><b>Six permission modes:</b> <code>default</code> (ask) · <code>plan</code> (read-only) · <code>acceptEdits</code> · <code>auto</code> · <code>dontAsk</code> (denies anything that would prompt; for locked-down CI) · <code>bypassPermissions</code>.</p>
+    <p class="small"><b>Six permission modes:</b> <code>default</code> (ask) · <code>plan</code> (no changes) · <code>acceptEdits</code> (file edits auto-approved) · <code>auto</code> (classifier reviews each action) · <code>dontAsk</code> (prompts become denials; unattended CI with an allowlist) · <code>bypassPermissions</code> (isolated containers only). <b>Agent SDK:</b> <code>allowedTools</code> / <code>disallowedTools</code>, <code>permissionMode</code>, <code>canUseTool</code>, hooks, <code>agents</code>, <code>settingSources</code>.</p>
   </div>
-  <div class="card"><h4>Enforce, distribute, own</h4><ul><li><code>CLAUDE.md</code> = guidance. Permissions, hooks, managed settings = enforcement</li><li><b>Hooks:</b> exit code 2 on <code>PreToolUse</code> blocks the call; <code>PostToolUse</code> can only report back</li><li><b>Plugins</b> bundle skills, subagents, hooks, MCP servers. Teams own the workflow; managed settings own the security rules</li><li>CI: <code>claude -p</code>, JSON output, scoped tools, <code>dontAsk</code></li><li><b>A named human owner</b> reviews every AI-written change, can explain it, and approves the merge</li><li>Rollout: pilot → shared config → champions → wider; spend limits + OTel</li></ul></div>
+  <div class="card"><h4>Enforce, distribute, own</h4><ul><li><code>CLAUDE.md</code> = guidance. Permissions, hooks, managed settings = enforcement</li><li><b>Hooks:</b> exit code 2 on <code>PreToolUse</code> blocks the call; <code>PostToolUse</code> can only report back</li><li><b>Plugins</b> bundle skills (incl. commands), subagents, hooks, MCP configuration. Teams own the workflow; managed settings own the security rules</li><li>CI: <code>claude -p</code>, JSON output, scoped tools, <code>dontAsk</code></li><li><b>A named human owner</b> reviews every AI-written change, can explain it, and approves the merge</li><li>Rollout: pilot → shared config → champions → wider; spend limits + OTel</li></ul></div>
 </div>
 
 <div class="head" style="margin-top:6px"><div class="sec-h"><span class="code">DAY</span><h2>Exam-day strategy</h2><span class="meta">Lesson 08</span></div></div>

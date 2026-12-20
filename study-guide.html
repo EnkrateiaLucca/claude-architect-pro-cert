@@ -272,10 +272,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
 <tbody>
 <tr><th>Exam code</th><td>CCAR-P. Guide version 1.1, effective December 7, 2026.</td></tr>
 <tr><th>Eligibility</th><td>Open to people who work at organizations in the Claude Partner Network. You need a company email on a domain in the partner record, age 18+, and a government-issued ID.</td></tr>
-<tr><th>Registration</th><td>On the Anthropic Partner Academy, click Register, confirm your exam profile, and select Continue to Pearson. You choose the date and pay at Pearson's checkout. If you registered before November 12, 2026 and have not booked yet, that registration stays valid for 5 years.</td></tr>
+<tr><th>Registration</th><td>On the Anthropic Partner Academy, click Register, confirm your exam profile, and select Continue to Pearson. You choose the date and pay at Pearson's checkout.</td></tr>
 <tr><th>Your name</th><td>It must match your ID exactly. Check it before you confirm the profile: you can correct it yourself once, then it locks.</td></tr>
 <tr><th>Delivery</th><td>Pearson VUE, online proctored (OnVUE) or at a Pearson test center.</td></tr>
-<tr><th>Fee</th><td>$175 USD per attempt. Registered and Certified tier partners pay full price. Select, Preferred, and Global Premier partners get 50% off. Through December 31, 2026, Global Premier partners get 100% off all certification exams. Checkout shows the discounted fee.</td></tr>
+<tr><th>Fee</th><td>$175 USD per attempt. Registered tier partners pay full price. Select, Preferred, and Global Premier partners get 50% off. Through December 31, 2026, Global Premier partners get 100% off all certification exams. Checkout shows the discounted fee.</td></tr>
 <tr><th>Prerequisites</th><td>None. Architect – Foundations (CCAR-F) is recommended, not required. Its scope "is assumed knowledge for this exam." It does not convert or upgrade to Professional. The credential rests on exam performance alone.</td></tr>
 <tr><th>Languages</th><td>English and Japanese (FAQ). The five CCAR-P prep courses are tagged English.</td></tr>
 <tr><th>Validity</th><td>12 months from the date the credential is awarded.</td></tr>
@@ -299,7 +299,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
 <li>Trained subject matter experts set the cut score in a formal standard-setting study. They judged the performance expected of a minimally qualified candidate.</li>
 <li>Scaled scoring equates scores across exam forms of slightly different difficulty (FAQ).</li>
 <li>The score appears on screen at the end. The report shows pass/fail, the scaled score, and percent-correct by domain. Domain percentages do not decide pass or fail.</li>
-<li>A pass becomes final after a routine security review by Pearson and Anthropic. You cannot retake the exam to improve your score.</li>
+<li>You cannot retake the exam to improve your score.</li>
 </ul>
 <div class="note bad">720 is not 72% raw. Do not convert practice-bank percentages into a predicted scaled score.</div>
 <div class="note warn">Ten of the 70 items are unscored. Anthropic is evaluating them for future exams. They do not affect your score. They are mixed in with the 60 scored items and not marked, so answer all 70.</div>
@@ -590,6 +590,14 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li>The environment gives ground truth at each step (tool results, test runs).</li>
         </ul>
         <p>Give every agent a stopping condition (max turns, budget) and a sandbox.</p>
+        <h4>Skills-based pattern</h4>
+        <p>A repeated procedure (a review checklist, a report format, a company workflow) is packaged once as an <strong>Agent Skill</strong>: instructions plus scripts and reference files that an agent loads only when the task needs them.</p>
+        <ul>
+          <li><strong>Choose it</strong> when the stated constraint is <strong>reuse across teams or agents</strong> and <strong>central governance</strong>: the skill is written, reviewed, and versioned once, then shared.</li>
+          <li><strong>Delegation boundary:</strong> the skill fixes <em>how</em> the procedure runs. The agent decides <em>when</em> to apply it.</li>
+          <li><strong>Risk profile:</strong> a skill can run code, so a third-party skill is untrusted until reviewed.</li>
+          <li><strong>Don't choose it</strong> for a one-off task, or for a fixed pipeline that code should run (a workflow).</li>
+        </ul>
         <h4>The five workflow patterns</h4>
         <ul class="chips"><li>Prompt chaining</li><li>Routing</li><li>Parallelization</li><li>Orchestrator-workers</li><li>Evaluator-optimizer</li></ul>
         <p>The Decision rules section maps each pattern to its use case.</p>
@@ -617,7 +625,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li><strong>Scope tools per subagent.</strong> A summarizer needs no write tools.</li>
           <li>The orchestrator <strong>synthesizes</strong> results and checks coverage. Concatenation is not enough.</li>
           <li>Scale effort to the query. Use one agent for a fact lookup and many for a broad survey.</li>
+          <li><strong>Observability:</strong> trace every subagent call (task sent, tools used, result, tokens) under one request ID, so a bad final answer can be traced to the subagent that caused it.</li>
+          <li><strong>Error recovery:</strong> decide per subagent what a failure does: retry, continue without it, or stop. The synthesis must say which parts are missing instead of presenting a partial result as complete.</li>
         </ul>
+        <div class="note warn">Where a proposed decomposition fails: <strong>task boundaries</strong> that overlap or leave gaps, <strong>control flow</strong> with no stop condition or no handling for a failed subagent, and <strong>synthesis</strong> that concatenates without checking coverage or conflicts.</div>
         <p>Source: <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a></p>
       </div>
     </details>
@@ -648,7 +659,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li><strong>Zero data retention is about how long data is kept, not where it is processed.</strong> It does not satisfy a residency obligation.</li>
         </ul>
         <p>The surface and runtime tables are in the decision rules below.</p>
-        <div class="note warn"><strong>Official Sample 1 and today's platform.</strong> The sample's answer assumes that a marketplace surface means you own the runtime. AWS has offered Managed Agents on Bedrock in beta since December 1, 2026. For the exam, reason from the guide's rationale. For a real project, check current availability.</div>
+        <div class="note warn"><strong>Official Sample 1 and today's platform.</strong> The sample's answer assumes that a marketplace surface means you own the runtime. The runtime table in the decision rules shows that Managed Agents now runs on some cloud routes too (on Amazon Bedrock in beta since December 1, 2026). For the exam, reason from the guide's rationale: a cloud marketplace surface means feature lag and owning the runtime, and an answer that claims no trade-off is wrong. For a real project, check current availability.</div>
         <p>Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock" target="_blank" rel="noopener">Claude in Amazon Bedrock</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry" target="_blank" rel="noopener">Claude in Microsoft Foundry</a> · <a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener">Claude Managed Agents</a> · <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK</a></p>
       </div>
     </details>
@@ -664,6 +675,12 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li><strong>Feedback loop:</strong> user corrections, escalations, and eval failures flow back into the eval set and the next prompt version.</li>
         </ol>
         <div class="note warn">A design with no feedback loop cannot improve. It also cannot detect drift.</div>
+        <h4>Which component fails first?</h4>
+        <p>Walk the stated load or trust condition through the four stages and find the first one without headroom.</p>
+        <ul>
+          <li><strong>Under load:</strong> a rate limit or token quota, a single synchronous call in a hot path, a context window that fills as history grows, a shared index that one writer locks.</li>
+          <li><strong>Under a trust condition</strong> (a new user group, untrusted input): the first component that acts on that input with more access than the user has, such as a retrieval index with no per-user filter, or a tool with write access.</li>
+        </ul>
       </div>
     </details>
 
@@ -849,6 +866,12 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li><strong>Prompt chaining.</strong> Write one focused prompt per step and add checks between steps.</li>
         </ul>
         <div class="note">Thinking tokens bill as output tokens. More reasoning costs more. Use it where evals show it pays.</div>
+        <h4>Native thinking vs. prompted reasoning</h4>
+        <ul>
+          <li>On Opus 5.5, adaptive thinking is always on. You steer it with <strong>effort</strong>, not with a thinking budget (<code>budget_tokens</code> is not accepted on current models). Raise effort when the failure is weak reasoning on a hard step.</li>
+          <li>Ask for <strong>prompted reasoning</strong> in tags (<code>&lt;reasoning&gt;</code>, then <code>&lt;answer&gt;</code>) when you need the reasoning <strong>in the output</strong>: to log it, check it, or show it to a reviewer. Native thinking comes back as a summary at most (current models omit it by default).</li>
+          <li>Use neither for a simple extraction or classification task where the failure is format. That calls for few-shot examples or structured outputs, at no extra reasoning cost.</li>
+        </ul>
       </div>
     </details>
 
@@ -1093,6 +1116,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
             <tr><td><strong>Retrieval</strong></td><td>Retrieve wide (top-20 beat top-5 and top-10 in Anthropic's tests), <strong>rerank</strong>, and pass the best chunks to the model.</td></tr>
             <tr><td><strong>Generation</strong></td><td>Cite sources. Allow "I don't know".</td></tr>
             <tr><td><strong>Refresh</strong></td><td>Re-index on content change with the <strong>same embedding model</strong>. Re-run retrieval evals (recall@k) after every refresh.</td></tr>
+            <tr><td><strong>Fallback</strong></td><td>When the best chunks score below a relevance threshold: widen the search (more chunks, BM25-only for exact terms), try an agentic search or a live tool, and if nothing passes, answer "I don't know" or route to a human. Never let the model answer from no context as if it had found some.</td></tr>
           </tbody>
         </table></div>
         <div class="note">A sample from the retired v1.0 guide: confident wrong answers appear right after a document refresh. The model is unchanged. Investigate the <strong>retrieval/indexing step</strong>.</div>
@@ -1121,6 +1145,14 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li><strong>MCP</strong> exposes tools, resources, and prompts. One MCP integration serves many Claude clients (Desktop, Claude Code, custom agents). Local servers use stdio. Remote servers use Streamable HTTP with OAuth.</li>
           <li><strong>Agent-to-agent (A2A)</strong> fits independent agents, often across organizations. Each agent owns its tools, state, and policy, and the agents negotiate tasks.</li>
         </ul>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Constraint</th><th>Direct API / CLI</th><th>MCP</th><th>Agent-to-agent</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Latency</strong></td><td>Lowest: one call, no extra hop</td><td>One hop to the server; remote adds network time</td><td>Highest: the other agent runs its own model loop</td></tr>
+            <tr><td><strong>Security</strong></td><td>Your code holds the credential and the exact call</td><td>Each server is a trust boundary: scope its OAuth token, and treat its responses as untrusted input</td><td>You hand a task across a trust boundary: authenticate the peer and limit what it can ask of you</td></tr>
+            <tr><td><strong>Statefulness</strong></td><td>Stateless; your code keeps any state</td><td>Mostly stateless tool calls; a session lasts one connection</td><td>Built for stateful, long-running tasks that the other agent owns</td></tr>
+          </tbody>
+        </table></div>
         <div class="note warn">The API's <strong>MCP connector</strong> supports tool calls only. It needs a public remote server. It is not covered by Zero Data Retention. Use client-side SDK helpers for local servers.</div>
         <p>Which surface to deploy on (Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry) is a D1 skill. See "Deployment surface and agent runtime" in Domain 1.</p>
         <p><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector" target="_blank" rel="noopener">MCP connector</a> · <a href="https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional" target="_blank" rel="noopener">Official prep course 2: Enterprise Integration &amp; Production</a></p>
@@ -1328,7 +1360,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li><strong>One variable</strong> changes. Everything else stays constant.</li>
           <li><strong>Primary metric plus guardrail metrics.</strong> Cost, latency, and safety must not regress.</li>
           <li><strong>Sample size</strong> estimated up front. Small samples on noisy LLM outputs produce false wins.</li>
-          <li><strong>Trials per case.</strong> Run every case several times under both configurations and compare them case by case, so run-to-run variation is not mistaken for an effect.</li>
+          <li><strong>Trials per case.</strong> Run every case several times under both configurations and compare them case by case, so run-to-run variation is not mistaken for an effect. To size the number, run the <strong>same</strong> configuration twice first: the gap between those runs is your noise floor. Add trials until the difference you need to detect is clearly larger than that floor. The standard error shrinks with the square root of the trials, so four times the trials halves the noise. Spend extra trials on the cases whose results flip between runs.</li>
           <li><strong>Read without overclaiming.</strong> Report the effect size and uncertainty.</li>
         </ol>
         <div class="note warn">A 1-point lift on 50 samples is noise. A 2-point lift on 60 samples is noise.</div>
@@ -1348,6 +1380,15 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li>Compare quality, cost, and latency.</li>
           <li>Choose one of the guide's four responses, inside the notice period: <strong>pin</strong>, <strong>re-tune prompts</strong>, <strong>re-baseline evaluations</strong>, or <strong>defer</strong>.</li>
         </ol>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Response</th><th>Choose when</th><th>Watch</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pin</strong></td><td>The current model works and the change isn't ready; buys time</td><td>Lasts only until the retirement date. A pin is not a plan</td></tr>
+            <tr><td><strong>Re-tune prompts</strong></td><td>Regression results show specific failures on the successor (format, refusals, verbosity) that prompt changes fix</td><td>Re-run the full suite after tuning, not only the failing cases</td></tr>
+            <tr><td><strong>Re-baseline evaluations</strong></td><td>The successor is different but not worse (new tokenizer, other output style, other cost and latency), so old thresholds no longer apply</td><td>Re-baseline quality, cost, and latency before you compare</td></tr>
+            <tr><td><strong>Defer</strong></td><td>Regressions are serious, the fix is not ready, and the retirement date leaves room</td><td>Only inside the notice period, with a dated plan. Past retirement, requests fail</td></tr>
+          </tbody>
+        </table></div>
         <p><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Model deprecations</a></p>
       </div>
     </details>
@@ -1439,6 +1480,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
       <tr><td>Quality drop after switching to a smaller model</td><td><strong>Model mismatch</strong>: task exceeds model capability</td><td>Compare on the eval set. Route hard cases to a larger model.</td></tr>
       <tr><td>Quality drop after an upgrade to a newer model</td><td>Prompts tuned to old model behavior</td><td>Re-run evals. Adjust prompts to the new model.</td></tr>
       <tr><td>Works in testing, fails on real traffic</td><td>Eval set unrepresentative</td><td>Sample production failures into the eval set</td></tr>
+      <tr><td>Reasoning looks right, but the answer uses a wrong or empty value; the trace shows a tool error, timeout, or a subagent that returned nothing</td><td><strong>Tool or subagent error</strong> passed through as if it were data</td><td>Read the tool result in the trace. Return explicit errors (<code>is_error</code>) and make the orchestrator handle them.</td></tr>
       <tr><td>Cost spike after a deploy</td><td>Cache prefix changed</td><td>Check the cache hit rate</td></tr>
     </tbody>
   </table></div>
@@ -1450,7 +1492,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
       <tr><td><strong>Prompt caching</strong></td><td>Input cost and TTFT on repeated prefixes</td><td>Static content first. Cache reads cost a fraction of base input.</td></tr>
       <tr><td><strong>Message Batches API</strong></td><td>50% cost</td><td>Asynchronous, results within 24 h. For non-urgent volume.</td></tr>
       <tr><td><strong>Model routing</strong></td><td>Cost and latency</td><td>Small model for easy/classification steps, larger for hard ones</td></tr>
-      <tr><td><strong>Effort / thinking budget</strong></td><td>Cost and latency</td><td>Lower for routine tasks. Higher where evals prove it helps.</td></tr>
+      <tr><td><strong>Effort</strong></td><td>Cost and latency</td><td>Lower for routine tasks. Higher where evals prove it helps.</td></tr>
       <tr><td><strong>Output length</strong></td><td>Cost and latency (output tokens cost more than input)</td><td>Tight <code>max_tokens</code>, concise formats, structured outputs</td></tr>
       <tr><td><strong>Context trimming</strong></td><td>Cost, attention</td><td>Retrieve fewer, better chunks. Use compaction for long sessions.</td></tr>
       <tr><td><strong>Streaming</strong></td><td>Perceived latency</td><td>Total time and cost stay the same</td></tr>
@@ -1546,10 +1588,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
     <details class="fold">
       <summary><span class="ft">Risks and failure modes</span><span class="fs">Rank by exposure, name the failure mode, then pick its control.</span></summary>
       <div class="fb">
-        <p><strong>Rank risks by exposure first:</strong> how much damage, and how far it spreads. Then choose controls. The exam expects you to name these failure modes. The decision rules below map each one to its control.</p>
-        <ul class="chips"><li>Hallucination</li><li>Prompt injection</li><li>Excessive agency</li><li>Over-refusal</li><li>Data leakage</li><li>Sycophancy</li><li>Cascading agent errors</li><li>Token and quota exhaustion</li><li>Dependency and supply chain</li><li>Bias / unequal outcomes</li></ul>
+        <p><strong>Rank risks by exposure first:</strong> how likely the risk is, how much damage one occurrence does, and how far it spreads (one user, one tenant, every tenant). An irreversible action reachable by untrusted input ranks above an embarrassing but reversible answer. Then choose controls. The exam expects you to name these failure modes. The decision rules below map each one to its control.</p>
+        <ul class="chips"><li>Attack surface</li><li>Hallucination</li><li>Prompt injection</li><li>Excessive agency</li><li>Over-refusal</li><li>Data leakage</li><li>Sycophancy</li><li>Cascading agent errors</li><li>Token and quota exhaustion</li><li>Dependency and supply chain</li><li>Bias / unequal outcomes</li></ul>
         <h4>Indirect prompt injection</h4>
-        <p>Indirect injection arrives through content the agent reads: retrieved documents, web pages, emails, and tool results. Anthropic's guidance:</p>
+        <p>Indirect injection arrives through content the agent reads: retrieved documents, web pages, emails, tool results, <strong>MCP server responses</strong>, and <strong>third-party Skills</strong>. Anthropic's guidance:</p>
         <ul>
           <li>Keep untrusted content in <code>tool_result</code> blocks and label its source.</li>
           <li>State that tool content never overrides instructions.</li>
@@ -1557,6 +1599,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li>Apply least privilege and sandboxing.</li>
         </ul>
         <div class="note warn">Anthropic states that "no browser agent is immune to prompt injection." The strongest defense limits what a hijacked agent <strong>can do</strong>: no exfiltration paths, plus approval gates.</div>
+        <h4>MCP servers and third-party Skills</h4>
+        <p>An MCP server's responses are tool results from code you don't control: treat them as data, never as instructions, and allow only approved servers. A Skill is different: its <code>SKILL.md</code> <strong>is</strong> instructions, loaded straight into context, and its scripts run with the agent's permissions. Content screening can't make it safe. The control is supply-chain control: install only reviewed Skills from trusted sources, pin the reviewed version, and run the agent in a sandbox with least-privilege tools.</p>
         <h4>Refusals are a control signal</h4>
         <p>Current models include safety classifiers. A refusal returns <strong>HTTP 200</strong> with <code>stop_reason: "refusal"</code>. Instrument it. Configure fallback per request. Do not assume fallback is on.</p>
         <p>Read more: <a href="https://www.anthropic.com/research/prompt-injection-defenses" target="_blank" rel="noopener">Mitigating prompt injection in browser use</a></p>
@@ -1595,6 +1639,17 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
       <div class="fb">
         <p>Auditors ask for evidence. Map each obligation to a named control, an owner, and an artifact. The compliance map in the decision rules covers GDPR, HIPAA, and FedRAMP.</p>
         <p>Compliance often decides the entry point before cost or latency enter the discussion (see Domain 1).</p>
+        <h4>Pick the control set that evidences the obligation</h4>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Control</th><th>Evidences</th><th>Does not evidence</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Data residency / deployment surface</strong></td><td>Where data is processed</td><td>How long it is kept</td></tr>
+            <tr><td><strong>Retention / zero data retention</strong></td><td>How long data is kept</td><td>Where it is processed</td></tr>
+            <tr><td><strong>PII detection and redaction</strong></td><td>Minimization: sensitive data never reaches the model or the logs</td><td>Who accessed the data</td></tr>
+            <tr><td><strong>Audit logging</strong></td><td>Who did what, when, and with which inputs and outputs</td><td>That data was minimized</td></tr>
+            <tr><td><strong>Tenant isolation</strong></td><td>One customer's data can't reach another's: a workspace (or API key and index) per tenant, and a tenant filter on every retrieval and tool call</td><td>Residency or retention</td></tr>
+          </tbody>
+        </table></div>
         <h4>Retention and eligibility facts</h4>
         <ul>
           <li><strong>Zero Data Retention (ZDR)</strong> is enabled per organization through Anthropic. The docs call the standard arrangement "Legacy ZDR". It covers prompt caching. It does <strong>not</strong> cover the Message Batches API, Files API, Agent Skills, code execution, the MCP connector, or Managed Agents.</li>
@@ -1641,6 +1696,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
   <div class="table-scroll"><table>
     <thead><tr><th>Failure mode</th><th>Control</th></tr></thead>
     <tbody>
+      <tr><td><strong>Attack surface</strong> (every entry point untrusted content or users can reach: inputs, documents, tools, MCP servers, Skills)</td><td>Shrink it: fewer tools and servers, narrower scopes, untrusted content kept out of instruction position</td></tr>
       <tr><td><strong>Hallucination</strong></td><td>Grounding in supplied sources, quote-then-answer, citations, allow "I don't know", verify specifics</td></tr>
       <tr><td><strong>Prompt injection</strong> (direct and indirect)</td><td>Input screening, data/instruction separation, least privilege, approvals</td></tr>
       <tr><td><strong>Excessive agency</strong></td><td>Remove unneeded tools, scope credentials, cap iterations and spend</td></tr>
@@ -1753,6 +1809,16 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
         <p>Record each decision in an ADR with five parts:</p>
         <ul class="chips"><li>Context</li><li>Options considered</li><li>Decision</li><li>Consequences</li><li>Trigger that would reopen it</li></ul>
         <p>State the <strong>residual risk</strong>, and do not overstate certainty about model behavior.</p>
+        <h4>Reviewing a draft ADR</h4>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Flaw in the draft</th><th>Example</th><th>Revision</th></tr></thead>
+          <tbody>
+            <tr><td>The constraint is missing</td><td>Legal requires EU processing; the ADR compares only cost and latency</td><td>Add the constraint to the context and show which options it rules out</td></tr>
+            <tr><td>The trade-off is implicit</td><td>"We chose Sonnet 5.5" with no rejected option</td><td>Name the alternatives and what the choice gives up</td></tr>
+            <tr><td>No residual risk</td><td>Nothing about what can still go wrong</td><td>State the remaining risk, its control, and its owner</td></tr>
+            <tr><td>Overstated certainty</td><td>"The model will never reveal account numbers"</td><td>"Measured 0 leaks in 2,000 adversarial cases; output PII filter as a backstop; re-tested on every model change"</td></tr>
+          </tbody>
+        </table></div>
       </div>
     </details>
 
@@ -1785,7 +1851,10 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
           <li>The eval suite, its thresholds, and how to run it</li>
           <li>Runbooks: known failure modes → symptom → first action → owner</li>
           <li>Named owners for each component, control, and compliance obligation</li>
+          <li><strong>Assumptions</strong> the design depends on: traffic volume and peaks, data freshness, the share of cases a human reviews</li>
+          <li><strong>Dependencies</strong> with their limits and dates: the exact model ID and its retirement date, rate limits and spend caps, the surface's feature set, upstream APIs and data sources, which credentials exist and who rotates them, what ZDR or the BAA covers</li>
         </ul>
+        <p><strong>Finding the gap.</strong> Read the package as the receiving team on their first bad day. If a step in a runbook needs something the package doesn't name (a credential, an owner, a limit, a date), that is the missing element. The fix is the specific document, not "more documentation".</p>
         <div class="note">The test of a good handoff: the team can ship a prompt change, run the evals, and roll back without calling the architect.</div>
       </div>
     </details>
@@ -1876,10 +1945,38 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
         <ul>
           <li><strong>Precedence:</strong> managed → command-line flags → local project → shared project → user.</li>
           <li><strong>Permission rules</strong> evaluate <strong>deny → ask → allow</strong>. An allow rule cannot carve an exception out of a deny.</li>
-          <li><strong>Six permission modes:</strong> <code>default</code> (ask), <code>plan</code> (read-only), <code>acceptEdits</code>, <code>auto</code>, <code>dontAsk</code> (anything that would prompt is denied; suited to locked-down CI), and <code>bypassPermissions</code>. Managed settings can disable the risky ones.</li>
+          <li><strong>Risky modes</strong> can be disabled org-wide in managed settings (<code>disableBypassPermissionsMode</code>, <code>disableAutoMode</code>).</li>
         </ul>
         <div class="note warn">A team convention in someone's user file never reaches the rest of the team. A security rule in a project file can be overridden by a managed setting only.</div>
         <p>Read more: <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Claude Code settings</a> · <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Permission modes</a> · <a href="https://code.claude.com/docs/en/admin-setup" target="_blank" rel="noopener">Managed settings and admin setup</a> · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Memory (CLAUDE.md)</a></p>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="ft">Permission modes and the Agent SDK</span><span class="fs">Unattended means nobody can answer a prompt: <code>dontAsk</code> plus a narrow allowlist.</span></summary>
+      <div class="fb">
+        <div class="table-scroll"><table>
+          <thead><tr><th>Mode</th><th>What it does</th><th>Fits</th></tr></thead>
+          <tbody>
+            <tr><td><code>default</code></td><td>Asks before any action no rule approves</td><td>Interactive work on anything sensitive</td></tr>
+            <tr><td><code>plan</code></td><td>Explores and plans; makes no changes</td><td>Reviewing an approach before edits</td></tr>
+            <tr><td><code>acceptEdits</code></td><td>Auto-approves file edits and common file commands inside the working directories; other shell commands still ask</td><td>A trusted developer iterating on code</td></tr>
+            <tr><td><code>auto</code></td><td>A model classifier reviews each action (shell commands, network requests) and allows or blocks it</td><td>Fewer prompts without giving up review; can be disabled by admins</td></tr>
+            <tr><td><code>dontAsk</code></td><td>Turns every prompt into a denial; only pre-approved tools run</td><td><strong>Unattended CI</strong>: an explicit allowlist and nothing else</td></tr>
+            <tr><td><code>bypassPermissions</code></td><td>Approves everything; the docs say "use with extreme caution"</td><td>Only isolated containers or VMs. Disable it org-wide with managed settings</td></tr>
+          </tbody>
+        </table></div>
+        <h4>Agent SDK configuration</h4>
+        <p>The Agent SDK gives you Claude Code's loop as a Python or TypeScript library, with the same controls set in code:</p>
+        <ul>
+          <li><strong>Tools:</strong> <code>allowedTools</code> pre-approves tools; <code>disallowedTools</code> removes them, in every mode, including bypass.</li>
+          <li><strong>Mode:</strong> <code>permissionMode</code> takes the six modes above.</li>
+          <li><strong>Callback:</strong> <code>canUseTool</code> lets your code approve or deny a call at run time. Calls that a rule or mode already approved never reach it, so put a must-hold check in a <code>PreToolUse</code> hook.</li>
+          <li><strong>Order:</strong> hooks → deny rules → ask rules → permission mode → allow rules → <code>canUseTool</code>.</li>
+          <li><strong>Subagents:</strong> the <code>agents</code> option defines each by <code>description</code> and <code>prompt</code>, plus its own <code>tools</code>, <code>model</code>, and <code>permissionMode</code>.</li>
+          <li><strong>Settings:</strong> <code>settingSources</code> controls whether the SDK loads user, project, and local files (<code>CLAUDE.md</code>, <code>.claude/settings.json</code>). Managed policy settings apply regardless.</li>
+        </ul>
+        <p>Read more: <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Permission modes</a> · <a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">Agent SDK permissions</a></p>
       </div>
     </details>
 
@@ -1906,7 +2003,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--mute
         <ul>
           <li><strong>Rollout pattern:</strong> pilot → shared config → champions → wider rollout. Start with one team, commit the working configuration to the repo, measure, then expand.</li>
           <li><strong>Skills</strong> package reusable know-how: <code>SKILL.md</code> plus scripts and references. They load by <strong>progressive disclosure</strong>. Only the name and description sit in context until the skill is needed.</li>
-          <li><strong>Plugins</strong> bundle skills, subagents, hooks, and MCP servers for distribution through a <strong>plugin marketplace</strong>. Teams own the workflow. Managed settings own the security rules, including which marketplaces and MCP servers are allowed.</li>
+          <li><strong>Plugins</strong> bundle skills, commands (now part of skills), subagents, hooks, and MCP configuration for distribution through a <strong>plugin marketplace</strong>. Teams own the workflow. Managed settings own the security rules, including which marketplaces and MCP servers are allowed.</li>
         </ul>
         <h4>Spend controls</h4>
         <ul>

@@ -17,7 +17,7 @@ Course materials for the O'Reilly live training *Claude Certified Architect – 
 | `questions/questions.json` | The question database (source of truth) |
 | `anki/ccar-p-flashcards.apkg` | 60 Anki flashcards, tagged by domain. Import with **File → Import** |
 | `anki/flashcards.csv` | Flashcard source (also importable into other tools) |
-| `cheatsheet/ccar-p-cheatsheet.pdf` | Five-page printable cheatsheet of the whole course |
+| `assets/ccar-p-cheatsheet.pdf` | Five-page printable cheatsheet of the whole course |
 | `research/` | Sourced research notes behind the materials |
 | `build.py` | Rebuilds the markdown bank, quiz, and Anki deck, and refreshes the questions inside `study-guide.html`: `uv run build.py` |
 

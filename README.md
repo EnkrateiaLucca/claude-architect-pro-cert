@@ -41,9 +41,9 @@ Exam code CCAR-P · 70 items (60 scored) · 120 minutes · scaled score 720/1,00
 |---|---|---|
 | 00 | Walk the three official samples | D1, D3, D5 |
 | 01 | Ownership, shape, pattern for five business problems | D1 |
-| 02 | Break and fix prompt caching (`scripts/prompt_caching.py`) + context strategy | D2 |
+| 02 | Break and fix prompt caching (`exercises/scripts/prompt_caching.py`) + context strategy | D2 |
 | 03 | Integration design review: seven flaws | D3 |
-| 04 | Eval plan + mixed-method harness (`scripts/eval_harness.py`) | D4 |
+| 04 | Eval plan + mixed-method harness (`exercises/scripts/eval_harness.py`) | D4 |
 | 05 | Place the safety stack for a loan assistant | D5 |
 | 06 | Discovery role-play + one-page ADR | D6 |
 | 07 | Put each Claude Code setting at the right layer | D7 |

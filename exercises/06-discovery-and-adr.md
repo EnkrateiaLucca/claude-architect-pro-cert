@@ -34,11 +34,13 @@ Options:
   2. <option>   Cost: …  Risk: …  Reversal: …
   3. <option>   Cost: …  Risk: …  Reversal: …
 Decision:       <chosen option and why>
-Consequences:   <what we accept>
+Consequences:   <what we accept, and the risk that remains>
 Reopen if:      <trigger that would change the decision>
 ```
 
-<details><summary>Reference ADR</summary>
+**Check your draft:** which promise in your notes can this design not keep?
+
+<details><summary>Reference ADR and check</summary>
 
 ```
 # ADR-001: Automate "where is my order" (WISMO) replies with a live order lookup
@@ -63,9 +65,12 @@ live tool fits; an agent adds cost and risk without benefit.
 
 Consequences: Billing disputes stay with humans (regulator exposure). EU-region deployment
 route required. Eval gate: ≥ 97% correct status on 500 labeled emails before auto-send.
+Residual risk: some automated replies will still be wrong, and weekly sampling finds them late.
 
 Reopen if: CSAT for automated replies drops > 2 points, the confident share falls below
 70%, or a new channel (chat) needs the same capability.
 ```
+
+**The promise it can't keep:** "30% lower cost per contact within two quarters." Nobody has measured yet how many emails qualify for auto-send. Commit to the eval gate and a review date, and set the savings target after the pilot.
 
 </details>

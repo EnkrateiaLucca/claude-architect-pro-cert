@@ -151,6 +151,8 @@
     }
     .takeaways li .body strong { display: block; font-size: 1em; }
     .takeaways li .body span { color: #555; font-size: 0.8em; display: block; margin-top: 0.1em; }
+    .dense .takeaways ol { margin: 0.2em 0 0; }
+    .dense .takeaways li { margin-bottom: 0.3em; }
 
     /* Verbatim objectives list */
     .objectives ul { padding-left: 1.1em; }
@@ -198,6 +200,9 @@
     .answer .q-label { color: #4d8a3a; border-color: #4d8a3a; }
     .stem { display: block; font-size: 0.88em; line-height: 1.4; }
     .options ul { list-style: none; padding-left: 0; margin-top: 0.6em; }
+    /* Long official samples: step down, never below the dense tables */
+    .dense .stem { font-size: 0.82em; text-wrap: pretty; }
+    .dense .options li { font-size: 0.72em; text-wrap: pretty; }
     .options li {
       background: #fff; border: 2px solid #1a1a1a; padding: 0.28em 0.7em;
       margin-bottom: 0.35em; font-size: 0.78em;
@@ -228,13 +233,13 @@ class: title
 .footer[Claude Certified Architect – Professional (CCAR-P)<span>O'Reilly Live Training · Lucas Soares</span>]
 
 ???
-Welcome. Two hours, five segments, seven domains, eleven exam-style questions, five hands-on exercises.
+Welcome. Two hours, five segments, seven domains, six exam-style questions, four hands-on exercises.
 
 Goal: by the end, every attendee can read a CCAR-P item, find the trigger in the stem, name the distractor pattern behind each wrong option, and pick the structural fix.
 
 Ask people to clone the repo. Exercises live in `exercises/`, 60 practice questions in `questions/`, the Anki deck in `anki/`.
 
-All practice questions are original. The three official samples come from the public exam guide.
+All practice questions are original. The three official samples come from the public Exam Guide v1.1. Two more samples come from the retired guide v1.0 and are labeled that way.
 
 ---
 
@@ -242,16 +247,18 @@ All practice questions are original. The three official samples come from the pu
 
 | Segment | Clock | Domains | Weight |
 |---|---|---|---|
-| 1 · The exam + solution design | 0:00–0:25 | Blueprint + D1 | 17% |
-| 2 · Models, context, integration | 0:25–1:00 | D2 + D3 | 32% |
-| 3 · Evaluation + governance | 1:00–1:30 | D4 + D5 | 30% |
-| 4 · Stakeholders + team enablement | 1:30–1:50 | D6 + D7 | 21% |
+| 1 · The exam + solution design | 0:00–0:25 | Blueprint + D1 | 18% |
+| 2 · Models, context, integration | 0:25–1:00 | D2 + D3 | 34% |
+| 3 · Evaluation + governance | 1:00–1:30 | D4 + D5 | 33% |
+| 4 · Stakeholders + team enablement | 1:30–1:50 | D6 + D7 | 15% |
 | 5 · Exam strategy + study plan | 1:50–2:00 | All | · |
 
 *Repo: lessons, exercises, 60 practice questions, 60 Anki cards, cheatsheet.*
 
 ???
-Time follows weight. Segment 2 gets the most time because Integration alone is 19%, the biggest domain.
+Segment 2 gets the most time because it carries 34% of the exam. Integration alone is 21%, the biggest domain.
+
+Segment 4 is 15%. Don't let it run over.
 
 Break at the end of Segment 2.
 
@@ -265,7 +272,7 @@ class: title, divider
 
 .chips[
 .chip[Exam blueprint · all 7 domains]
-.chip[D1 Solution Design & Architecture · **17%**]
+.chip[D1 Solution Design and Architecture · **18%**]
 ]
 
 .footer[Lessons 00 + 01<span>Exercises 00 + 01</span>]
@@ -279,19 +286,23 @@ Budget: ~8 min on the exam, ~4 min on Sample 1, ~13 min on D1.
 
 | Item | Detail |
 |---|---|
-| Format | **63 items** · multiple-choice + multiple-response ("select N") |
-| Time | 120 min · **~1 min 54 s per item** |
+| Format | **70 items** · 60 scored + 10 unscored · scenario-based multiple choice |
+| Time | 120 min · **~1 min 43 s per item** |
 | Pass | Scaled **720** on 100–1,000 · 720 ≠ 72% raw |
 | Delivery | **$175** · Pearson VUE, online or test center |
-| Prereqs | **None.** Architect – Foundations is not required |
+| Prereqs | **None.** Architect – Foundations is recommended |
 | Validity | 12 months · free on-time renewal |
 
 ???
-All from the official Exam Guide v1.0, July 2026. Exam code CCAR-P.
+All from the official Exam Guide v1.1, effective December 7, 2026. Exam code CCAR-P.
+
+The 10 unscored items are not marked, so answer all 70. Each item states how many responses to select.
+
+Foundations is not required, but the guide calls its scope "assumed knowledge for this exam."
 
 Retakes: 14 days, then 30, then 90. Max 4 attempts in 12 months. Each attempt pays the fee.
 
-Reschedule: the guide says 24 hours; FAQ and policies pages say 48. Tell people to use 48.
+Reschedule or cancel: online (OnVUE) up to 1 hour before, test center up to 48 hours before. Later changes forfeit the fee.
 
 Registration needs a Claude Partner Network company email.
 
@@ -299,24 +310,25 @@ The score report shows percent-correct by domain, but only the total scaled scor
 
 ---
 
-.eyebrow-label[Who the exam is written for]
+.eyebrow-label[Intended audience]
 
-# The minimally qualified candidate
+# Who the exam is written for
 
-> "an experienced practitioner who combines an engineering mindset with practical, real-world experience deploying AI solutions."
+> "Professional candidates own, or significantly contribute to, the full lifecycle of Claude-powered systems, from initial discovery through deployment and operationalization."
 
 - Designs end-to-end: prompts, context, **RAG**, APIs, orchestration, **evals**
 - Weighs every choice on five axes: **cost · latency · performance · safety · maintainability**
-- Recommended: 3+ years architecture, 6+ months Claude in production
+- Items show you **artifacts**: diagrams, configs, logs, eval results, code
+- Typical: 3+ years architecture, 6+ months Claude in production
 
 ???
-Quote from Section 4 of the guide.
+Quote from Section 3 of the guide. The artifacts come from Section 6: exam scenarios "present such artifacts and expect you to reason from them."
 
-The five axes are the lens for every item. When two options look right, ask which one a senior architect would defend on all five.
+The five axes are our lens for every item, not wording from the guide. When two options look right, ask which one a senior architect would defend on all five.
 
-Not for: entry-level devs, or people whose work is "limited to isolated tasks such as prompt writing without broader system design responsibility."
+Audience: mid- to senior-level solution architects, AI/ML engineers, technical leads, senior software engineers.
 
-Compared with Architect – Foundations: Foundations tests implementation detail (stop_reason, tool_choice, .mcp.json). Professional names no API parameters in its objectives. It tests decisions. 35% of it (D5–D7) has no Foundations counterpart.
+Compared with Architect – Foundations: Foundations tests implementation detail (stop_reason, tool_choice, .mcp.json). Professional assumes the Foundations scope and tests decisions on top of it. 31% of it (D5–D7) has no Foundations counterpart.
 
 ---
 
@@ -324,24 +336,24 @@ class: dense
 
 # The blueprint: seven weighted domains
 
-| # | Domain | Weight | ≈ Items |
+| # | Domain | Weight | ≈ Scored items |
 |---|---|---|---|
-| D1 | Solution Design & Architecture | 17% | 11 |
-| D2 | Claude Models, Prompting & Context Engineering | 13% | 8 |
-| **D3** | **Integration** | **19%** | **12** |
-| D4 | Evaluation, Testing & Optimization | 16% | 10 |
-| D5 | Governance, Safety & Risk Management | 14% | 9 |
-| D6 | Stakeholder Communication & Lifecycle | 14% | 9 |
-| D7 | Developer Productivity & Operational Enablement | 7% | 4 |
+| D1 | Solution Design and Architecture | 18% | 11 |
+| D2 | Claude Models, Prompting, and Context Engineering | 13% | 8 |
+| **D3** | **Integration** | **21%** | **13** |
+| D4 | Evaluation, Testing, and Optimization | 17% | 10 |
+| D5 | Governance, Safety, and Risk Management | 16% | 10 |
+| D6 | Stakeholder Communication and Lifecycle Management | 7% | 4 |
+| D7 | Developer Productivity and Operational Enablement | 8% | 5 |
 
-**D1 + D3 + D4 = 52%.** Design, integrate, measure.
+**D1 + D3 + D4 = 56%.** Design, integrate, measure.
 
 ???
-Item counts are my rounding of weight × 63. The guide publishes weights only.
+Item counts are my rounding of weight × 60 scored items, so they add up to 61. The guide publishes weights only.
 
-38 objectives in total, all verbatim in the lessons.
+39 skills in total, all verbatim in the lessons.
 
-Engineers tend to skip D6. It's 14%, about 9 items. Same as safety.
+Against the retired v1.0 guide, D6 halved; D3 and D5 grew. Older study notes may still give D6 14%. D6 + D7 together are 15%, so nobody should skip them.
 
 ---
 
@@ -356,30 +368,32 @@ Engineers tend to skip D6. It's 14%, about 9 items. Same as safety.
 | Wrong trigger | "The weights changed." "Temperature is too low." |
 | Over-engineering | "Split it into five specialized agents." |
 
-**Right answer: the structural fix that matches the trigger and keeps the needed capability.**
+**Right answer: the structural fix that matches the constraint or trigger and admits what it costs.**
 
 ???
-The first, second, fourth and fifth come straight from wrong options in the three official samples. Prompt-as-policy and over-engineering are the most common wrong answers across architect-level practice material.
+Two of the six appear in the official samples: prompt as policy (Sample 2, option D) and watch, don't remove (Sample 3, option A). Bigger model, lossy shortcut and wrong trigger come from the retired v1.0 samples. Over-engineering is in neither version. Prompt-as-policy and over-engineering are the most common wrong answers across architect-level practice material.
 
 When you can name the pattern, you eliminate the option in seconds.
 
+Two more tells fall outside the six. Hold them for the answer slides: "no trade-off is required" (Sample 1, option D) and a gate that trusts the model's own reported confidence (Sample 3, option D).
+
 ---
 
-class: question
+class: question, dense
 
-.q-label[Official sample 1 · D3 Integration · exam guide, Section 8]
+.q-label[Official sample 1 · D1 Solution Design and Architecture · exam guide v1.1, Section 7]
 
-.stem[A team exposes a customer-support agent that can read tickets, draft replies, issue refunds, and delete user accounts. Support staff only ever need to read tickets and draft replies. Applying least-privilege principles, which change best reduces risk?]
+.stem[A financial services firm is designing a Claude-based contract-analysis assistant. Its legal team requires that customer documents and all model inputs remain inside the firm’s existing cloud provider boundary, where the firm already holds its data-residency attestations. The product team wants the assistant to adopt newly released Claude features as soon as they are available, and the platform team would prefer that Anthropic host and scale the agent loop so they do not have to own session state. Which option correctly identifies the constraint that decides the architecture and the trade-off the firm must accept?]
 
 .options[
-- **A.** Add logging to the refund and delete tools so misuse can be audited later.
-- **B.** Remove the refund and delete tools from the agent's configuration entirely.
-- **C.** Keep all tools but add a confirmation prompt before refunds and deletions.
-- **D.** Replace the agent with a larger model that follows instructions more reliably.
+- **A.** Deploy through the firm’s cloud marketplace surface; the residency constraint is binding, and the firm accepts feature lag and ownership of the agent runtime and its session state.
+- **B.** Deploy on the Anthropic API with a hosted agent runtime; the hosting preference is binding, and residency is addressed by a zero-data-retention arrangement.
+- **C.** Deploy on the Anthropic API for feature availability and mirror customer documents into the firm’s cloud provider; the feature-availability requirement is binding.
+- **D.** Deploy through the firm’s cloud marketplace surface with a hosted agent runtime; all three requirements are satisfied and no trade-off is required.
 ]
 
 ???
-Ask the room to type a letter before the reveal. Trigger: "only ever need to read tickets and draft replies."
+Give people a full minute to read. Ask the room to type a letter before the reveal. Trigger: "remain inside the firm's existing cloud provider boundary."
 
 ---
 
@@ -387,35 +401,37 @@ class: answer
 
 .q-label[Official sample 1 · Answer]
 
-.correct[B · Remove the refund and delete tools entirely]
+.correct[A · Marketplace surface: accept feature lag, own the runtime]
 
 | Option | Pattern | Why it fails |
 |---|---|---|
-| A | Watch, don't remove | Detective control: records damage after it happens |
-| C | Watch, don't remove | Compensating control: capability still reachable by injection |
-| D | Bigger model | Model size doesn't change authorization scope |
+| B | Wrong control | Zero data retention governs how long data is held, not where it is processed |
+| C | Wrong constraint | New features are a preference. Mirroring still sends model inputs outside |
+| D | No trade-off claimed | The requirements conflict: the surface limits both runtime and features |
 
-*Remove capability before you guard it.*
+*"an answer claiming no trade-off should be rejected"*
 
 ???
-Guide rationale: least privilege means "eliminating the attack surface rather than monitoring or guarding it."
+Guide rationale: residency "is a hard constraint that eliminates any design in which model inputs leave the firm's cloud boundary." The closing line is the guide's too.
+
+If someone raises Managed Agents on Bedrock: the sample assumes a marketplace surface means you own the runtime. AWS has offered Managed Agents on Bedrock in beta since December 1, 2026. For the exam, reason from the guide's rationale. For a real project, check current availability.
 
 ---
 
-.eyebrow-label[D1 · Solution Design & Architecture · 17%]
+.eyebrow-label[D1 · Solution Design and Architecture · 18%]
 
 # What the exam asks
 
 .objectives[
-- Translate business problems into Claude-based AI solutions
-- Design end-to-end architectures (input → processing → output → feedback loops)
-- Select appropriate architectural patterns (workflow, agentic, augmented LLM)
-- Design multi-agent systems and orchestration strategies
-- Apply decomposition techniques for complex problem solving
-- Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)
+- Task Delegation Between Claude and Humans
+- End-to-End Architecture Evaluation
+- Architectural Pattern Selection
+- Orchestrator and Subagent Decomposition
+- Value-Based Architectural Decisions
+- Deployment Surface and Agent Runtime Selection
 ]
 
-.source-line[Verbatim from the CCAR-P Exam Guide v1.0, Section 6]
+.source-line[Skill names from the CCAR-P Exam Guide v1.1 (December 7, 2026), Section 5]
 
 ???
 The official prep course frames D1 as four decisions made before code. Next slide.
@@ -429,7 +445,7 @@ The official prep course frames D1 as four decisions made before code. Next slid
 <li><span class="num">1</span><div class="body"><strong>Ownership</strong><span>What Claude does, what existing systems do, what humans do</span></div></li>
 <li><span class="num">2</span><div class="body"><strong>Shape</strong><span>Augment a live interaction · automate a workflow · deploy an agent</span></div></li>
 <li><span class="num">3</span><div class="body"><strong>Reference architecture</strong><span>Name the pattern you're committing to</span></div></li>
-<li><span class="num">4</span><div class="body"><strong>Entry point</strong><span>Model, context strategy, surface, delivery route</span></div></li>
+<li><span class="num">4</span><div class="body"><strong>Entry point</strong><span>Model, context strategy, surface, runtime</span></div></li>
 </ol>
 ]
 
@@ -439,6 +455,27 @@ The official prep course frames D1 as four decisions made before code. Next slid
 From the official prep course 1 overview.
 
 Ownership lens: the four AI properties. Next-token prediction → systems own exact figures. Knowledge → retrieval or live tools own changing facts. Working memory → systems own state. Steerability → code owns control flow and hard rules. Humans own consequential, irreversible decisions.
+
+---
+
+# Surface and runtime: the hard constraint decides
+
+| Runtime | Who runs the loop and keeps state | Where |
+|---|---|---|
+| **Messages API loop** | You | Every surface |
+| **Agent SDK / headless Claude Code** | You, with Claude Code's loop, tools, and permissions built in | A process you operate |
+| **Claude Managed Agents** (beta) | Hosted for you | Claude API, AWS, Google Cloud. Not&nbsp;Microsoft&nbsp;Foundry |
+
+**Residency or procurement binding? Use the customer's cloud surface, accept feature lag, own the loop and its state.**
+
+???
+This is Sample 1 as a general rule. "Must run in our AWS" from procurement: Bedrock first. Constraints come before latency or cost.
+
+The guide names four surfaces: Anthropic API (full feature set, `inference_geo: "us"`), Amazon Bedrock (GovCloud, FedRAMP High; some features missing or delayed), Google Vertex AI (FedRAMP High; the docs now say Claude Models on Google Cloud), Microsoft Foundry (some features need "Hosted on Anthropic"). Claude Platform on AWS is AWS billing with Anthropic operating inference.
+
+The table is today's platform; the line under it is the exam's rule. Managed Agents on AWS means Claude Platform on AWS or Bedrock. The Bedrock beta started on December 1, 2026, so check current availability for a real project.
+
+Zero data retention is about how long data is kept, not where it is processed.
 
 ---
 
@@ -546,8 +583,8 @@ class: title, divider
 # Models, context, and integration
 
 .chips[
-.chip[D2 Models, Prompting & Context · **13%**]
-.chip[D3 Integration · **19%**]
+.chip[D2 Claude Models, Prompting, and Context Engineering · **13%**]
+.chip[D3 Integration · **21%**]
 ]
 
 .footer[Lessons 02 + 03<span>Exercises 02 + 03 · prompt_caching.py</span>]
@@ -557,30 +594,31 @@ class: title, divider
 
 ---
 
-.eyebrow-label[D2 · Models, Prompting & Context · 13%]
+.eyebrow-label[D2 · Claude Models, Prompting, and Context Engineering · 13%]
 
 # What the exam asks
 
 .objectives[
-- Select appropriate Claude models based on trade-offs
-- Design system prompts, templates, and guardrails
-- Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought)
-- Optimize context windows and manage token usage
-- Implement prompt reuse strategies (caching, modular prompts, Skills)
+- Model Tier Selection
+- System Prompt Diagnosis and Revision
+- Prompting Technique Selection
+- Context Composition and Token Economics
+- Cache Breakpoints and Reusable Packaging
+- Reasoning Effort and Context Lifecycle
 ]
 
-.source-line[Verbatim from the CCAR-P Exam Guide v1.0, Section 6]
+.source-line[Skill names from the CCAR-P Exam Guide v1.1 (December 7, 2026), Section 5]
 
 ???
-No model versions in the objectives. Teach the reasoning; the lineup will move.
+No model versions in the skills. Teach the reasoning; the lineup will move.
 
 ---
 
 # Model choice is a measured trade-off
 
-| Model (Oct 2026) | Fit | $/MTok in · out |
+| Model (Dec 2026) | Fit | $/MTok in · out |
 |---|---|---|
-| Fable 5.1 | Hardest reasoning, long-horizon agents | 10 · 50 |
+| Fable 5.2 | Hardest reasoning, long-horizon agents | 8 · 40 |
 | Opus 5.5 | Agentic coding, knowledge work · "start here" | 4 · 20 |
 | Sonnet 5.5 | Speed + intelligence | 2 · 10 |
 | Haiku 5.5 | Classification, extraction, routing at volume | 0.10 · 0.50 |
@@ -588,7 +626,7 @@ No model versions in the objectives. Teach the reasoning; the lineup will move.
 **Decide on your eval set. Tune effort before switching models. Compare cost per completed task.**
 
 ???
-From the models overview and pricing pages, October 2026. All four: 1M context, 128K output.
+From the models overview and pricing pages, December 2026. All four: 1M context, 128K output.
 
 Anthropic: "Tuning effort is often a better lever than switching models." Use-case benchmark tests are "the most important step."
 
@@ -600,7 +638,7 @@ Route by difficulty: small model for the easy bulk, larger for the hard tail.
 
 class: question
 
-.q-label[Official sample 2 · D2 Models, Prompting & Context · exam guide, Section 8]
+.q-label[Sample from the retired guide v1.0 (July 2026) · D2 Claude Models, Prompting, and Context Engineering]
 
 .stem[An application sends the same 8,000-token system prompt and policy document on every request, followed by a short, varying user message. Latency and cost are both concerns. Which optimization most directly addresses both?]
 
@@ -618,7 +656,7 @@ Trigger: "the same 8,000-token system prompt on every request" + "latency and co
 
 class: answer
 
-.q-label[Official sample 2 · Answer]
+.q-label[Sample from the retired guide v1.0 (July 2026) · Answer]
 
 .correct[C · Static content first, then enable prompt caching]
 
@@ -631,7 +669,7 @@ class: answer
 *Caching matches an exact prefix: tools → system → messages, static → dynamic.*
 
 ???
-Caching facts: up to 4 breakpoints; 5-min TTL (write 1.25×) or 1-hour (write 2×); reads a fraction of base input; minimum 512 tokens on current models. Cached reads don't count toward ITPM limits on most models. Anthropic: caching is "the largest lever by a wide margin" for agent loops.
+Caching facts: up to 4 breakpoints; 5-min TTL (write 1.25×) or 1-hour (write 2×); reads a fraction of base input; minimum 512 tokens on current models. Cached reads don't count toward ITPM limits on most models. Anthropic's cost guide: "In Anthropic's measurements, prompt caching was usually the largest lever."
 
 Silent cache killers: timestamp or user ID at the top, reordered tools, changing effort between requests.
 
@@ -678,29 +716,29 @@ class: demo
 ???
 Numbers on the slide are illustrative. Run it live if you have a key.
 
-Debrief: one misplaced dynamic value converts a saving into a write premium on every request. This is practice question Q40.
+Debrief: one misplaced dynamic value converts a saving into a write premium on every request. This is practice question Q41.
 
 ---
 
-.eyebrow-label[D3 · Integration · 19% · the largest domain]
+.eyebrow-label[D3 · Integration · 21% · the largest domain]
 
 # What the exam asks
 
 .objectives[
-- Evaluate tool/agent configuration for capability bloat
-- Analyze authentication and authorization requirements to identify security gaps
-- Evaluate accuracy-latency trade-offs and justify configuration decisions
-- Analyze observability challenges and select monitoring strategies at scale
-- Design a RAG pipeline with appropriate chunking and indexing strategies
-- Apply retrieval strategies matched to data shape and query pattern
-- Evaluate connection protocols (MCP, API/CLI, agent-to-agent)
-- Evaluate progressive discovery vs. monolithic context strategy
+- Least-Privilege Tool Configuration
+- Authentication and Authorization Posture
+- Relieving the Binding Performance Constraint
+- Instrumentation and Monitoring Gaps
+- Retrieval Architecture Selection
+- Connection Mechanism Selection
+- Progressive Discovery vs. Monolithic Context Loading
+- Production Reliability Controls
 ]
 
-.source-line[Verbatim from the CCAR-P Exam Guide v1.0, Section 6 (last two abridged)]
+.source-line[Skill names from the CCAR-P Exam Guide v1.1 (December 7, 2026), Section 5]
 
 ???
-Eight objectives, about twelve items. Spend time here.
+Eight skills, about thirteen items. Spend time here.
 
 ---
 
@@ -739,7 +777,7 @@ Tool search: tools with defer_loading are loaded on demand and don't break the p
 ???
 Contextual Retrieval numbers: −35% contextual embeddings, −49% adding contextual BM25, −67% adding reranking.
 
-Official Sample 3 (next segment) is a refresh/indexing failure.
+The retired v1.0 sample in the next segment is a refresh/indexing failure.
 
 ---
 
@@ -758,6 +796,8 @@ Official Sample 3 (next segment) is a refresh/indexing failure.
 
 ???
 Live state vs. retrieval comes from the official prep course objective: "recognize when retrieval is doing a job that live-state should own."
+
+Exact identifiers are a lexical problem: embeddings blur near-identical part numbers. Keep BM25 in a hybrid setup, filter on the exact match, then rerank. Practice question Q26.
 
 ---
 
@@ -786,11 +826,9 @@ Independent agents, often cross-org, each owning tools, state, and policy.
 ???
 The API's MCP connector: tool calls only, public remote servers only, not ZDR-eligible.
 
-Delivery routes: direct API (full features, `inference_geo: "us"`), Claude Platform on AWS, Bedrock (GovCloud, FedRAMP High; some features missing), Vertex AI (FedRAMP High), Microsoft Foundry. Procurement and compliance rule routes out first.
-
 ---
 
-# Observability: what dashboards miss
+# Observability and reliability:<br>what dashboards miss
 
 | Signal | Trap |
 |---|---|
@@ -798,12 +836,13 @@ Delivery routes: direct API (full features, `inference_geo: "us"`), Claude Platf
 | 429 rate limit | Honor `retry-after`; ramp traffic gradually |
 | 429 from a **spend cap** | No `retry-after`. Retries keep failing. Alert |
 | 529 overloaded | Backoff, fallback model or queue |
+| Timeout after the action ran | The retry repeats it. Send an **idempotency key** |
 | Cache hit rate drops | Silent cost spike |
 
 **Trace every step with one request ID:** prompt version, retrieved chunks, tool calls + args, tokens, latency. Redact PII.
 
 ???
-Reliability patterns from prep course 2: retries, fallbacks, circuit breakers.
+Reliability patterns from prep course 2: retries, fallbacks, circuit breakers. A retry is safe only when repeating the call can't act twice. Official Sample 2 turns on that row.
 
 Accuracy-latency: caching, fewer reranked chunks, lower effort, faster model on easy routes, parallel tool calls; streaming only helps perceived latency. Justify with eval numbers.
 
@@ -817,42 +856,51 @@ class: demo
 
 - **File:** `exercises/03-integration-review.md`
 - **Design:** 47 tools on 6 MCP servers · one shared admin account · rules in the prompt · 1,800 pages in the system prompt · vacation balance from policy docs · a partner agent wrapped as a tool · final-answer logs only
-- **Do:** name the problem, the objective it violates, and the fix
+- **Do:** name the problem, the exam skill it tests, and the fix
 
 ???
-Hits all eight D3 objectives. Reference table in the file.
+Open with a one-minute refactor. A support agent can read tickets, draft replies, issue refunds, and delete accounts. Staff only read and draft. Fix: remove the refund and delete tools. Logging, confirmations, and a bigger model are the wrong answers. The scenario is Sample 1 of the retired guide v1.0.
+
+Then go to flaw 1, the 47 tools.
+
+Covers seven of the eight D3 skills. The eighth, reliability controls, is Official Sample 2, next. Reference table in the file.
 
 ---
 
-class: question
+class: question, dense
 
-.q-label[Practice Q25 · D3 Integration]
+.q-label[Official sample 2 · D3 Integration · exam guide v1.1, Section 7]
 
-.stem[Technicians search with part numbers such as "XR-7741-B" and error codes. Embedding-only retrieval returns similar but wrong parts. Which change fits the query pattern?]
+.stem[A Claude agent files expense reimbursements by calling a payments tool. During a traffic surge the integration layer receives a burst of rate-limit errors, and the team’s client wrapper retries every failed request with exponential backoff. The next morning, finance reports that several employees were reimbursed twice. Traces show that each duplicated payment corresponds to a request that timed out on the client side after the payments tool had already executed. Which change most directly resolves the failure without reintroducing it elsewhere?]
 
 .options[
-- **A.** Add keyword (BM25) retrieval in a hybrid setup with exact-match filters on identifiers, then rerank.
-- **B.** Switch to a larger embedding model so identifiers are encoded more precisely.
-- **C.** Increase chunk size so each chunk covers more part numbers.
-- **D.** Instruct the model to double-check that part numbers match before answering.
+- **A.** Lengthen the client timeout and reduce the maximum retry count so that fewer requests are retried during a surge.
+- **B.** Attach an idempotency key to each payment call so that the payments tool returns the original result when a retried request repeats an action it has already completed.
+- **C.** Route payment requests through batch processing during surges, since batch workloads are not subject to the same rate limits as real-time requests.
+- **D.** Add a system prompt instruction directing the model to check for an existing payment before calling the payments tool again.
 ]
+
+???
+Give people a full minute to read. Trigger: "timed out on the client side after the payments tool had already executed."
 
 ---
 
 class: answer
 
-.q-label[Practice Q25 · Answer]
+.q-label[Official sample 2 · Answer]
 
-.correct[A · Hybrid retrieval with BM25 and exact-match filters]
+.correct[B · Attach an idempotency key to each payment call]
 
 | Option | Pattern | Why it fails |
 |---|---|---|
-| B | Bigger model | Similarity still blurs near-identical codes |
-| C | Lossy shortcut | Larger chunks dilute relevance |
-| D | Prompt as policy | Can't verify what retrieval never returned |
+| A | Treats the rate limit, not the duplicate | Fewer retries, rarer double payments. The mechanism stays |
+| C | Treats the rate limit, not the duplicate | Batch doesn't fit a synchronous payment. A repeat still pays twice |
+| D | Prompt as policy | The client wrapper retries. The model never sees the first result |
+
+*Retries need an idempotency key when the tool changes something.*
 
 ???
-Data shape decides retrieval: exact identifiers are a lexical problem.
+Guide rationale: the tool ran before the client saw a result, "so every retry replays a completed action." With the key, the tool recognizes the repeat and returns the first result.
 
 ---
 
@@ -874,8 +922,8 @@ class: title, divider
 # Evaluation and governance
 
 .chips[
-.chip[D4 Evaluation, Testing & Optimization · **16%**]
-.chip[D5 Governance, Safety & Risk · **14%**]
+.chip[D4 Evaluation, Testing, and Optimization · **17%**]
+.chip[D5 Governance, Safety, and Risk Management · **16%**]
 ]
 
 .footer[Lessons 04 + 05<span>Exercises 04 + 05 · eval_harness.py</span>]
@@ -885,25 +933,28 @@ class: title, divider
 
 ---
 
-.eyebrow-label[D4 · Evaluation, Testing & Optimization · 16%]
+.eyebrow-label[D4 · Evaluation, Testing, and Optimization · 17%]
 
 # What the exam asks
 
 .objectives[
-- Define evaluation metrics (accuracy, latency, cost, safety, security)
-- Design evaluation datasets and test frameworks using mixed methodologies
-- Conduct A/B testing and iterative improvements
-- Diagnose system issues (prompt failure, hallucinations, model mismatch)
-- Optimize token usage, latency, and cost-performance trade-offs
-- Monitor system performance using logging and observability tools
+- Evaluation Coverage Gaps
+- Deriving Evaluations from Business Processes
+- LLM-as-Judge Design and Bias
+- Experimental Design for Configuration Comparison
+- Root-Cause Isolation from Logs and Traces
+- Cost and Latency Optimization
+- Model Version Migration
 ]
 
-.source-line[Verbatim from the CCAR-P Exam Guide v1.0, Section 6]
+.source-line[Skill names from the CCAR-P Exam Guide v1.1 (December 7, 2026), Section 5]
 
 ???
 Prep course rule: evals are acceptance criteria built before production code, and the gate before any model or architecture change.
 
 ---
+
+class: dense
 
 # Evals are the gate
 
@@ -913,22 +964,28 @@ Prep course rule: evals are acceptance criteria built before production code, an
 | **LLM judge** | Faithfulness, tone, rubric scoring | Detailed rubric · reason then score · **validate vs. humans** |
 | **Human** | Calibrating the judge, high-stakes spot checks | Gold standard. Avoid at scale |
 
-- **Criteria are measurable:** "≥ 90% score ≥ 4/5, p95 < 5 s, < $0.01", not "good summaries"
-- **Volume over hand-graded perfection.** Hold out a set you never tune on
-- **pass^k** for customer-facing agents: 75% per run over 3 runs ≈ 42%
+- **Criteria are measurable:** "≥ 90% score ≥ 4/5, p95 < 5 s, < $0.01", not&nbsp;"good&nbsp;summaries"
+- **Judge bias:** position, verbosity, self-preference, drift.<br>Swap the order, check against humans
+- **Run several trials per case** before calling a winner.<br>New model version: pin, re-tune, re-baseline, or defer
 
 ???
 From "Define success criteria and build evaluations" and "Demystifying evals for AI agents."
 
-Five metric dimensions in the blueprint: accuracy, latency, cost, safety (include false-refusal rate), security (injection success rate).
+Six metric dimensions in the blueprint: accuracy, groundedness, latency, cost, safety (include false-refusal rate), security (injection success rate).
 
-A/B: hypothesis, one variable, primary + guardrail metrics, sample size up front, report effect size without overclaiming. 2 points on 60 samples is noise.
+Volume over hand-graded perfection. Hold out a set you never tune on. pass^k for customer-facing agents: 75% per run over 3 runs ≈ 42%.
+
+Bias and fix: position → swap or randomize the order. Verbosity → a rubric that ignores length. Self-preference → judge with a different model. Judge drift → re-check against human labels on a schedule.
+
+A/B: hypothesis, one variable, primary + guardrail metrics, sample size up front, several trials per case compared case by case, report effect size without overclaiming. 2 points on 60 samples is noise.
+
+Model deprecation: at least 60 days' notice. Eval the successor, re-baseline cost and latency, and choose a response inside the notice period. Bedrock and Google Cloud set their own retirement dates.
 
 ---
 
 class: question
 
-.q-label[Official sample 3 · D4 Evaluation & Optimization · exam guide, Section 8]
+.q-label[Sample from the retired guide v1.0 (July 2026) · D4 Evaluation, Testing, and Optimization]
 
 .stem[A RAG system suddenly returns confident but incorrect answers after a document refresh, while latency and model version are unchanged. What is the most likely first place to investigate?]
 
@@ -943,7 +1000,7 @@ class: question
 
 class: answer
 
-.q-label[Official sample 3 · Answer]
+.q-label[Sample from the retired guide v1.0 (July 2026) · Answer]
 
 .correct[B · Retrieval/indexing returns irrelevant or stale chunks]
 
@@ -956,7 +1013,7 @@ class: answer
 *Diagnose from what changed.*
 
 ???
-Guide: "a broken re-index or mismatched embeddings."
+Guide v1.0: "a broken re-index or mismatched embeddings."
 
 Diagnosis map: after a refresh → retrieval. Fabricated specifics with good retrieval → hallucination (grounding, "I don't know", citations). After a smaller model, one category fails → model mismatch, route it. After a newer model → prompt tuned to old behavior, re-run evals.
 
@@ -1000,19 +1057,20 @@ Point out: 8 tickets is a demo. A gate needs hundreds of cases and a validated j
 
 ---
 
-.eyebrow-label[D5 · Governance, Safety & Risk · 14%]
+.eyebrow-label[D5 · Governance, Safety, and Risk Management · 16%]
 
 # What the exam asks
 
 .objectives[
-- Implement guardrails and safety controls
-- Identify risks, limitations, and failure modes of LLM systems
-- Apply human-in-the-loop validation strategies
-- Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)
-- Address ethical AI considerations (bias, fairness, transparency)
+- Guardrail Placement
+- Prompt Injection Surface and Controls
+- Risk Assessment and Ranking
+- Human-in-the-Loop Checkpoints
+- Architectural Controls for Compliance Obligations
+- Bias Source Identification and Mitigation
 ]
 
-.source-line[Verbatim from the CCAR-P Exam Guide v1.0, Section 6]
+.source-line[Skill names from the CCAR-P Exam Guide v1.1 (December 7, 2026), Section 5]
 
 ???
 Prep course 3's question: what stops the system from refusing a valid request, producing an unfair outcome, or taking an action no one approved?
@@ -1033,14 +1091,16 @@ class: dense
 | Output | Schema, PII leak, grounding, policy | Both |
 | Audit | Inputs, tool calls, outputs, reviewer decisions | Deterministic |
 
-**Training reduces harm. Your application enforces your rules.** When a control errors, block or route to a human.
+**Training reduces harm. Your application enforces your rules.**<br>A rule that must always hold lives in code, permissions, or hooks. When a control errors, block or route to a human.
 
 ???
 Model-based checks for fuzzy semantics (probabilistic, need evals). Deterministic checks for exact rules (cheap, auditable).
 
 Indirect injection: untrusted content in tool_result blocks, screen tool outputs, and above all limit what a hijacked agent can do. Anthropic: "no browser agent is immune."
 
-Failure modes: hallucination, injection, excessive agency, over-refusal (measure false-refusal rate), data leakage, sycophancy, cascading agent errors, bias.
+Failure modes: hallucination, injection, excessive agency, over-refusal (measure false-refusal rate), data leakage, sycophancy, cascading agent errors, bias, token and quota exhaustion (per-user limits, iteration and spend caps), dependency and supply chain (review and pin third-party Skills, plugins, and MCP servers). Rank them by exposure first, then choose controls.
+
+Practice question Q43 tests the rule on this slide: a $10,000 approval limit that lives only in the system prompt.
 
 ---
 
@@ -1053,7 +1113,7 @@ Failure modes: hallucination, injection, excessive agency, over-refusal (measure
 <li><strong>Confidence</strong>, calibrated on labeled data (not self-reported)</li>
 <li><strong>Reversibility</strong> of the action</li>
 <li><strong>Cost</strong> of a wrong answer</li>
-<li>Automate + sample low risk; approve the irreversible</li>
+<li>Gate only the <strong>irreversible</strong> step; let reversible steps run and audit them</li>
 </ul>
 </div>
 <div>
@@ -1070,44 +1130,53 @@ Failure modes: hallucination, injection, excessive agency, over-refusal (measure
 *Fairness is measured by outcomes per group. Deleting a column proves nothing.*
 
 ???
-Usage Policy high-risk areas: qualified human review + disclosure of AI. A new version effective Nov 12, 2026 expands to 11 areas; "wholly favorable" decisions are exempt.
+Usage Policy ("Effective Dec 8, 2026"): AI recommendations are high-risk in eleven areas. A qualified person with authority to change the recommendation must review it, and the person affected must be told AI was used.
 
-ZDR traps: not for Batch, Files API, Skills, code execution, MCP connector, Managed Agents. HIPAA readiness is permanent once enabled; Managed Agents and Claude Code not covered.
+Only a closed list skips that review: paying an insurance claim, approving clinician-ordered care, granting healthcare eligibility, granting or continuing a public benefit. Credit approvals are not on it.
+
+ZDR traps: not for Batch, Files API, Skills, code execution, MCP connector, Managed Agents.
+
+HIPAA readiness is permanent once enabled. Managed Agents is not covered. Claude Code is not covered by HIPAA readiness on the Claude API; Claude Enterprise has its own HIPAA configuration that covers Claude Code run locally.
 
 Transparency has three audiences: users (disclosure + path to a human), regulators (documented controls and evidence), your debugging team (traces).
 
 ---
 
-class: question
+class: question, dense
 
-.q-label[Practice Q41 · D5 Governance]
+.q-label[Official sample 3 · D5 Governance, Safety, and Risk Management · exam guide v1.1, Section 7]
 
-.stem[A procurement agent approves purchase orders. Policy says orders over $10,000 need a director's approval. The rule is in the system prompt, yet logs show three violations last month. What is the best fix?]
+.stem[An operations agent processes customer account-change requests through six steps: read the request, look up the account, draft an update plan, update contact details, change the billing plan (which triggers an immediate pro-rated charge), and send a confirmation email. To be safe, the team placed a human approval gate before every tool call. Approvals now accumulate, and requests wait several hours on average. Which revision keeps risk at an acceptable level while removing unnecessary delay?]
 
 .options[
-- **A.** Restate the rule in capital letters at the top and bottom of the system prompt.
-- **B.** Enforce the threshold in the approval tool or a pre-tool check: calls over $10,000 are blocked and routed to a director's queue.
-- **C.** Log every approval over $10,000 for the monthly audit.
-- **D.** Switch to a more capable model that follows instructions more reliably.
+- **A.** Remove all gates and rely on post-execution review of the audit log, since every action the agent takes is logged.
+- **B.** Keep a pre-execution gate on the billing plan change only; let the remaining steps run without approval, constrain the confirmation email to the address already on file for the account, and rely on the audit log to reverse an incorrect contact-detail update.
+- **C.** Keep the gate on the update plan only, since a human who reviews the plan can catch problems before any action is taken.
+- **D.** Replace the gates with a confidence threshold so that the agent requests approval only when it reports low confidence in its plan.
 ]
+
+???
+Give people a full minute to read. Trigger: changing the billing plan "triggers an immediate pro-rated charge." It is the only one of the six steps with a financial effect the agent can't undo.
 
 ---
 
 class: answer
 
-.q-label[Practice Q41 · Answer]
+.q-label[Official sample 3 · Answer]
 
-.correct[B · Enforce the threshold in code, outside the model]
+.correct[B · Approve the billing plan change only]
 
 | Option | Pattern | Why it fails |
 |---|---|---|
-| A | Prompt as policy | Louder is still best effort |
-| C | Watch, don't remove | Records violations after they happen |
-| D | Bigger model | Still best effort |
+| A | Watch, don't remove | The audit log shows the charge after it has happened |
+| C | Gates the plan, not the action | Every request still waits, and execution may differ from the plan |
+| D | Self-reported confidence | The model decides when to ask. This gate must be deterministic |
 
-*A rule that must always hold lives in code, permissions, or hooks.*
+*Gate the step you can't undo. Let the rest run.*
 
 ???
+Guide rationale: "Reversibility and stakes decide where a gate must sit."
+
 Exercise 5 (`exercises/05-safety-stack.md`) builds the full stack for a loan assistant: controls, fail behavior, routing, compliance map, fairness. Assign as homework if short on time.
 
 ---
@@ -1127,26 +1196,26 @@ class: title, divider
 # Stakeholders and team enablement
 
 .chips[
-.chip[D6 Stakeholder Communication & Lifecycle · **14%**]
-.chip[D7 Developer Productivity & Enablement · **7%**]
+.chip[D6 Stakeholder Communication and Lifecycle Management · **7%**]
+.chip[D7 Developer Productivity and Operational Enablement · **8%**]
 ]
 
 .footer[Lessons 06 + 07<span>Exercises 06 + 07</span>]
 
 ---
 
-.eyebrow-label[D6 · Stakeholder Communication & Lifecycle · 14%]
+.eyebrow-label[D6 · Stakeholder Communication and Lifecycle Management · 7%]
 
 # Three meetings decide whether it ships
 
 .grid-3[
 .card[
 .tag.w-tag[DISCOVERY]
-Process, baseline, volume, latency tolerance, cost of errors, data, constraints, the metric. **Write assumptions down.**
+Process, baseline, volume, latency tolerance, cost of errors, data, constraints, the metric. **Write assumptions down. Flag promises the design can't&nbsp;keep.**
 ]
 .card[
 .tag.s-tag[APPROVAL]
-Each option: **cost · risk · reversal**. A recommendation. An ADR.
+Each option: **cost · risk · reversal**. A recommendation. An ADR: **state the residual risk.**
 ]
 .card[
 .tag.c-tag[HANDOFF]
@@ -1154,43 +1223,32 @@ Diagrams, ADRs, prompt registry, **eval suite**, **runbooks**, owners.
 ]
 ]
 
-*Never open discovery with technology. Never promise "always correct."*
+*Never open with technology. Never promise "always correct." Design for the handoff.*
 
 ???
-Objectives: structured discovery; communicate decisions and trade-offs; feedback loops and SLAs; documentation; lifecycle phases.
+Three skills, about four items: Unsupportable Commitments in Requirements and SLAs, Architecture Decision Records, Operational Handoff Completeness. Expect a draft and the question of what is wrong with it.
 
-Good SLA: p95 latency, quality floor on sampled review, fallback when degraded, breach response with a deadline.
+Promises to flag: "100% accurate"; "every new feature on day one" from a marketplace surface; "zero retention" with batch processing.
+
+Good SLA: p95 latency, quality floor on sampled review, fallback when degraded, breach response with a deadline. On a breach: switch to the fallback, page the owner, fix by the deadline.
+
+Pilots stall without graduation criteria agreed up front: performance, operations, risk.
 
 Iterate when the failure is local. Re-architect when it's structural.
 
----
+Handoff test: the team can ship a prompt change, run the evals, and roll back without calling the architect. Runbooks map symptoms to architectural causes.
 
-# Lifecycle: plan for change
-
-| Event | Architect's move |
-|---|---|
-| Model deprecation notice (≥ 60 days) | Eval the successor · re-baseline cost and latency · migrate before retirement |
-| Eval score drop | Review trigger: diagnose, iterate, re-run evals |
-| SLA breach | Fallback, page owner, fix by deadline |
-| Procurement says "must run in our AWS" | Bedrock first; constraints before latency or cost |
-| Pilot stalls | Agree graduation criteria up front: performance, operations, risk |
-
-???
-Bedrock and Google Cloud set their own model retirement dates.
-
-Prep course 4 also covers the partner GTM motion: discovery, scenario-based demo, objection handling, joint scoping, an outcome document in the sponsor's metric.
-
-Exercise 6: role-play discovery with Claude as a non-technical VP, then write a one-page ADR.
+Exercise 6: role-play discovery with Claude as a non-technical VP, write a one-page ADR, then find the promise the design can't keep.
 
 ---
 
-.eyebrow-label[D7 · Developer Productivity & Enablement · 7%]
+.eyebrow-label[D7 · Developer Productivity and Operational Enablement · 8%]
 
 # Which layer does a setting belong at?
 
 | Scope | Put here |
 |---|---|
-| **Managed** (no opt-out) | Security policy: deny rules, MCP allowlist, no bypass mode |
+| **Managed** (no opt-out) | Security policy: deny rules, no bypass mode,<br>MCP allowlist, approved plugin marketplaces |
 | **Project** (committed) | `CLAUDE.md` conventions, `.claude/settings.json`, hooks, `.mcp.json`, skills |
 | **Local** (gitignored) | One developer's overrides |
 | **User** | Personal preferences |
@@ -1200,17 +1258,23 @@ Exercise 6: role-play discovery with Claude as a non-technical VP, then write a 
 ???
 Precedence: managed → CLI → local → project → user. Permissions evaluate deny → ask → allow.
 
-CI: headless `claude -p` with JSON output and a scoped allowlist, usually through the GitHub Action. Humans approve merges; use an independent reviewer.
+Six permission modes: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`. `dontAsk` denies anything that would prompt, so it suits locked-down CI.
 
-Rollout: pilot → shared config → champions → wider rollout. Skills distributed via plugins and marketplaces. Spend limits and OTel monitoring in team setup.
+Hooks: exit code 2 on `PreToolUse` blocks the call. `PostToolUse` runs after the tool and can only report back.
 
-Ops: runbooks map symptoms to architectural causes so the team runs without the architect.
+CI: headless `claude -p` with JSON output, a scoped allowlist, and `dontAsk`, usually through the GitHub Action.
+
+Plugins spread a proven workflow: skills, subagents, hooks, and MCP servers in one package, shared through a marketplace. Custom commands are part of skills. Teams own the workflow; managed settings own the security rules.
+
+Every AI-written change has a named human owner who reviews it, can explain it, and approves the merge. An independent AI review helps but doesn't replace that owner.
+
+Rollout: pilot → shared config → champions → wider rollout. Spend limits and OTel monitoring in team setup.
 
 ---
 
 class: question
 
-.q-label[Practice Q57 · D7 Enablement]
+.q-label[Practice Q56 · D7 Developer Productivity and Operational Enablement]
 
 .stem[Security requires that no developer can run Claude Code in bypass-permissions mode or connect unapproved MCP servers. Where should this be configured?]
 
@@ -1225,7 +1289,7 @@ class: question
 
 class: answer
 
-.q-label[Practice Q57 · Answer]
+.q-label[Practice Q56 · Answer]
 
 .correct[B · Managed settings: highest precedence, no opt-out]
 
@@ -1270,19 +1334,19 @@ class: dense
 |---|---|
 | "only ever need" | Remove tools / permissions |
 | "must always", "never" | Code, hooks, permissions, schema |
+| "inside our cloud boundary" | Marketplace surface; own the runtime |
+| "ran twice after a timeout" | Idempotency key |
+| "approval on every step" | Gate only the irreversible step |
 | "same prompt every request" | Caching, static first |
 | "overnight", "not user-facing" | Batch API |
-| "after a document refresh" | Retrieval / indexing |
-| "after switching models" | Re-run evals; mismatch or prompt drift |
-| "steps are known" | Workflow, not agent |
+| "after a refresh or a model switch" | Retrieval/indexing, or re-run evals |
 | "live status", "balance" | Tool call, not RAG |
 | "across organizations" | Agent-to-agent |
-| "every developer, no opt-out" | Managed settings |
 
 ???
-Time: 1 min 54 s per item. Item 21 at 40 min, item 42 at 80, item 63 at 110. Flag anything over 2.5 min.
+Time: 1 min 43 s per item. Item 23 at 40 min, item 47 at 80, item 70 at 110, then 10 min for flagged items. Flag anything over 2.5 min.
 
-Read the last sentence first. Predict before reading options. Multiple-response: each option is its own true/false; assume all-or-nothing.
+Read the last sentence first. Predict before reading options. Each item states how many responses to select; pick exactly that number.
 
 ---
 
@@ -1290,21 +1354,23 @@ Read the last sentence first. Predict before reading options. Multiple-response:
 
 | Week | Domains | Do |
 |---|---|---|
-| 1 | D1 · D2 · D3 (49%) | Lessons 01–03 · exercises 00–03 · caching script · flashcards daily |
-| 2 | D4 · D5 (30%) | Lessons 04–05 · exercises 04–05 · eval harness · Q1–Q30 timed |
-| 3 | D6 · D7 + review (21%) | Lessons 06–08 · exercises 06–07 · Q31–Q60 timed · all 60 again |
+| 1 | D1 · D2 · D3 (52%) | Lessons 01–03 · exercises 00–03 · caching script · flashcards daily |
+| 2 | D4 · D5 (33%) | Lessons 04–05 · exercises 04–05 · eval harness · Q1–Q32 timed |
+| 3 | D6 · D7 + review (15%) | Lessons 06–08 · exercises 06–07 · Q33–Q60 timed · all 60 again |
 
-**Build one small end-to-end system with RAG, evals, and logging.** The guide recommends it.
+**Build one small end-to-end system: retrieval or tools, evals, logging, guardrails.** The guide recommends one in production.
 
 ???
 Practice materials in the repo:
 - `questions/practice-questions.md` and `questions/quiz.html` (click-to-check, domain filter, score)
 - `anki/ccar-p-flashcards.apkg` (import into Anki: File → Import)
-- `cheatsheet/ccar-p-cheatsheet.pdf`
+- `assets/ccar-p-cheatsheet.pdf`
 
-Readiness: 52–60 strong, 45–51 close.
+All 60 questions at exam pace take 103 minutes. Readiness: 52–60 strong, 45–51 close.
 
 ---
+
+class: dense
 
 # If you remember seven things
 
@@ -1316,12 +1382,14 @@ Readiness: 52–60 strong, 45–51 close.
 <li><span class="num">4</span><div class="body"><strong>Static first, then cache.</strong><span>Exact prefix. Batch what can wait.</span></div></li>
 <li><span class="num">5</span><div class="body"><strong>Diagnose from what changed.</strong><span>Refresh → retrieval. Model swap → evals.</span></div></li>
 <li><span class="num">6</span><div class="body"><strong>Evals gate every change.</strong><span>Measured criteria, validated judges, cost per task.</span></div></li>
-<li><span class="num">7</span><div class="body"><strong>Design for the handoff.</strong><span>Cost, risk, reversal. Runbooks and owners.</span></div></li>
+<li><span class="num">7</span><div class="body"><strong>Let the hard constraint decide.</strong><span>Residency and compliance rule options out first. Name the trade-off you accept.</span></div></li>
 </ol>
 ]
 
 ???
-Every official sample and practice item reduces to one of these seven.
+Most items come down to one of these seven. Official Sample 1 is rule 7.
+
+Samples 2 and 3 add two cues: an idempotency key when a retried call changes something, and a gate only on the step you can't undo.
 
 ---
 
@@ -1331,7 +1399,7 @@ class: title
 
 # Thank you. Questions?
 
-- [Official Exam Guide v1.0 (PDF)](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf)
+- [Official Exam Guide v1.1, December 7, 2026 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf)
 - [Official prep path](https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional) · 5 courses
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - [Course repo](https://github.com/EnkrateiaLucca/claude-architect-pro-cert) · lessons, exercises, 60 questions, 60 Anki cards

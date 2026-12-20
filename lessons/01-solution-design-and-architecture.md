@@ -1,24 +1,24 @@
-# Lesson 1: Solution Design & Architecture
+# Lesson 1: Solution Design and Architecture
 
-**Exam domain:** D1 (17%, ~11 items) · **Time in session:** Segment 1, about 15 minutes
+**Exam domain:** D1 (18%, ≈ 11 scored items) · **Time in session:** Segment 1, about 15 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Skills quoted from the Exam Guide v1.1, Section 5:
 
-- Translate business problems into Claude-based AI solutions
-- Design end-to-end architectures (input → processing → output → feedback loops)
-- Select appropriate architectural patterns (workflow, agentic, augmented LLM)
-- Design multi-agent systems and orchestration strategies
-- Apply decomposition techniques for complex problem solving
-- Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)
+- **Task Delegation Between Claude and Humans.** Determining which components of a described business process should be delegated to Claude, retained by humans, or handled collaboratively, and justifying each assignment against reversibility, stakes, and accountability.
+- **End-to-End Architecture Evaluation.** Evaluating whether a proposed end-to-end architecture (input, processing, output, feedback) satisfies stated scalability, maintainability, and access-control requirements, and identifying the component that fails first under a specified load or trust condition.
+- **Architectural Pattern Selection.** Selecting among workflow, agentic, augmented-LLM, and Skills-based architectural patterns for a use case with stated reuse, governance, and risk-profile constraints, and justifying the delegation boundary the selected pattern establishes.
+- **Orchestrator and Subagent Decomposition.** Evaluating a proposed orchestrator/subagent decomposition for a multi-step workload against stated observability and error-recovery requirements, and identifying where task boundaries, control flow, or result synthesis will fail.
+- **Value-Based Architectural Decisions.** Selecting the architectural option that maximizes measurable business outcome under a stated cost or SLA ceiling, weighing competing feature proposals against stated business value pillars such as efficiency, transformation, productivity, solution cost, and performance SLAs.
+- **Deployment Surface and Agent Runtime Selection.** Selecting a deployment surface (Anthropic API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry) and an agent runtime (Messages API loop, self-hosted Agent SDK or headless Claude Code, Claude Managed Agents) under data residency, compliance, model-availability, and operational-ownership constraints, and justifying the trade-offs the selection imposes on latency, feature availability, hosting, session state, sandboxing, and data custody.
 
 The official prep course says four decisions come before you build, **in this order**. Getting them out of order is "the most reliable path to an expensive pivot."
 
 1. **Ownership:** what work does Claude own, what stays with existing systems, and what stays with a human?
 2. **Shape:** augment a live interaction, automate a workflow, or deploy an agent?
 3. **Reference architecture:** which named pattern are you committing to?
-4. **Entry point:** where does the work meet Claude (model, context strategy, surface)? Lessons 2 and 3 cover this.
+4. **Entry point:** where does the work meet Claude (model, context strategy, surface, runtime)? Lesson 2 covers model and context.
 
 ## Key ideas
 
@@ -66,6 +66,8 @@ The five workflow patterns and their exam cues:
 
 **Agent vs. workflow:** if you can draw the flowchart in advance, it is a workflow. Agents fit when the number of steps is unpredictable and the environment gives ground truth at each step (tool results, test runs). Give every agent a stopping condition (max turns, budget) and a sandbox.
 
+**Skills-based pattern.** A repeated procedure (a review checklist, a report format, a company workflow) is packaged once as an **Agent Skill**: instructions plus scripts and reference files that an agent loads only when the task needs them. Choose it when the stated constraint is **reuse across teams or agents** and **central governance**: the skill is written, reviewed, and versioned once, then shared. The delegation boundary: the skill fixes *how* the procedure runs; the agent decides *when* to apply it. The risk profile: a skill can run code, so a third-party skill is untrusted until reviewed. Don't pick a Skill when the task is a one-off, or when the steps are a fixed pipeline that code should run (a workflow).
+
 ### Multi-agent systems
 
 From Anthropic's multi-agent research system write-up:
@@ -82,6 +84,10 @@ Orchestration rules the exam rewards:
 - **Scope tools per subagent.** A summarizer needs no write tools.
 - The orchestrator **synthesizes** and checks coverage. It does not just concatenate.
 - Scale effort to the query: one agent for a fact lookup, many for a broad survey.
+- **Observability:** trace every subagent call (task sent, tools used, result, tokens) under one request ID, so a bad final answer can be traced to the subagent that caused it.
+- **Error recovery:** decide per subagent what a failure does: retry, continue without it, or stop. The synthesis must say which parts are missing instead of presenting a partial result as complete.
+
+Where a proposed decomposition fails: **task boundaries** that overlap or leave gaps, **control flow** with no stop condition or no handling for a failed subagent, and **synthesis** that concatenates without checking coverage or conflicts.
 
 ### Decomposition techniques
 
@@ -104,9 +110,37 @@ Orchestration rules the exam rewards:
 | Code changes across a repo | **Coding agent** (Claude Code / Agent SDK) |
 | Broad research across many sources | **Orchestrator-workers** multi-agent |
 
+### Decision 4: deployment surface and agent runtime
+
+Constraints (procurement, residency, FedRAMP) rule routes out **before** latency and cost are compared.
+
+| Route | Fit | Watch |
+|---|---|---|
+| **Claude API** (Anthropic) | Full, newest feature set; `inference_geo: "us"` for US-only processing | Procurement may require a cloud route |
+| **Claude Platform on AWS** | AWS billing with Anthropic operating inference | Check feature and ZDR terms |
+| **Amazon Bedrock** | AWS-resident workloads, AWS commit, GovCloud (FedRAMP High) | Several features missing or delayed (e.g., Files API, Skills, MCP connector, Batches endpoint) |
+| **Google Vertex AI** ("Claude Models on Google Cloud" in the docs) | GCP-resident workloads (FedRAMP High authorized) | Feature gaps similar to Bedrock; own deprecation dates |
+| **Microsoft Foundry** | Azure customers | Some features need "Hosted on Anthropic" |
+
+The **runtime** is who runs the agent loop. The surface you choose limits it.
+
+| Runtime | Who runs the loop and keeps session state | Where |
+|---|---|---|
+| **Messages API loop** | You | Every surface |
+| **Agent SDK or headless Claude Code** | You, with Claude Code's loop, tools, and permissions built in | A process you operate |
+| **Claude Managed Agents** (beta) | Hosted for you; tools can run in a sandbox you host | Claude API, Claude Platform on AWS, Amazon Bedrock, Claude Models on Google Cloud (Anthropic managed). Not Microsoft Foundry |
+
+- **The hard constraint decides first.** Residency or compliance outranks a hosting preference or early access to features.
+- **Name the trade-off you accept:** feature lag, or owning the loop and its session state.
+- **Zero data retention is about how long data is kept, not where it is processed.** It does not satisfy a residency obligation.
+
+**Official Sample 1 and today's platform.** The sample's answer assumes that a marketplace surface means you own the runtime. The table above shows that Managed Agents now runs on some cloud routes too (on Amazon Bedrock in beta since December 1, 2026). For the exam, reason from the guide's rationale: a cloud marketplace surface means feature lag and owning the runtime, and an answer that claims no trade-off is wrong. For a real project, check current availability.
+
 ### End-to-end: close the loop
 
 Every design names four stages: **input** (sources, validation, screening) → **processing** (pattern, model, context) → **output** (format, validation, delivery) → **feedback loop** (user corrections, escalations, and eval failures flow back into the eval set and the next prompt version). A design with no feedback loop cannot improve and cannot detect drift.
+
+**Which component fails first?** Walk the stated load or trust condition through the four stages and find the first one without headroom. Under **load**: a rate limit or token quota, a single synchronous call in a hot path, a context window that fills as history grows, a shared index that one writer locks. Under a **trust** condition (a new user group, untrusted input): the first component that acts on that input with more access than the user has, such as a retrieval index with no per-user filter, or a tool with write access.
 
 ### Business value pillars
 
@@ -126,7 +160,7 @@ Name the pillar and its metric before you design.
 - **Multi-agent for coupled work.** Shared-context tasks lose more to coordination than they gain from parallelism.
 - **Assuming subagents share memory.** They start with only what you pass them.
 - **RAG for live data.** An index refreshed nightly cannot answer "where is my order right now."
-- **No feedback loop.** An architecture without one fails the "end-to-end" objective.
+- **No feedback loop.** The *End-to-End Architecture Evaluation* skill covers input, processing, output, and feedback. A design that stops at output is incomplete.
 
 ## Exercise
 
@@ -151,5 +185,9 @@ Name the pillar and its metric before you design.
 
 - Building effective agents: https://www.anthropic.com/engineering/building-effective-agents
 - How we built our multi-agent research system: https://www.anthropic.com/engineering/multi-agent-research-system
+- Claude in Amazon Bedrock: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock
+- Claude in Microsoft Foundry: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
+- Claude Managed Agents: https://platform.claude.com/docs/en/managed-agents/overview
+- Agent SDK: https://code.claude.com/docs/en/agent-sdk/overview
 - AI Capabilities and Limitations (four properties): https://academy.claude.com/courses/ai-capabilities-and-limitations
 - Official prep course 1, Claude Platform & Solution Design: https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional

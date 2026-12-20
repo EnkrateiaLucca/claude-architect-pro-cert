@@ -1,27 +1,29 @@
-# Lesson 4: Evaluation, Testing & Optimization
+# Lesson 4: Evaluation, Testing, and Optimization
 
-**Exam domain:** D4 (16%, ~10 items) · **Time in session:** Segment 3, about 15 minutes
+**Exam domain:** D4 (17%, ≈ 10 scored items) · **Time in session:** Segment 3, about 15 minutes
 
 ## What the exam asks
 
-Verbatim objectives from the Exam Guide:
+Skills quoted from the Exam Guide v1.1, Section 5:
 
-- Define evaluation metrics (accuracy, latency, cost, safety, security)
-- Design evaluation datasets and test frameworks using mixed methodologies
-- Conduct A/B testing and iterative improvements
-- Diagnose system issues (prompt failure, hallucinations, model mismatch)
-- Optimize token usage, latency, and cost-performance trade-offs
-- Monitor system performance using logging and observability tools
+- **Evaluation Coverage Gaps.** Analyzing an existing evaluation suite after a failure reached production to determine which metric dimension (accuracy, groundedness, latency, cost, safety, security) or grading target was missing, and specifying the metric that would have detected the failure pre-release.
+- **Deriving Evaluations from Business Processes.** Determining which portion of a business process constitutes a valid evaluation for a decision it must support (model change, prompt change, release gate), deriving the success criterion from the business outcome, and selecting the test-methodology mix that covers the deployed distribution.
+- **LLM-as-Judge Design and Bias.** Evaluating the design of an LLM-as-judge or rubric-based evaluation whose results are inconsistent with human review, and selecting the correction that addresses the responsible bias (position, verbosity, self-preference, judge drift).
+- **Experimental Design for Configuration Comparison.** Applying an experimental design that, within a stated sample and cost budget, yields an interpretable comparison of two candidate prompt or model configurations, including the number of trials per case needed to separate the configuration effect from run-to-run variance.
+- **Root-Cause Isolation from Logs and Traces.** Isolating the root cause of a failing Claude system from its logs or traces among prompt failure, retrieval failure, hallucination, tool or subagent error, and model mismatch, and specifying the corrective action.
+- **Cost and Latency Optimization.** Analyzing cost and latency telemetry, including cache hit rates, to determine where spend or latency is concentrated, and specifying the optimization that reduces it without violating the stated quality floor.
+- **Model Version Migration.** Evaluating migration readiness from a model deprecation timeline and regression results for a candidate version, and selecting the response (pin, re-tune prompts, re-baseline evaluations, or defer) that manages behavioral drift within the timeline.
 
 The official prep course's rule: **build evals as acceptance criteria before the first line of production code, and use them as the gate before any model or architecture change.**
 
 ## Key ideas
 
-### Metrics across five dimensions
+### Metrics across six dimensions
 
 | Dimension | Example metrics |
 |---|---|
-| **Accuracy** | Exact match, F1, rubric score, groundedness/citation accuracy, task success rate |
+| **Accuracy** | Exact match, F1, rubric score, task success rate |
+| **Groundedness** | Share of claims supported by the source, citation accuracy |
 | **Latency** | Time to first token (TTFT), total latency, p50/p95/p99 |
 | **Cost** | Cost per task (not per token), cost per resolved ticket |
 | **Safety** | Harmful-output rate, **false-refusal rate**, policy violation rate |
@@ -41,6 +43,13 @@ Anthropic's success criteria guidance: criteria must be **specific, measurable, 
 
 Anthropic's guidance: **prefer more test cases with automated grading over a few hand-graded ones.** For LLM judges: give a detailed rubric, ask for a discrete score or label, have it reason before scoring, and check its agreement with human labels before trusting it. Use a different prompt (ideally a different model) from the system under test.
 
+When the judge and your reviewers disagree, find the bias before you change the judge:
+
+- **Position** (favors the first or last answer shown) → swap or randomize the order.
+- **Verbosity** (favors longer answers) → use a rubric that ignores length.
+- **Self-preference** (favors its own model's style) → judge with a different model.
+- **Judge drift** (scores shift over time) → re-check against human labels on a schedule.
+
 **Agent evals.** Start with 20–50 tasks drawn from real failures and read the transcripts. *pass@k* = at least one success in k tries; *pass^k* = all k tries succeed (75% per trial over 3 trials ≈ 42%). Customer-facing agents need pass^k thinking: users see every run.
 
 **Eval stages:** offline evals during development → regression suite in CI on every prompt/model change → online monitoring (sampled LLM-judge scoring of production traffic plus user signals).
@@ -51,9 +60,22 @@ Anthropic's guidance: **prefer more test cases with automated grading over a few
 2. **One variable** changes. Everything else is held constant.
 3. **Primary metric + guardrail metrics** (cost, latency, safety must not regress).
 4. **Sample size** estimated up front. Small samples on noisy LLM outputs produce false wins.
-5. **Read without overclaiming:** report the effect size and uncertainty. A 1-point lift on 50 samples is noise.
+5. **Trials per case:** run every case several times under both configurations and compare them case by case, so run-to-run variation is not mistaken for an effect. To size the number: run the **same** configuration twice first; the gap between those runs is your noise floor. Add trials until the difference you need to detect is clearly larger than that floor. The standard error shrinks with the square root of the trials, so four times the trials halves the noise. Spend the extra trials on the cases whose results flip between runs, not on cases that always pass.
+6. **Read without overclaiming:** report the effect size and uncertainty. A 1-point lift on 50 samples is noise.
 
 Run offline evals first. Run online A/B only on changes that pass offline.
+
+### Model version migration
+
+Models move Active → Legacy → Deprecated → Retired, and requests to a retired model fail. Anthropic gives at least **60 days' notice** before retiring a publicly released model; Bedrock and Google Cloud set their own dates. Pin a specific model ID in configuration (current dateless IDs are pinned snapshots; older dated models also had floating aliases). Treat a deprecation notice as a review trigger: run the eval suite on the successor and compare quality, cost, and latency. Then choose one of the guide's four responses, inside the notice period: **pin**, **re-tune prompts**, **re-baseline evaluations**, or **defer**.
+
+| Response | Choose when | Watch |
+|---|---|---|
+| **Pin** | The current model works and the change isn't ready; buys time | Lasts only until the retirement date. A pin is not a plan |
+| **Re-tune prompts** | Regression results show specific failures on the successor (format, refusals, verbosity) that prompt changes fix | Re-run the full suite after tuning, not only the failing cases |
+| **Re-baseline evaluations** | The successor is different but not worse (new tokenizer, other output style, other cost and latency), so old thresholds no longer apply | Re-baseline quality, cost, and latency before you compare |
+| **Defer** | Regressions are serious, the fix is not ready, and the retirement date leaves room | Only inside the notice period, with a dated plan. Past retirement, requests fail |
+
 
 ### Diagnose before you change anything
 
@@ -65,6 +87,7 @@ Run offline evals first. Run online A/B only on changes that pass offline.
 | Quality drop after switching to a smaller model | **Model mismatch**: task exceeds model capability | Compare on the eval set; route hard cases to a larger model |
 | Quality drop after an upgrade to a newer model | Prompts tuned to old model behavior | Re-run evals; adjust prompts to the new model |
 | Works in testing, fails on real traffic | Eval set unrepresentative | Sample production failures into the eval set |
+| Model reasoning looks right, but the answer uses a wrong or empty value; trace shows a tool error, timeout, or a subagent that returned nothing | **Tool or subagent error** passed through as if it were data | Read the tool result in the trace; return explicit errors (`is_error`) and make the orchestrator handle them |
 
 **Diagnose from what changed.** The trigger in the stem points at the layer.
 
@@ -75,7 +98,7 @@ Run offline evals first. Run online A/B only on changes that pass offline.
 | **Prompt caching** | Input cost and TTFT on repeated prefixes | Static content first; cache reads cost a fraction of base input |
 | **Message Batches API** | 50% cost | Asynchronous, results within 24 h. For non-urgent volume |
 | **Model routing** | Cost and latency | Small model for easy/classification steps, larger for hard ones |
-| **Effort / thinking budget** | Cost and latency | Lower for routine tasks, higher where evals prove it helps |
+| **Effort** | Cost and latency | Lower for routine tasks, higher where evals prove it helps |
 | **Output length** | Cost and latency (output tokens cost more than input) | Tight `max_tokens`, concise formats, structured outputs |
 | **Context trimming** | Cost, attention | Retrieve fewer, better chunks; compaction for long sessions |
 | **Streaming** | Perceived latency | Doesn't reduce total time or cost |
@@ -110,7 +133,7 @@ Log per request: request ID, model and version, prompt version, input/output tok
 <summary>Answers</summary>
 
 1. The Message Batches API (50% off), plus prompt caching on the shared instructions.
-2. The judge was validated against human labels, the test set is representative and large enough, and only the prompt changed.
+2. The judge was validated against human labels, the test set is representative and large enough, each case ran several times, and only the prompt changed.
 3. Model mismatch on hard cases. Route legal-clause questions to the larger model and keep the small model for the rest.
 
 </details>
@@ -119,6 +142,9 @@ Log per request: request ID, model and version, prompt version, input/output tok
 
 - Define success criteria and build evaluations: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
 - Demystifying evals for AI agents: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- A statistical approach to model evaluations: https://www.anthropic.com/research/statistical-approach-to-model-evals
+- Judging LLM-as-a-Judge (position, verbosity, and self-enhancement bias): https://arxiv.org/abs/2306.05685
+- Model deprecations: https://platform.claude.com/docs/en/about-claude/model-deprecations
 - Reduce hallucinations: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 - Message Batches: https://platform.claude.com/docs/en/build-with-claude/batch-processing
 - Official prep course 2, Enterprise Integration & Production: https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional

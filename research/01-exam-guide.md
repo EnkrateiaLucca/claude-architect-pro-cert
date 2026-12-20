@@ -1,3 +1,5 @@
+Written 2026-10-13 against Exam Guide v1.0. Superseded by v1.1 (December 7, 2026): see `exam-guide-v1.1-2026-12-07.txt`.
+
 # Claude Certified Architect – Professional (CCAR-P): Exam Guide Research
 
 Research date: 2026-10-13.

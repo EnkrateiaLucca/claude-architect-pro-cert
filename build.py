@@ -4,7 +4,8 @@
 # ///
 """Build practice artifacts from the two sources of truth.
 
-questions/questions.json -> questions/practice-questions.md, questions/quiz.html
+questions/questions.json -> questions/practice-questions.md, questions/quiz.html,
+                            the question data inside study-guide.html (nothing else in that page)
 anki/flashcards.csv      -> anki/ccar-p-flashcards.apkg
 
 Run: uv run build.py
@@ -19,13 +20,13 @@ import genanki
 
 ROOT = Path(__file__).parent
 DOMAINS = {
-    "D1": ("Solution Design & Architecture", "17%"),
-    "D2": ("Claude Models, Prompting & Context Engineering", "13%"),
-    "D3": ("Integration", "19%"),
-    "D4": ("Evaluation, Testing & Optimization", "16%"),
-    "D5": ("Governance, Safety & Risk Management", "14%"),
-    "D6": ("Stakeholder Communication & Lifecycle Management", "14%"),
-    "D7": ("Developer Productivity & Operational Enablement", "7%"),
+    "D1": ("Solution Design and Architecture", "18%"),
+    "D2": ("Claude Models, Prompting, and Context Engineering", "13%"),
+    "D3": ("Integration", "21%"),
+    "D4": ("Evaluation, Testing, and Optimization", "17%"),
+    "D5": ("Governance, Safety, and Risk Management", "16%"),
+    "D6": ("Stakeholder Communication and Lifecycle Management", "7%"),
+    "D7": ("Developer Productivity and Operational Enablement", "8%"),
 }
 
 
@@ -49,9 +50,9 @@ def build_markdown(qs):
         "",
         "**How to use this bank**",
         "",
-        "- **Timed run:** 60 questions in 114 minutes (1 min 54 s each, the real exam's pace). Open an answer only after you commit.",
+        "- **Timed run:** 60 questions in 103 minutes (1 min 43 s each, the real exam's pace). Open an answer only after you commit.",
         "- **Interactive:** open `quiz.html` in a browser for click-to-check practice with a score tracker and domain filter.",
-        "- **Multiple-response items** say \"Choose TWO\". Score them all-or-nothing.",
+        "- **Some items ask for two answers** and say so. Score them all-or-nothing.",
         "- **Review every miss.** Write down which distractor pattern caught you (Lesson 00).",
         "",
         "| Domain | Weight | Questions |",
@@ -156,6 +157,17 @@ def build_quiz(qs):
     (ROOT / "questions" / "quiz.html").write_text(QUIZ.replace("__DOMOPTS__", opts).replace("__DATA__", data))
 
 
+def build_study_guide(qs):
+    path = ROOT / "study-guide.html"
+    page = path.read_bytes().decode()
+    tag = '<script type="application/json" id="qdata">'
+    assert page.count(tag) == 1, f"expected one qdata block in study-guide.html, found {page.count(tag)}"
+    start = page.index(tag) + len(tag)
+    end = page.index("</script>", start)
+    data = json.dumps(qs, ensure_ascii=False).replace("</", "<\\/")
+    path.write_bytes((page[:start] + data + page[end:]).encode())
+
+
 def build_anki():
     rows = list(csv.DictReader((ROOT / "anki" / "flashcards.csv").open()))
     assert len(rows) == 60, f"expected 60 flashcards, got {len(rows)}"
@@ -190,5 +202,6 @@ if __name__ == "__main__":
     check(qs)
     build_markdown(qs)
     build_quiz(qs)
+    build_study_guide(qs)
     build_anki()
-    print("built: questions/practice-questions.md, questions/quiz.html, anki/ccar-p-flashcards.apkg")
+    print("built: questions/practice-questions.md, questions/quiz.html, study-guide.html (question data), anki/ccar-p-flashcards.apkg")

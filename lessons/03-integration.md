@@ -75,6 +75,7 @@ Before building RAG: if the knowledge base is under about **200,000 tokens (~500
 | **Retrieval** | Retrieve wide (top-20 beat top-5/10 in Anthropic's tests), **rerank**, pass the best to the model |
 | **Generation** | Cite sources; allow "I don't know" |
 | **Refresh** | Re-index on content change with the **same embedding model**; re-run retrieval evals (recall@k) after every refresh |
+| **Fallback** | When the best chunks score below a relevance threshold: widen the search (more chunks, BM25-only for exact terms), try an agentic search or a live tool, and if nothing passes, answer "I don't know" or route to a human. Never let the model answer from no context as if it had found some |
 
 A sample from the retired v1.0 guide: confident wrong answers right after a document refresh, with the model unchanged, point to the **retrieval/indexing step**.
 
@@ -96,6 +97,14 @@ A sample from the retired v1.0 guide: confident wrong answers right after a docu
 | **Direct API / CLI** | One consumer, deterministic call at a known step in code; CLIs coding agents already know | Many clients need to discover the capability |
 | **MCP** (tools, resources, prompts) | One integration reused by many Claude clients (Desktop, Claude Code, custom agents); local via stdio, remote via Streamable HTTP with OAuth | A single fixed pipeline call |
 | **Agent-to-agent (A2A)** | Independent agents, often across organizations, each owning tools, state, and policy, negotiating tasks | Something one agent can do with a tool |
+
+How the three compare on the constraints the skill names:
+
+| Constraint | Direct API / CLI | MCP | Agent-to-agent |
+|---|---|---|---|
+| **Latency** | Lowest: one call, no extra hop | One hop to the server; remote adds network time | Highest: the other agent runs its own model loop |
+| **Security** | Your code holds the credential and the exact call | Each server is a trust boundary: scope its OAuth token, and treat its responses as untrusted input | You hand a task across a trust boundary; authenticate the peer and limit what it can ask of you |
+| **Statefulness** | Stateless; your code keeps any state | Mostly stateless tool calls; a session lasts one connection | Built for stateful, long-running tasks that the other agent owns |
 
 The API's **MCP connector** supports tool calls only, needs a public remote server, and is not covered by Zero Data Retention. Use client-side SDK helpers for local servers.
 

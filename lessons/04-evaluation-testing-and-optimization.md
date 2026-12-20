@@ -60,7 +60,7 @@ When the judge and your reviewers disagree, find the bias before you change the 
 2. **One variable** changes. Everything else is held constant.
 3. **Primary metric + guardrail metrics** (cost, latency, safety must not regress).
 4. **Sample size** estimated up front. Small samples on noisy LLM outputs produce false wins.
-5. **Trials per case:** run every case several times under both configurations and compare them case by case, so run-to-run variation is not mistaken for an effect.
+5. **Trials per case:** run every case several times under both configurations and compare them case by case, so run-to-run variation is not mistaken for an effect. To size the number: run the **same** configuration twice first; the gap between those runs is your noise floor. Add trials until the difference you need to detect is clearly larger than that floor. The standard error shrinks with the square root of the trials, so four times the trials halves the noise. Spend the extra trials on the cases whose results flip between runs, not on cases that always pass.
 6. **Read without overclaiming:** report the effect size and uncertainty. A 1-point lift on 50 samples is noise.
 
 Run offline evals first. Run online A/B only on changes that pass offline.
@@ -68,6 +68,14 @@ Run offline evals first. Run online A/B only on changes that pass offline.
 ### Model version migration
 
 Models move Active → Legacy → Deprecated → Retired, and requests to a retired model fail. Anthropic gives at least **60 days' notice** before retiring a publicly released model; Bedrock and Google Cloud set their own dates. Pin a specific model ID in configuration (current dateless IDs are pinned snapshots; older dated models also had floating aliases). Treat a deprecation notice as a review trigger: run the eval suite on the successor and compare quality, cost, and latency. Then choose one of the guide's four responses, inside the notice period: **pin**, **re-tune prompts**, **re-baseline evaluations**, or **defer**.
+
+| Response | Choose when | Watch |
+|---|---|---|
+| **Pin** | The current model works and the change isn't ready; buys time | Lasts only until the retirement date. A pin is not a plan |
+| **Re-tune prompts** | Regression results show specific failures on the successor (format, refusals, verbosity) that prompt changes fix | Re-run the full suite after tuning, not only the failing cases |
+| **Re-baseline evaluations** | The successor is different but not worse (new tokenizer, other output style, other cost and latency), so old thresholds no longer apply | Re-baseline quality, cost, and latency before you compare |
+| **Defer** | Regressions are serious, the fix is not ready, and the retirement date leaves room | Only inside the notice period, with a dated plan. Past retirement, requests fail |
+
 
 ### Diagnose before you change anything
 
@@ -79,6 +87,7 @@ Models move Active → Legacy → Deprecated → Retired, and requests to a reti
 | Quality drop after switching to a smaller model | **Model mismatch**: task exceeds model capability | Compare on the eval set; route hard cases to a larger model |
 | Quality drop after an upgrade to a newer model | Prompts tuned to old model behavior | Re-run evals; adjust prompts to the new model |
 | Works in testing, fails on real traffic | Eval set unrepresentative | Sample production failures into the eval set |
+| Model reasoning looks right, but the answer uses a wrong or empty value; trace shows a tool error, timeout, or a subagent that returned nothing | **Tool or subagent error** passed through as if it were data | Read the tool result in the trace; return explicit errors (`is_error`) and make the orchestrator handle them |
 
 **Diagnose from what changed.** The trigger in the stem points at the layer.
 
@@ -89,7 +98,7 @@ Models move Active → Legacy → Deprecated → Retired, and requests to a reti
 | **Prompt caching** | Input cost and TTFT on repeated prefixes | Static content first; cache reads cost a fraction of base input |
 | **Message Batches API** | 50% cost | Asynchronous, results within 24 h. For non-urgent volume |
 | **Model routing** | Cost and latency | Small model for easy/classification steps, larger for hard ones |
-| **Effort / thinking budget** | Cost and latency | Lower for routine tasks, higher where evals prove it helps |
+| **Effort** | Cost and latency | Lower for routine tasks, higher where evals prove it helps |
 | **Output length** | Cost and latency (output tokens cost more than input) | Tight `max_tokens`, concise formats, structured outputs |
 | **Context trimming** | Cost, attention | Retrieve fewer, better chunks; compaction for long sessions |
 | **Streaming** | Perceived latency | Doesn't reduce total time or cost |

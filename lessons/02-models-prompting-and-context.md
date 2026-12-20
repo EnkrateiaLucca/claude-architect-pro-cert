@@ -62,6 +62,8 @@ API constraints that changed on recent models: **assistant prefill returns an er
 
 Thinking tokens bill as output tokens. More reasoning costs more; use it where evals show it pays.
 
+**Native thinking vs. prompted reasoning.** On Opus 5.5, adaptive thinking is always on; you steer it with **effort**, not with a thinking budget (`budget_tokens` is not accepted on current models). Raise effort when the failure is weak reasoning on a hard step. Ask for **prompted reasoning** in tags (`<reasoning>`, then `<answer>`) when you need the reasoning **in the output**: to log it, check it, or show it to a reviewer. Native thinking comes back as a summary at most (current models omit it by default). Use neither for a simple extraction or classification task where the failure is format: that calls for few-shot examples or structured outputs, at no extra reasoning cost.
+
 ### Context windows and token usage
 
 Anthropic's context-engineering goal: "the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome." A 1M window does not make more context better. Performance degrades as context fills ("context rot").

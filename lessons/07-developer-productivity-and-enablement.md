@@ -25,7 +25,31 @@ Claude Code reads configuration from several scopes. The exam tests whether you 
 | **Project (local)** | `.claude/settings.local.json`, `CLAUDE.local.md` | Gitignored | One developer's overrides for this repo |
 | **User** | `~/.claude/settings.json`, `~/.claude/CLAUDE.md` | Personal | Personal preferences across all repos |
 
-Precedence runs managed → command-line flags → local project → shared project → user. Permission rules evaluate **deny → ask → allow**: an allow rule can't carve an exception out of a deny. The six permission modes are `default` (ask), `plan` (read-only), `acceptEdits`, `auto`, `dontAsk` (anything that would prompt is denied; suited to locked-down CI), and `bypassPermissions`. Managed settings can disable the risky ones. A team convention in someone's user file never reaches the rest of the team; a security rule in a project file can be overridden by a managed setting only.
+Precedence runs managed → command-line flags → local project → shared project → user. Permission rules evaluate **deny → ask → allow**: an allow rule can't carve an exception out of a deny. Managed settings can disable the risky modes (`disableBypassPermissionsMode`, `disableAutoMode`). A team convention in someone's user file never reaches the rest of the team; a security rule in a project file can be overridden by a managed setting only.
+
+### Permission modes
+
+| Mode | What it does | Fits |
+|---|---|---|
+| `default` | Asks before any action no rule approves | Interactive work on anything sensitive |
+| `plan` | Explores and plans; makes no changes | Reviewing an approach before edits |
+| `acceptEdits` | Auto-approves file edits and common file commands inside the working directories; other shell commands still ask | A trusted developer iterating on code |
+| `auto` | A model classifier reviews each action (shell commands, network requests) and allows or blocks it | Fewer prompts without giving up review; can be disabled by admins |
+| `dontAsk` | Turns every prompt into a denial; only pre-approved tools run | **Unattended CI**: an explicit allowlist and nothing else |
+| `bypassPermissions` | Approves everything; the docs say "use with extreme caution" | Only isolated containers or VMs. Disable it org-wide with managed settings |
+
+Unattended means nobody can answer a prompt. The safe pairing is `dontAsk` plus a narrow allowlist, not `bypassPermissions`.
+
+### Agent SDK configuration
+
+The Agent SDK gives you Claude Code's loop as a Python or TypeScript library, with the same controls set in code:
+
+- **Tools:** `allowedTools` pre-approves tools; `disallowedTools` removes them, in every mode, including bypass.
+- **Mode:** `permissionMode` takes the six modes above.
+- **Callback:** `canUseTool` lets your code approve or deny a call at run time. Calls that a rule or mode already approved never reach it, so put a must-hold check in a `PreToolUse` hook.
+- **Order:** hooks → deny rules → ask rules → permission mode → allow rules → `canUseTool`.
+- **Subagents:** the `agents` option defines each by `description` and `prompt`, plus its own `tools`, `model`, and `permissionMode`.
+- **Settings:** `settingSources` controls whether the SDK loads user, project, and local files (`CLAUDE.md`, `.claude/settings.json`). Managed policy settings apply regardless.
 
 ### Guidance vs. enforcement
 
@@ -42,7 +66,7 @@ If a rule must always hold, it belongs in permissions, hooks, or managed setting
 
 - **Pilot → shared config → champions → wider rollout.** Start with one team, commit the working configuration to the repo, measure, then expand.
 - **Skills** package reusable know-how (`SKILL.md` + scripts + references). They load by **progressive disclosure**: only the name and description sit in context until the skill is needed.
-- **Plugins** bundle skills, subagents, hooks, and MCP servers for distribution through a **plugin marketplace**. Teams own the workflow. Managed settings own the security rules, including which marketplaces and MCP servers are allowed.
+- **Plugins** bundle skills, commands (now part of skills), subagents, hooks, and MCP configuration for distribution through a **plugin marketplace**. Teams own the workflow. Managed settings own the security rules, including which marketplaces and MCP servers are allowed.
 - **Spend controls** belong in team setup: workspace or organization spend limits, per-user limits on Team/Enterprise plans, and usage monitoring (OpenTelemetry export, the analytics dashboard, the Claude Code Analytics API). Anthropic's budgeting baseline is roughly $150–250 per developer per month across enterprise deployments.
 - **Lock-down options** for regulated orgs: managed-only permission rules, hooks, and MCP servers; `strictKnownMarketplaces` / `blockedMarketplaces`; and `forceRemoteSettingsRefresh`, which refuses to start a session if org policy can't be fetched (fail closed).
 

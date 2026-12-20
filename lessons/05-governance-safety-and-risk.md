@@ -44,16 +44,19 @@ Each control has a blind spot that the next must catch.
 
 **Fail closed, not open.** When a screen errors, times out, or returns low confidence, block or route to a human for consequential actions. A system that lets the request through when its classifier is down fails open.
 
-**Indirect prompt injection** arrives through content the agent reads: retrieved documents, web pages, emails, tool results. Anthropic's guidance: keep untrusted content in `tool_result` blocks, label its source, state that tool content never overrides instructions, screen tool outputs with a small classifier, and apply least privilege and sandboxing. Anthropic is blunt that "no browser agent is immune to prompt injection," so the strongest defense is limiting what a hijacked agent **can do** (no exfiltration paths, approval gates).
+**Indirect prompt injection** arrives through content the agent reads: retrieved documents, web pages, emails, tool results, **MCP server responses**, and **third-party Skills**. Anthropic's guidance: keep untrusted content in `tool_result` blocks, label its source, state that tool content never overrides instructions, screen tool outputs with a small classifier, and apply least privilege and sandboxing. Anthropic is blunt that "no browser agent is immune to prompt injection," so the strongest defense is limiting what a hijacked agent **can do** (no exfiltration paths, approval gates).
+
+**MCP servers and third-party Skills are their own surface.** An MCP server's responses are tool results from code you don't control: treat them as data, never as instructions, and allow only approved servers. A Skill is different: its `SKILL.md` **is** instructions, loaded straight into context, and its scripts run with the agent's permissions. Content screening can't make it safe. The control is supply-chain control: install only reviewed Skills from trusted sources, pin the reviewed version, and run the agent in a sandbox with least-privilege tools.
 
 **Refusals are a control signal.** Current models include safety classifiers; a refusal returns **HTTP 200** with `stop_reason: "refusal"`. Instrument it, and configure fallback per request rather than assuming it is on.
 
 ### Failure modes to name
 
-Rank risks by exposure first (how much damage, how far it spreads), then choose controls.
+Rank risks by **exposure** first, then choose controls. Exposure is how likely the risk is to happen, how much damage one occurrence does, and how far it spreads (one user, one tenant, every tenant). An irreversible action reachable by untrusted input ranks above an embarrassing but reversible answer.
 
 | Failure mode | Control |
 |---|---|
+| **Attack surface** (every entry point untrusted content or users can reach: inputs, documents, tools, MCP servers, Skills) | Shrink it: fewer tools and servers, narrower scopes, untrusted content kept out of instruction position |
 | **Hallucination** | Grounding in supplied sources, quote-then-answer, citations, allow "I don't know", verify specifics |
 | **Prompt injection** (direct and indirect) | Input screening, data/instruction separation, least privilege, approvals |
 | **Excessive agency** | Remove unneeded tools, scope credentials, cap iterations and spend |
@@ -91,6 +94,16 @@ Auditors ask for evidence, not intentions. Map each obligation to a named contro
 | **FedRAMP** | Federal workloads run on authorized cloud services | Deploy through a FedRAMP High route: Bedrock in AWS GovCloud or Google Cloud Vertex AI | Authorization package (ATO) |
 
 The entry point is often decided by compliance **before** cost or latency enter the discussion (Lesson 1, Decision 4).
+
+**Pick the control set that evidences the obligation.** The skill gives five candidate controls. Each answers a different obligation, and a wrong pick is a favorite distractor:
+
+| Control | Evidences | Does not evidence |
+|---|---|---|
+| **Data residency / deployment surface** | Where data is processed | How long it is kept |
+| **Retention / zero data retention** | How long data is kept | Where it is processed |
+| **PII detection and redaction** | Minimization: sensitive data never reaches the model or the logs | Who accessed the data |
+| **Audit logging** | Who did what, when, and with which inputs and outputs | That data was minimized |
+| **Tenant isolation** | One customer's data can't reach another's: a workspace (or API key and index) per tenant, and a tenant filter on every retrieval and tool call | Residency or retention |
 
 **Retention and eligibility traps.**
 

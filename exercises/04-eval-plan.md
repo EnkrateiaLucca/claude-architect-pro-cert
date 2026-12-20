@@ -33,4 +33,4 @@ export ANTHROPIC_API_KEY=...
 uv run exercises/scripts/eval_harness.py
 ```
 
-Try it twice: once as shipped, then change `CANDIDATE` to a smaller model and decide whether the switch passes your gate.
+Run it as shipped: the candidate is already the smaller model (`claude-haiku-5-5` against the `claude-sonnet-5-5` baseline). Decide whether the switch passes your gate.

@@ -46,6 +46,15 @@ Business terms beat technical terms. "Prompt caching" means nothing to a CFO. "C
 
 Record each decision in an **Architecture Decision Record (ADR)**: context, options considered, decision, consequences, and the trigger that would reopen it. State the residual risk, and do not overstate certainty about model behavior.
 
+**Reviewing a draft ADR.** The exam hands you a draft and a stakeholder constraint. Look for four flaws:
+
+| Flaw in the draft | Example | Revision |
+|---|---|---|
+| The constraint is missing | Legal requires EU processing; the ADR compares only cost and latency | Add the constraint to the context and show which options it rules out |
+| The trade-off is implicit | "We chose Sonnet 5.5" with no rejected option | Name the alternatives and what the choice gives up |
+| No residual risk | Nothing about what can still go wrong | State the remaining risk, its control, and its owner |
+| Overstated certainty | "The model will never reveal account numbers" | "Measured 0 leaks in 2,000 adversarial cases; output PII filter as a backstop; re-tested on every model change" |
+
 ### Feedback loops and SLAs
 
 LLM systems are probabilistic. Set expectations in measured terms: "92% on the golden set, reviewed weekly." Never promise "always correct."
@@ -78,6 +87,10 @@ A design that only the architect understands is a liability. The handoff package
 - The eval suite, its thresholds, and how to run it
 - Runbooks: known failure modes → symptom → first action → owner
 - Named owners for each component, control, and compliance obligation
+- **Assumptions** the design depends on: traffic volume and peaks, data freshness, the share of cases a human reviews
+- **Dependencies** with their limits and dates: the exact model ID and its retirement date, rate limits and spend caps, the surface's feature set, upstream APIs and data sources, which credentials exist and who rotates them, what ZDR or the BAA covers
+
+**Finding the gap.** Read the package as the receiving team on their first bad day. If a step in a runbook needs something the package doesn't name (a credential, an owner, a limit, a date), that is the missing element. The fix is the specific document, not "more documentation".
 
 The test of a good handoff: the team can ship a prompt change, run the evals, and roll back without calling the architect.
 
@@ -102,6 +115,8 @@ Anthropic's enterprise guidance: pick a first use case that is business-critical
 1. A VP asks for "an AI that handles claims." What do you ask first?
 2. Name the three elements to pair with each option in a trade-off presentation.
 3. The eval score drops 6 points after the vendor announces a model deprecation and you switch to the successor. Iterate or re-architect?
+4. A draft SLA promises "answers grounded in the latest policy within 5 minutes of publication". The knowledge base is re-indexed nightly. What do you do?
+5. A handoff package has diagrams, ADRs, the eval suite, and runbooks. Its runbook for "model retired" says "switch to the successor". What is missing?
 
 <details>
 <summary>Answers</summary>
@@ -109,6 +124,8 @@ Anthropic's enterprise guidance: pick a first use case that is business-critical
 1. How claims are handled today, the volume, the metric the VP reports, and the cost of a wrong decision. Not the model or the stack.
 2. Cost, risk, and what a reversal would take.
 3. Iterate first. The failure follows a model change, so tune prompts against the eval suite on the successor. Re-architect only if the structure no longer fits.
+4. Flag the commitment as unsupportable as written. Either clarify the requirement (is next-day acceptable?) or change the architecture (re-index on publish, or look up policy changes through a live tool).
+5. The dependency details: the current model ID, its retirement date, the named successor, and who owns the migration and its eval run.
 
 </details>
 

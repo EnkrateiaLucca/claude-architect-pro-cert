@@ -66,6 +66,8 @@ The five workflow patterns and their exam cues:
 
 **Agent vs. workflow:** if you can draw the flowchart in advance, it is a workflow. Agents fit when the number of steps is unpredictable and the environment gives ground truth at each step (tool results, test runs). Give every agent a stopping condition (max turns, budget) and a sandbox.
 
+**Skills-based pattern.** A repeated procedure (a review checklist, a report format, a company workflow) is packaged once as an **Agent Skill**: instructions plus scripts and reference files that an agent loads only when the task needs them. Choose it when the stated constraint is **reuse across teams or agents** and **central governance**: the skill is written, reviewed, and versioned once, then shared. The delegation boundary: the skill fixes *how* the procedure runs; the agent decides *when* to apply it. The risk profile: a skill can run code, so a third-party skill is untrusted until reviewed. Don't pick a Skill when the task is a one-off, or when the steps are a fixed pipeline that code should run (a workflow).
+
 ### Multi-agent systems
 
 From Anthropic's multi-agent research system write-up:
@@ -82,6 +84,10 @@ Orchestration rules the exam rewards:
 - **Scope tools per subagent.** A summarizer needs no write tools.
 - The orchestrator **synthesizes** and checks coverage. It does not just concatenate.
 - Scale effort to the query: one agent for a fact lookup, many for a broad survey.
+- **Observability:** trace every subagent call (task sent, tools used, result, tokens) under one request ID, so a bad final answer can be traced to the subagent that caused it.
+- **Error recovery:** decide per subagent what a failure does: retry, continue without it, or stop. The synthesis must say which parts are missing instead of presenting a partial result as complete.
+
+Where a proposed decomposition fails: **task boundaries** that overlap or leave gaps, **control flow** with no stop condition or no handling for a failed subagent, and **synthesis** that concatenates without checking coverage or conflicts.
 
 ### Decomposition techniques
 
@@ -128,11 +134,13 @@ The **runtime** is who runs the agent loop. The surface you choose limits it.
 - **Name the trade-off you accept:** feature lag, or owning the loop and its session state.
 - **Zero data retention is about how long data is kept, not where it is processed.** It does not satisfy a residency obligation.
 
-**Official Sample 1 and today's platform.** The sample's answer assumes that a marketplace surface means you own the runtime. AWS has offered Managed Agents on Bedrock in beta since December 1, 2026. For the exam, reason from the guide's rationale. For a real project, check current availability.
+**Official Sample 1 and today's platform.** The sample's answer assumes that a marketplace surface means you own the runtime. The table above shows that Managed Agents now runs on some cloud routes too (on Amazon Bedrock in beta since December 1, 2026). For the exam, reason from the guide's rationale: a cloud marketplace surface means feature lag and owning the runtime, and an answer that claims no trade-off is wrong. For a real project, check current availability.
 
 ### End-to-end: close the loop
 
 Every design names four stages: **input** (sources, validation, screening) → **processing** (pattern, model, context) → **output** (format, validation, delivery) → **feedback loop** (user corrections, escalations, and eval failures flow back into the eval set and the next prompt version). A design with no feedback loop cannot improve and cannot detect drift.
+
+**Which component fails first?** Walk the stated load or trust condition through the four stages and find the first one without headroom. Under **load**: a rate limit or token quota, a single synchronous call in a hot path, a context window that fills as history grows, a shared index that one writer locks. Under a **trust** condition (a new user group, untrusted input): the first component that acts on that input with more access than the user has, such as a retrieval index with no per-user filter, or a tool with write access.
 
 ### Business value pillars
 
